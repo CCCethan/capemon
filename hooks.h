@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_125_physical_connector_checker_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_10 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4329,5 +4329,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_125_physical_connector_checker_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_10 END <<< */
 
