@@ -526,7 +526,7 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_109_mouse_event_checker_rewrites_1 BEGIN <<< */
 // -> hook_window.c に追加 | category="windows" | winapi:Messages and Message Queues
 // REVIEW: 戻り型 LRESULT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 lpmsg: 型 const MSG* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
@@ -539,17 +539,6 @@ HOOKDEF(LRESULT, WINAPI, DispatchMessageW, // 呼出規約は WINAPI 仮定(sock
 	// どのメッセージをディスパッチしたかを追えるようバイト内容を残す。
 	// NULL は log.c の 'b' が 0 バイト扱いにする。
 	LOQ_nonzero("windows", "b", "lpmsg", (size_t)(lpmsg ? sizeof(MSG) : 0), lpmsg);
-	return ret;
-}
-
-// -> hook_window.c に追加 | category="windows" | winapi:Keyboard Input
-// REVIEW: 戻り型 SHORT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(SHORT, WINAPI, GetKeyState, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ int nVirtKey
-) {
-	SHORT ret;
-	ret = Old_GetKeyState(nVirtKey);
-	LOQ_nonzero("windows", "i", "nVirtKey", nVirtKey);
 	return ret;
 }
 
@@ -582,5 +571,5 @@ HOOKDEF(BOOL, WINAPI, TranslateMessage, // 呼出規約は WINAPI 仮定(socket/
 	LOQ_bool("windows", "b", "lpMsg", (size_t)(lpMsg ? sizeof(MSG) : 0), lpMsg);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_109_mouse_event_checker_rewrites_1 END <<< */
 
