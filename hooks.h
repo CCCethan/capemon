@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_10 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4292,5 +4292,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_10 END <<< */
 
