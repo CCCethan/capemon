@@ -1540,52 +1540,16 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_7 BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(VOID, WINAPI, CloseThreadpoolTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Inout_ PTP_TIMER pti
+HOOKDEF(BOOL, WINAPI, TerminateThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ HANDLE hThread,
+	_In_ DWORD dwExitCode
 ) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_CloseThreadpoolTimer(pti);
-	LOQ_void("process", "P", "pti", pti);
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-// REVIEW: 引数 pfnti: 型 PTP_TIMER_CALLBACK は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 pv: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-// REVIEW: 引数 pcbe: 型 PTP_CALLBACK_ENVIRON は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(PTP_TIMER, WINAPI, CreateThreadpoolTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PTP_TIMER_CALLBACK pfnti,
-	_Inout_opt_ PVOID pv,
-	_In_opt_ PTP_CALLBACK_ENVIRON pcbe
-) {
-	PTP_TIMER ret;
-	ret = Old_CreateThreadpoolTimer(pfnti, pv, pcbe);
-	LOQ_nonnull("process", "ppp", "pfnti", pfnti, "pv", pv, "pcbe", pcbe);
+	BOOL ret;
+	ret = Old_TerminateThread(hThread, dwExitCode);
+	LOQ_bool("process", "pi", "hThread", hThread, "dwExitCode", dwExitCode);
 	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-// REVIEW: 引数 pftDueTime: 型 PFILETIME は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(VOID, WINAPI, SetThreadpoolTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Inout_ PTP_TIMER pti,
-	_In_opt_ PFILETIME pftDueTime,
-	_In_ DWORD msPeriod,
-	_In_opt_ DWORD msWindowLength
-) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_SetThreadpoolTimer(pti, pftDueTime, msPeriod, msWindowLength);
-	LOQ_void("process", "Ppii", "pti", pti, "pftDueTime", pftDueTime, "msPeriod", msPeriod, "msWindowLength", msWindowLength);
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(VOID, WINAPI, WaitForThreadpoolTimerCallbacks, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Inout_ PTP_TIMER pti,
-	_In_ BOOL fCancelPendingCallbacks
-) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_WaitForThreadpoolTimerCallbacks(pti, fCancelPendingCallbacks);
-	LOQ_void("process", "Pi", "pti", pti, "fCancelPendingCallbacks", fCancelPendingCallbacks);
 }
 
 /* >>> restored from hookdb <<< */
@@ -1791,5 +1755,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_7 END <<< */
 
