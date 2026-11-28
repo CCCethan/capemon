@@ -178,7 +178,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_7 BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 HOOKDEF(void, WINAPI, DeleteCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -243,5 +243,5 @@ HOOKDEF(DWORD, WINAPI, MsgWaitForMultipleObjects, // 呼出規約は WINAPI 仮�
 	LOQ_nonzero("sync", "ipiii", "nCount", nCount, "pHandles", pHandles, "bWaitAll", bWaitAll, "dwMilliseconds", dwMilliseconds, "dwWakeMask", dwWakeMask);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_7 END <<< */
 
