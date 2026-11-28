@@ -178,23 +178,14 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_109_mouse_event_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_10 BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 引数 lpEventAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(HANDLE, WINAPI, CreateEventA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPSECURITY_ATTRIBUTES lpEventAttributes,
-	_In_ BOOL bManualReset,
-	_In_ BOOL bInitialState,
-	_In_opt_ LPCSTR lpName
+HOOKDEF(VOID, WINAPI, AcquireSRWLockExclusive, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PSRWLOCK SRWLock
 ) {
-	HANDLE ret;
-	ret = Old_CreateEventA(lpEventAttributes, bManualReset, bInitialState, lpName);
-	// [可読性7.5] EventAttributes は ② 固定サイズ構造体(LPSECURITY_ATTRIBUTES)。
-	// 同ファイルの CreateFileW が既に sizeof(SECURITY_ATTRIBUTES) を長さに 'b' で記録しており
-	// (ビルド実績あり=型は定義済み)、同一イディオムに揃える。_In_opt_ で NULL のことが多いが、
-	// log.c の 'b' は NULL/例外を __try で保護し 0 バイト扱いにするため安全。
-	LOQ_handle("sync", "biis", "lpEventAttributes", sizeof(SECURITY_ATTRIBUTES), lpEventAttributes, "bManualReset", bManualReset, "bInitialState", bInitialState, "lpName", lpName);
-	return ret;
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_AcquireSRWLockExclusive(SRWLock);
+	LOQ_void("sync", "P", "SRWLock", SRWLock);
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
@@ -248,40 +239,57 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection, // 呼出規約は WINAPI 仮定(soc
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, MsgWaitForMultipleObjects, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ DWORD nCount,
-	_In_ const HANDLE* pHandles,
-	_In_ BOOL bWaitAll,
-	_In_ DWORD dwMilliseconds,
-	_In_ DWORD dwWakeMask
+HOOKDEF(VOID, WINAPI, ReleaseSRWLockExclusive, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PSRWLOCK SRWLock
 ) {
-	DWORD ret;
-	ret = Old_MsgWaitForMultipleObjects(nCount, pHandles, bWaitAll, dwMilliseconds, dwWakeMask);
-	LOQ_nonzero("sync", "ipiii", "nCount", nCount, "pHandles", pHandles, "bWaitAll", bWaitAll, "dwMilliseconds", dwMilliseconds, "dwWakeMask", dwWakeMask);
-	return ret;
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_ReleaseSRWLockExclusive(SRWLock);
+	LOQ_void("sync", "P", "SRWLock", SRWLock);
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-HOOKDEF(BOOL, WINAPI, SetEvent, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hEvent
+HOOKDEF(BOOL, WINAPI, SleepConditionVariableSRW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PCONDITION_VARIABLE ConditionVariable,
+	_Inout_ PSRWLOCK SRWLock,
+	_In_ DWORD dwMilliseconds,
+	_In_ ULONG Flags
 ) {
 	BOOL ret;
-	ret = Old_SetEvent(hEvent);
-	LOQ_bool("sync", "p", "hEvent", hEvent);
+	ret = Old_SleepConditionVariableSRW(ConditionVariable, SRWLock, dwMilliseconds, Flags);
+	LOQ_bool("sync", "PPii", "ConditionVariable", ConditionVariable, "SRWLock", SRWLock, "dwMilliseconds", dwMilliseconds, "Flags", Flags);
+	return ret;
+}
+
+// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
+HOOKDEF(BOOLEAN, WINAPI, TryAcquireSRWLockExclusive, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PSRWLOCK SRWLock
+) {
+	BOOLEAN ret;
+	ret = Old_TryAcquireSRWLockExclusive(SRWLock);
+	LOQ_bool("sync", "P", "SRWLock", SRWLock);
 	return ret;
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+HOOKDEF(DWORD, WINAPI, WaitForSingleObjectEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hHandle,
-	_In_ DWORD dwMilliseconds
+	_In_ DWORD dwMilliseconds,
+	_In_ BOOL bAlertable
 ) {
 	DWORD ret;
-	ret = Old_WaitForSingleObject(hHandle, dwMilliseconds);
-	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
+	ret = Old_WaitForSingleObjectEx(hHandle, dwMilliseconds, bAlertable);
+	LOQ_nonzero("sync", "pii", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds, "bAlertable", bAlertable);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_109_mouse_event_checker_rewrites_7 END <<< */
+
+// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
+HOOKDEF(VOID, WINAPI, WakeAllConditionVariable, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PCONDITION_VARIABLE ConditionVariable
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_WakeAllConditionVariable(ConditionVariable);
+	LOQ_void("sync", "P", "ConditionVariable", ConditionVariable);
+}
+/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_10 END <<< */
 
