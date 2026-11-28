@@ -3930,13 +3930,22 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_9 BEGIN <<< */
-HOOKDEF(LONG_PTR, WINAPI, GetWindowLongPtrA,
-	_In_ HWND hWnd,
-	_In_ int nIndex
+/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_1 BEGIN <<< */
+HOOKDEF(BOOL, WINAPI, GetExitCodeThread,
+	_In_ HANDLE hThread,
+	_Out_ LPDWORD lpExitCode
 );
-HOOKDEF(ATOM, WINAPI, RegisterClassA,
-	_In_ const WNDCLASSA* lpWndClass
+HOOKDEF(BOOL, WINAPI, UnregisterClassW,
+	_In_ LPCWSTR lpClassName,
+	_In_opt_ HINSTANCE hInstance
+);
+HOOKDEF(DWORD, WINAPI, WaitForSingleObjectEx,
+	_In_ HANDLE hHandle,
+	_In_ DWORD dwMilliseconds,
+	_In_ BOOL bAlertable
+);
+HOOKDEF(VOID, WINAPI, AcquireSRWLockExclusive,
+	_Inout_ PSRWLOCK SRWLock
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -3972,7 +3981,7 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ DWORD dwFlagsAndAttributes,
 	_In_opt_ HANDLE hTemplateFile
 );
-HOOKDEF(LRESULT, WINAPI, DefWindowProcA,
+HOOKDEF(LRESULT, WINAPI, DefWindowProcW,
 	_In_ HWND hWnd,
 	_In_ UINT Msg,
 	_In_ WPARAM wParam,
@@ -3984,7 +3993,7 @@ HOOKDEF(void, WINAPI, DeleteCriticalSection,
 HOOKDEF(BOOL, WINAPI, DestroyWindow,
 	_In_ HWND hWnd
 );
-HOOKDEF(LRESULT, WINAPI, DispatchMessageA,
+HOOKDEF(LRESULT, WINAPI, DispatchMessageW,
 	_In_ const MSG* lpmsg
 );
 HOOKDEF(void, WINAPI, EnterCriticalSection,
@@ -4003,6 +4012,9 @@ HOOKDEF(BOOL, WINAPI, EnumSystemLocalesW,
 HOOKDEF(VOID, WINAPI, ExitProcess,
 	_In_ UINT uExitCode
 );
+HOOKDEF(VOID, WINAPI, ExitThread,
+	_In_ DWORD dwExitCode
+);
 HOOKDEF(BOOL, WINAPI, FindClose,
 	_Inout_ HANDLE hFindFile
 );
@@ -4017,6 +4029,10 @@ HOOKDEF(BOOL, WINAPI, FreeEnvironmentStringsW,
 );
 HOOKDEF(BOOL, WINAPI, FreeLibrary,
 	_In_ HMODULE hModule
+);
+HOOKDEF(VOID, WINAPI, FreeLibraryAndExitThread,
+	_In_ HMODULE hModule,
+	_In_ DWORD dwExitCode
 );
 HOOKDEF(UINT, WINAPI, GetACP,
 	void
@@ -4080,19 +4096,10 @@ HOOKDEF(int, WINAPI, GetLocaleInfoW,
 	_Out_opt_ LPWSTR lpLCData,
 	_In_ int cchData
 );
-HOOKDEF(BOOL, WINAPI, GetMessageA,
-	_Out_ LPMSG lpMsg,
-	_In_opt_ HWND hWnd,
-	_In_ UINT wMsgFilterMin,
-	_In_ UINT wMsgFilterMax
-);
 HOOKDEF(DWORD, WINAPI, GetModuleFileNameW,
 	_In_opt_ HMODULE hModule,
 	_Out_ LPWSTR lpFilename,
 	_In_ DWORD nSize
-);
-HOOKDEF(HMODULE, WINAPI, GetModuleHandleA,
-	_In_opt_ LPCSTR lpModuleName
 );
 HOOKDEF(BOOL, WINAPI, GetModuleHandleExW,
 	_In_ DWORD dwFlags,
@@ -4111,6 +4118,13 @@ HOOKDEF(FARPROC, WINAPI, GetProcAddress,
 );
 HOOKDEF(HANDLE, WINAPI, GetProcessHeap,
 	void
+);
+HOOKDEF(UINT, WINAPI, GetRawInputData,
+	_In_ HRAWINPUT hRawInput,
+	_In_ UINT uiCommand,
+	_Out_opt_ LPVOID pData,
+	_Inout_ PUINT pcbSize,
+	_In_ UINT cbSizeHeader
 );
 HOOKDEF(VOID, WINAPI, GetStartupInfoW,
 	_Out_ LPSTARTUPINFOW lpStartupInfo
@@ -4146,6 +4160,10 @@ HOOKDEF(DWORD, WINAPI, GetTimeZoneInformation,
 HOOKDEF(int, WINAPI, GetUserDefaultLocaleName,
 	_Out_ LPWSTR lpLocaleName,
 	_In_ int cchLocaleName
+);
+HOOKDEF(LONG_PTR, WINAPI, GetWindowLongPtrW,
+	_In_ HWND hWnd,
+	_In_ int nIndex
 );
 HOOKDEF(LPVOID, WINAPI, HeapAlloc,
 	_In_ HANDLE hHeap,
@@ -4190,10 +4208,6 @@ HOOKDEF(BOOL, WINAPI, IsValidLocale,
 HOOKDEF(BOOL, WINAPI, IsValidLocaleName,
 	_In_ LPCWSTR lpLocaleName
 );
-HOOKDEF(BOOL, WINAPI, KillTimer,
-	_In_opt_ HWND hWnd,
-	_In_ UINT_PTR uIDEvent
-);
 HOOKDEF(int, WINAPI, LCIDToLocaleName,
 	_In_ LCID Locale,
 	_Out_opt_ LPWSTR lpName,
@@ -4226,6 +4240,13 @@ HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
 );
+HOOKDEF(BOOL, WINAPI, PeekMessageW,
+	_Out_ LPMSG lpMsg,
+	_In_opt_ HWND hWnd,
+	_In_ UINT wMsgFilterMin,
+	_In_ UINT wMsgFilterMax,
+	_In_ UINT wRemoveMsg
+);
 HOOKDEF(VOID, WINAPI, PostQuitMessage,
 	_In_ int nExitCode
 );
@@ -4254,6 +4275,17 @@ HOOKDEF(BOOL, WINAPI, ReadFile,
 	_In_ DWORD nNumberOfBytesToRead,
 	_Out_opt_ LPDWORD lpNumberOfBytesRead,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
+);
+HOOKDEF(ATOM, WINAPI, RegisterClassExW,
+	_In_ const WNDCLASSEXW* lpwcx
+);
+HOOKDEF(BOOL, WINAPI, RegisterRawInputDevices,
+	_In_ PCRAWINPUTDEVICE pRawInputDevices,
+	_In_ UINT uiNumDevices,
+	_In_ UINT cbSize
+);
+HOOKDEF(VOID, WINAPI, ReleaseSRWLockExclusive,
+	_Inout_ PSRWLOCK SRWLock
 );
 HOOKDEF(PVOID, WINAPI, RtlLookupFunctionEntry,
 	_In_ ULONGLONG ControlPc,
@@ -4287,12 +4319,6 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 	_In_ DWORD nStdHandle,
 	_In_ HANDLE hHandle
 );
-HOOKDEF(UINT_PTR, WINAPI, SetTimer,
-	_In_opt_ HWND hWnd,
-	_In_ UINT_PTR nIDEvent,
-	_In_ UINT uElapse,
-	_In_opt_ TIMERPROC lpTimerFunc
-);
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
 );
@@ -4322,11 +4348,17 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue,
 HOOKDEF(BOOL, WINAPI, TranslateMessage,
 	_In_ const MSG* lpMsg
 );
+HOOKDEF(BOOLEAN, WINAPI, TryAcquireSRWLockExclusive,
+	_Inout_ PSRWLOCK SRWLock
+);
 HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ LPVOID lpAddress,
 	_In_ SIZE_T dwSize,
 	_In_ DWORD flNewProtect,
 	_Out_ PDWORD lpflOldProtect
+);
+HOOKDEF(VOID, WINAPI, WakeAllConditionVariable,
+	_Inout_ PCONDITION_VARIABLE ConditionVariable
 );
 HOOKDEF(BOOL, WINAPI, WriteFile,
 	_In_ HANDLE hFile,
@@ -4336,5 +4368,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_1 END <<< */
 
