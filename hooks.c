@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_036_foreground_switch_monitor BEGIN <<< */
 HOOK(secur32, FreeContextBuffer),
 HOOK(sspicli, FreeContextBuffer),
 HOOK(kernel32, SpUserModeInitialize),
@@ -826,7 +826,6 @@ HOOK(kernelbase, SpUserModeInitialize),
 HOOK(schannel, SpUserModeInitialize),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
-HOOK(user32, CallNextHookEx),
 HOOK(kernel32, CloseHandle),
 HOOK(kernelbase, CloseHandle),
 HOOK(kernel32, CompareStringEx),
@@ -938,6 +937,7 @@ HOOK(kernel32, LeaveCriticalSection),
 HOOK(kernelbase, LeaveCriticalSection),
 HOOK(kernel32, LocaleNameToLCID),
 HOOK(kernelbase, LocaleNameToLCID),
+HOOK(user32, MsgWaitForMultipleObjects),
 HOOK(user32, PeekMessageW),
 HOOK(kernel32, QueryPerformanceCounter),
 HOOK(kernelbase, QueryPerformanceCounter),
@@ -963,6 +963,7 @@ HOOK(kernel32, SetLastError),
 HOOK(kernelbase, SetLastError),
 HOOK(kernel32, SetStdHandle),
 HOOK(kernelbase, SetStdHandle),
+HOOK(user32, SetWinEventHook),
 HOOK(kernel32, Sleep),
 HOOK(kernelbase, Sleep),
 HOOK(kernel32, TerminateProcess),
@@ -976,11 +977,12 @@ HOOK(kernelbase, TlsGetValue),
 HOOK(kernel32, TlsSetValue),
 HOOK(kernelbase, TlsSetValue),
 HOOK(user32, TranslateMessage),
+HOOK(user32, UnhookWinEvent),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker END <<< */
+/* >>> AUTOHOOK_mitre_036_foreground_switch_monitor END <<< */
 };
 
 hook_t native_hooks[] = {
