@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_9 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -833,6 +833,7 @@ HOOK(kernel32, DeleteCriticalSection),
 HOOK(kernelbase, DeleteCriticalSection),
 HOOK(kernel32, EnterCriticalSection),
 HOOK(kernelbase, EnterCriticalSection),
+HOOK(winspool, EnumPrintersA),
 HOOK(kernel32, EnumSystemLocalesEx),
 HOOK(kernelbase, EnumSystemLocalesEx),
 HOOK(kernel32, EnumSystemLocalesW),
@@ -976,7 +977,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_9 END <<< */
 };
 
 hook_t native_hooks[] = {
