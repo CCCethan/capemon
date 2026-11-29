@@ -525,32 +525,3 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 		LOQ_zero("windows", "uui", "Text", lpszText, "Caption", lpszCaption, "Timeout", dwTimeout);
 	return ret;
 }
-
-/* >>> AUTOHOOK_pa_alk_131_printer_count_checker_rewrites_8 BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-HOOKDEF(HRESULT, WINAPI, SHGetFolderLocation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HWND hwndOwner,
-	_In_ int nFolder,
-	_In_ HANDLE hToken,
-	_Reserved_ DWORD dwReserved,
-	_Out_ PVOID* ppidl
-) {
-	HRESULT ret;
-	ret = Old_SHGetFolderLocation(hwndOwner, nFolder, hToken, dwReserved, ppidl);
-	LOQ_hresult("windows", "pipiP", "hwndOwner", hwndOwner, "nFolder", nFolder, "hToken", hToken, "dwReserved", dwReserved, "ppidl", ppidl);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
-// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-HOOKDEF(HRESULT, WINAPI, SHGetDesktopFolder, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PVOID** ppshf
-) {
-	HRESULT ret;
-	ret = Old_SHGetDesktopFolder(ppshf);
-	LOQ_hresult("windows", "P", "ppshf", ppshf);
-	return ret;
-}
-/* >>> AUTOHOOK_pa_alk_131_printer_count_checker_rewrites_8 END <<< */
-
