@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_mitre_057_mouse_button_ratio_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_060_mouse_wheel_event_analysis BEGIN <<< */
 HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer,
 	_In_ PVOID pvContextBuffer
 );
@@ -4311,5 +4311,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_mitre_057_mouse_button_ratio_checker END <<< */
+/* >>> AUTOHOOK_mitre_060_mouse_wheel_event_analysis END <<< */
 
