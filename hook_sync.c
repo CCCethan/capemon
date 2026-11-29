@@ -178,14 +178,14 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
+/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 HOOKDEF(void, WINAPI, DeleteCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_DeleteCriticalSection(lpCriticalSection);
-	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
+	LOQ_void("sync", "P", "CriticalSection", lpCriticalSection);
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
@@ -194,7 +194,7 @@ HOOKDEF(void, WINAPI, EnterCriticalSection, // 呼出規約は WINAPI 仮定(soc
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_EnterCriticalSection(lpCriticalSection);
-	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
+	LOQ_void("sync", "P", "CriticalSection", lpCriticalSection);
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
@@ -204,7 +204,7 @@ HOOKDEF(BOOL, WINAPI, InitializeCriticalSectionAndSpinCount, // 呼出規約は 
 ) {
 	BOOL ret;
 	ret = Old_InitializeCriticalSectionAndSpinCount(lpCriticalSection, dwSpinCount);
-	LOQ_bool("sync", "Pi", "lpCriticalSection", lpCriticalSection, "dwSpinCount", dwSpinCount);
+	LOQ_bool("sync", "Pi", "CriticalSection", lpCriticalSection, "SpinCount", dwSpinCount);
 	return ret;
 }
 
@@ -216,7 +216,7 @@ HOOKDEF(BOOL, WINAPI, InitializeCriticalSectionEx, // 呼出規約は WINAPI 仮
 ) {
 	BOOL ret;
 	ret = Old_InitializeCriticalSectionEx(lpCriticalSection, dwSpinCount, Flags);
-	LOQ_bool("sync", "Pii", "lpCriticalSection", lpCriticalSection, "dwSpinCount", dwSpinCount, "Flags", Flags);
+	LOQ_bool("sync", "Pii", "CriticalSection", lpCriticalSection, "SpinCount", dwSpinCount, "Flags", Flags);
 	return ret;
 }
 
@@ -226,7 +226,7 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection, // 呼出規約は WINAPI 仮定(soc
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_LeaveCriticalSection(lpCriticalSection);
-	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
+	LOQ_void("sync", "P", "CriticalSection", lpCriticalSection);
 }
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
+/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
 
