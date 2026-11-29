@@ -2008,7 +2008,26 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:Power Management
+// REVIEW: 引数 InformationLevel: 型 POWER_INFORMATION_LEVEL は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpInputBuffer: 入力バッファとして nInputBufferSize バイト分を内容ログ('b')。nInputBufferSize が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
+// REVIEW: 引数 lpOutputBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(NTSTATUS, WINAPI, CallNtPowerInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ POWER_INFORMATION_LEVEL InformationLevel,
+	_In_ PVOID lpInputBuffer,
+	_In_ ULONG nInputBufferSize,
+	_Out_ PVOID lpOutputBuffer,
+	_In_ ULONG nOutputBufferSize
+) {
+	NTSTATUS ret;
+	ret = Old_CallNtPowerInformation(InformationLevel, lpInputBuffer, nInputBufferSize, lpOutputBuffer, nOutputBufferSize);
+	LOQ_ntstatus("misc", "pbipi", "InformationLevel", InformationLevel, "lpInputBuffer", (size_t)nInputBufferSize, lpInputBuffer, "nInputBufferSize", nInputBufferSize, "lpOutputBuffer", lpOutputBuffer, "nOutputBufferSize", nOutputBufferSize);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2488,21 +2507,6 @@ HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize, // 呼出規約は WINAPI 仮定
 	return ret;
 }
 
-// -> hook_misc.c に追加 | category="misc" | winapi:Conversion and Manipulation
-// REVIEW: 戻り型 BSTR の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 psz: 型 const OLECHAR* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BSTR, WINAPI, SysAllocString, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ const OLECHAR* psz
-) {
-	BSTR ret;
-	ret = Old_SysAllocString(psz);
-	// [7.5] kind=struct-or-opaque は誤分類。型は const OLECHAR* = ワイド文字列で
-	//       description も "The string to copy."。u で内容を記録する(log.c の u は
-	//       NULL/例外を __try で保護)。観測「戻り値」は BSTR のアドレスであり長さではない。
-	LOQ_nonzero("misc", "u", "psz", psz);
-	return ret;
-}
-
 // -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
 // REVIEW: 引数 lpAddress: 入力バッファとして dwSize バイト分を内容ログ('b')。dwSize が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
 HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2516,5 +2520,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug END <<< */
 
