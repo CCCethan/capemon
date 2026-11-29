@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_mitre_076_process_cpu_wall_ratio_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_087_recentdocs_lastwrite_time_checker BEGIN <<< */
 HOOK(secur32, FreeContextBuffer),
 HOOK(sspicli, FreeContextBuffer),
 HOOK(kernel32, SpUserModeInitialize),
@@ -844,6 +844,8 @@ HOOK(kernel32, EnumSystemLocalesW),
 HOOK(kernelbase, EnumSystemLocalesW),
 HOOK(kernel32, ExitProcess),
 HOOK(kernelbase, ExitProcess),
+HOOK(kernel32, FileTimeToSystemTime),
+HOOK(kernelbase, FileTimeToSystemTime),
 HOOK(kernel32, FindClose),
 HOOK(kernelbase, FindClose),
 HOOK(kernel32, FlushFileBuffers),
@@ -892,8 +894,6 @@ HOOK(kernel32, GetProcAddress),
 HOOK(kernelbase, GetProcAddress),
 HOOK(kernel32, GetProcessHeap),
 HOOK(kernelbase, GetProcessHeap),
-HOOK(kernel32, GetProcessTimes),
-HOOK(kernelbase, GetProcessTimes),
 HOOK(kernel32, GetStartupInfoW),
 HOOK(kernelbase, GetStartupInfoW),
 HOOK(kernel32, GetStdHandle),
@@ -978,7 +978,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_mitre_076_process_cpu_wall_ratio_checker END <<< */
+/* >>> AUTOHOOK_mitre_087_recentdocs_lastwrite_time_checker END <<< */
 };
 
 hook_t native_hooks[] = {
