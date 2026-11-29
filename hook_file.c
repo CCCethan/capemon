@@ -1929,7 +1929,7 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_087_recentdocs_lastwrite_time_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_095_sleep0_latency_checker BEGIN <<< */
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -1957,23 +1957,6 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW, // 呼出規約は WINAPI 仮定(socket/nat
 	//       CreatePipe.PipeAttributes と同一の扱い。bInheritHandle が読めるのが要点。
 	//       多くの呼び出しで NULL だが b は NULL 安全。
 	LOQ_handle("filesystem", "Fiibiip", "FileName", lpFileName, "DesiredAccess", dwDesiredAccess, "ShareMode", dwShareMode, "SecurityAttributes", sizeof(SECURITY_ATTRIBUTES), lpSecurityAttributes, "CreationDisposition", dwCreationDisposition, "FlagsAndAttributes", dwFlagsAndAttributes, "TemplateFile", hTemplateFile);
-	return ret;
-}
-
-// -> hook_file.c に追加 | category="filesystem" | winapi:Time
-// REVIEW: 引数 lpFileTime: 型 const FILETIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BOOL, WINAPI, FileTimeToSystemTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ const FILETIME* lpFileTime,
-	_Out_ LPSYSTEMTIME lpSystemTime
-) {
-	BOOL ret;
-	ret = Old_FileTimeToSystemTime(lpFileTime, lpSystemTime);
-	// [7.5] ② 固定サイズ構造体(8バイト): FileTimeToLocalFileTime と同一の扱い。
-	//       FILETIME を PLARGE_INTEGER として 'X' で 64bit 値化する。
-	// [可読性7.5] SystemTime は ②固定サイズ構造体(SYSTEMTIME=16バイト、windows.h 定義済み)。
-	// FileTime を X で出したうえで、その**デコード結果**(年月日時分秒を WORD x8)も残す。
-	// 失敗時は書き戻されないので成功時のみ読む。
-	LOQ_bool("filesystem", "Xb", "FileTime", (PLARGE_INTEGER)lpFileTime, "SystemTime", (size_t)(ret && lpSystemTime ? sizeof(SYSTEMTIME) : 0), lpSystemTime);
 	return ret;
 }
 
@@ -2077,5 +2060,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "File", hFile, "Buffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "NumberOfBytesToWrite", nNumberOfBytesToWrite, "NumberOfBytesWritten", lpNumberOfBytesWritten, "Overlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_087_recentdocs_lastwrite_time_checker END <<< */
+/* >>> AUTOHOOK_mitre_095_sleep0_latency_checker END <<< */
 
