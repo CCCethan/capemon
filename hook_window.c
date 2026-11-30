@@ -592,8 +592,21 @@ HOOKDEF(LRESULT, WINAPI, DispatchMessageA, // 呼出規約は WINAPI 仮定(sock
 	_In_ const MSG* lpmsg
 ) {
 	LRESULT ret;
+	HWND msg_hwnd = NULL; UINT msg_message = 0; WPARAM msg_wparam = 0; LPARAM msg_lparam = 0;
+	// [検証 2026-12-01] Msg をフィールド単位で記録(p 版/b 版との比較用)。
+	// 元関数の呼出し前に読む(ウィンドウプロシージャ実行後に MSG が書き換わる/解放される可能性を避ける)。
+	__try {
+		if (lpmsg) {
+			msg_hwnd = lpmsg->hwnd; msg_message = lpmsg->message;
+			msg_wparam = lpmsg->wParam; msg_lparam = lpmsg->lParam;
+		}
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) {
+		;
+	}
 	ret = Old_DispatchMessageA(lpmsg);
-	LOQ_nonzero("windows", "b", "Msg", (size_t)(lpmsg ? sizeof(MSG) : 0), lpmsg);
+	LOQ_nonzero("windows", "ppipp", "Msg", lpmsg, "hWnd", msg_hwnd, "Message", msg_message,
+		"wParam", msg_wparam, "lParam", msg_lparam);
 	return ret;
 }
 
