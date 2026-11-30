@@ -526,41 +526,91 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Hooks
+/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
+// -> hook_window.c に追加 | category="windows" | winapi:Clipboard
+HOOKDEF(BOOL, WINAPI, AddClipboardFormatListener, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hwnd
+) {
+	BOOL ret;
+	ret = Old_AddClipboardFormatListener(hwnd);
+	LOQ_bool("windows", "p", "hwnd", hwnd);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Window Classes
+// REVIEW: 戻り型 LONG_PTR の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(LONG_PTR, WINAPI, GetWindowLongPtrA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hWnd,
+	_In_ int nIndex
+) {
+	LONG_PTR ret;
+	ret = Old_GetWindowLongPtrA(hWnd, nIndex);
+	LOQ_nonzero("windows", "pi", "hWnd", hWnd, "nIndex", nIndex);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Clipboard
+HOOKDEF(BOOL, WINAPI, RemoveClipboardFormatListener, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hwnd
+) {
+	BOOL ret;
+	ret = Old_RemoveClipboardFormatListener(hwnd);
+	LOQ_bool("windows", "p", "hwnd", hwnd);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Window Procedures
 // REVIEW: 戻り型 LRESULT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 hhk: 型 HHOOK は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
 // REVIEW: 引数 wParam: 型 WPARAM を i(int32)で仮記録。要確認
 // REVIEW: 引数 lParam: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(LRESULT, WINAPI, CallNextHookEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HHOOK hhk,
-	_In_ int nCode,
+HOOKDEF(LRESULT, WINAPI, DefWindowProcA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hWnd,
+	_In_ UINT Msg,
 	_In_ WPARAM wParam,
 	_In_ LPARAM lParam
 ) {
 	LRESULT ret;
-	ret = Old_CallNextHookEx(hhk, nCode, wParam, lParam);
-	LOQ_nonzero("windows", "piip", "Hk", hhk, "Code", nCode, "WParam", wParam, "LParam", lParam);
+	ret = Old_DefWindowProcA(hWnd, Msg, wParam, lParam);
+	LOQ_nonzero("windows", "piip", "Wnd", hWnd, "Msg", Msg, "WParam", wParam, "LParam", lParam);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Windows
+HOOKDEF(BOOL, WINAPI, DestroyWindow, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hWnd
+) {
+	BOOL ret;
+	ret = Old_DestroyWindow(hWnd);
+	LOQ_bool("windows", "p", "Wnd", hWnd);
 	return ret;
 }
 
 // -> hook_window.c に追加 | category="windows" | winapi:Messages and Message Queues
 // REVIEW: 戻り型 LRESULT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 lpmsg: 型 const MSG* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(LRESULT, WINAPI, DispatchMessageW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+HOOKDEF(LRESULT, WINAPI, DispatchMessageA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ const MSG* lpmsg
 ) {
 	LRESULT ret;
-	ret = Old_DispatchMessageW(lpmsg);
-	// [可読性7.5] ② 固定サイズ構造体 MSG(入力)。PeekMessageW/TranslateMessage と同一の扱いで、
-	// どのメッセージをディスパッチしたかを追えるようバイト内容を残す。
-	// NULL は log.c の 'b' が 0 バイト扱いにする。
+	ret = Old_DispatchMessageA(lpmsg);
 	LOQ_nonzero("windows", "b", "Msg", (size_t)(lpmsg ? sizeof(MSG) : 0), lpmsg);
 	return ret;
 }
 
+// -> hook_window.c に追加 | category="windows" | winapi:Cursors
+// REVIEW: 戻り型 HCURSOR の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(HCURSOR, WINAPI, LoadCursorW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ HINSTANCE hInstance,
+	_In_ LPCWSTR lpCursorName
+) {
+	HCURSOR ret;
+	ret = Old_LoadCursorW(hInstance, lpCursorName);
+	LOQ_nonzero("windows", "pu", "Instance", hInstance, "CursorName", lpCursorName);
+	return ret;
+}
+
 // -> hook_window.c に追加 | category="windows" | winapi:Messages and Message Queues
-HOOKDEF(BOOL, WINAPI, PeekMessageW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+HOOKDEF(BOOL, WINAPI, PeekMessageA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Out_ LPMSG lpMsg,
 	_In_opt_ HWND hWnd,
 	_In_ UINT wMsgFilterMin,
@@ -568,11 +618,24 @@ HOOKDEF(BOOL, WINAPI, PeekMessageW, // 呼出規約は WINAPI 仮定(socket/nati
 	_In_ UINT wRemoveMsg
 ) {
 	BOOL ret;
-	ret = Old_PeekMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg);
-	// [可読性7.5] Msg は ⑤出力構造体 MSG(windows.h 定義済み)。本検体(window_interaction_monitor)は
-	// **受信したウィンドウメッセージ**で環境を判定するので message/wParam/lParam が核心。
-	// 戻り値が 0 のときはメッセージを取得しておらず中身が無いので成功時のみ読む。
+	ret = Old_PeekMessageA(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg);
+	// [可読性7.5] ⑤出力構造体 MSG。'P' は先頭8バイト(=MSG.hwnd)しか出ない。PeekMessageW と同じく
+	// 戻り値非0(メッセージ取得)の回だけ sizeof(MSG) を読む。0 の回は未設定なので 0 バイト。
 	LOQ_bool("windows", "bpiii", "Msg", (size_t)(ret && lpMsg ? sizeof(MSG) : 0), lpMsg, "Wnd", hWnd, "WMsgFilterMin", wMsgFilterMin, "WMsgFilterMax", wMsgFilterMax, "WRemoveMsg", wRemoveMsg);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Window Classes
+// REVIEW: 戻り型 ATOM の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpwcx: 型 const WNDCLASSEXA* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(ATOM, WINAPI, RegisterClassExA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ const WNDCLASSEXA* lpwcx
+) {
+	ATOM ret;
+	ret = Old_RegisterClassExA(lpwcx);
+	// [可読性7.5] WNDCLASSEXA はバイトダンプではポインタ列で可読でない。読める実体は
+	// lpszClassName(ANSI なので 's')。mitre_129 の RegisterClassExW(u) と同じ扱い。
+	LOQ_nonzero("windows", "ps", "Wcx", lpwcx, "ClassName", lpwcx ? lpwcx->lpszClassName : "");
 	return ret;
 }
 
@@ -588,5 +651,5 @@ HOOKDEF(BOOL, WINAPI, TranslateMessage, // 呼出規約は WINAPI 仮定(socket/
 	LOQ_bool("windows", "b", "Msg", (size_t)(lpMsg ? sizeof(MSG) : 0), lpMsg);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker END <<< */
+/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
 
