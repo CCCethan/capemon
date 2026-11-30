@@ -3930,19 +3930,9 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
-HOOKDEF(BOOL, WINAPI, AddClipboardFormatListener,
-	_In_ HWND hwnd
-);
+/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker BEGIN <<< */
 HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer,
 	_In_ PVOID pvContextBuffer
-);
-HOOKDEF(LONG_PTR, WINAPI, GetWindowLongPtrA,
-	_In_ HWND hWnd,
-	_In_ int nIndex
-);
-HOOKDEF(BOOL, WINAPI, RemoveClipboardFormatListener,
-	_In_ HWND hwnd
 );
 HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize,
 	_In_ ULONG LsaVersion,
@@ -3952,6 +3942,12 @@ HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize,
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
+);
+HOOKDEF(LRESULT, WINAPI, CallNextHookEx,
+	_In_opt_ HHOOK hhk,
+	_In_ int nCode,
+	_In_ WPARAM wParam,
+	_In_ LPARAM lParam
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
@@ -3984,19 +3980,10 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ DWORD dwFlagsAndAttributes,
 	_In_opt_ HANDLE hTemplateFile
 );
-HOOKDEF(LRESULT, WINAPI, DefWindowProcA,
-	_In_ HWND hWnd,
-	_In_ UINT Msg,
-	_In_ WPARAM wParam,
-	_In_ LPARAM lParam
-);
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
 );
-HOOKDEF(BOOL, WINAPI, DestroyWindow,
-	_In_ HWND hWnd
-);
-HOOKDEF(LRESULT, WINAPI, DispatchMessageA,
+HOOKDEF(LRESULT, WINAPI, DispatchMessageW,
 	_In_ const MSG* lpmsg
 );
 HOOKDEF(void, WINAPI, EnterCriticalSection,
@@ -4093,9 +4080,6 @@ HOOKDEF(DWORD, WINAPI, GetModuleFileNameW,
 	_In_opt_ HMODULE hModule,
 	_Out_ LPWSTR lpFilename,
 	_In_ DWORD nSize
-);
-HOOKDEF(HMODULE, WINAPI, GetModuleHandleA,
-	_In_opt_ LPCSTR lpModuleName
 );
 HOOKDEF(BOOL, WINAPI, GetModuleHandleExW,
 	_In_ DWORD dwFlags,
@@ -4221,15 +4205,11 @@ HOOKDEF(int, WINAPI, LCMapStringW,
 HOOKDEF(void, WINAPI, LeaveCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
 );
-HOOKDEF(HCURSOR, WINAPI, LoadCursorW,
-	_In_opt_ HINSTANCE hInstance,
-	_In_ LPCWSTR lpCursorName
-);
 HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
 );
-HOOKDEF(BOOL, WINAPI, PeekMessageA,
+HOOKDEF(BOOL, WINAPI, PeekMessageW,
 	_Out_ LPMSG lpMsg,
 	_In_opt_ HWND hWnd,
 	_In_ UINT wMsgFilterMin,
@@ -4261,9 +4241,6 @@ HOOKDEF(BOOL, WINAPI, ReadFile,
 	_In_ DWORD nNumberOfBytesToRead,
 	_Out_opt_ LPDWORD lpNumberOfBytesRead,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
-);
-HOOKDEF(ATOM, WINAPI, RegisterClassExA,
-	_In_ const WNDCLASSEXA* lpwcx
 );
 HOOKDEF(PVOID, WINAPI, RtlLookupFunctionEntry,
 	_In_ ULONGLONG ControlPc,
@@ -4334,5 +4311,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
+/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker END <<< */
 
