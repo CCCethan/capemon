@@ -1540,14 +1540,14 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_ExitProcess(uExitCode);
-	LOQ_void("process", "i", "uExitCode", uExitCode);
+	LOQ_void("process", "i", "UExitCode", uExitCode);
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
@@ -1556,7 +1556,7 @@ HOOKDEF(BOOL, WINAPI, FreeEnvironmentStringsW, // 呼出規約は WINAPI 仮定(
 ) {
 	BOOL ret;
 	ret = Old_FreeEnvironmentStringsW(lpszEnvironmentBlock);
-	LOQ_bool("process", "u", "lpszEnvironmentBlock", lpszEnvironmentBlock);
+	LOQ_bool("process", "u", "SzEnvironmentBlock", lpszEnvironmentBlock);
 	return ret;
 }
 
@@ -1566,7 +1566,7 @@ HOOKDEF(BOOL, WINAPI, FreeLibrary, // 呼出規約は WINAPI 仮定(socket/nativ
 ) {
 	BOOL ret;
 	ret = Old_FreeLibrary(hModule);
-	LOQ_bool("process", "p", "hModule", hModule);
+	LOQ_bool("process", "p", "Module", hModule);
 	return ret;
 }
 
@@ -1611,7 +1611,17 @@ HOOKDEF(DWORD, WINAPI, GetModuleFileNameW, // 呼出規約は WINAPI 仮定(sock
 ) {
 	DWORD ret;
 	ret = Old_GetModuleFileNameW(hModule, lpFilename, nSize);
-	LOQ_nonzero("process", "pFi", "hModule", hModule, "lpFilename", lpFilename, "nSize", nSize);
+	LOQ_nonzero("process", "pFi", "Module", hModule, "Filename", lpFilename, "Size", nSize);
+	return ret;
+}
+
+// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
+HOOKDEF(HMODULE, WINAPI, GetModuleHandleA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCSTR lpModuleName
+) {
+	HMODULE ret;
+	ret = Old_GetModuleHandleA(lpModuleName);
+	LOQ_nonnull("process", "f", "ModuleName", lpModuleName);
 	return ret;
 }
 
@@ -1623,7 +1633,7 @@ HOOKDEF(BOOL, WINAPI, GetModuleHandleExW, // 呼出規約は WINAPI 仮定(socke
 ) {
 	BOOL ret;
 	ret = Old_GetModuleHandleExW(dwFlags, lpModuleName, phModule);
-	LOQ_bool("process", "iFp", "dwFlags", dwFlags, "lpModuleName", lpModuleName, "phModule", phModule);
+	LOQ_bool("process", "iFp", "Flags", dwFlags, "ModuleName", lpModuleName, "HModule", phModule);
 	return ret;
 }
 
@@ -1633,7 +1643,7 @@ HOOKDEF(HMODULE, WINAPI, GetModuleHandleW, // 呼出規約は WINAPI 仮定(sock
 ) {
 	HMODULE ret;
 	ret = Old_GetModuleHandleW(lpModuleName);
-	LOQ_nonnull("process", "F", "lpModuleName", lpModuleName);
+	LOQ_nonnull("process", "F", "ModuleName", lpModuleName);
 	return ret;
 }
 
@@ -1644,7 +1654,7 @@ HOOKDEF(FARPROC, WINAPI, GetProcAddress, // 呼出規約は WINAPI 仮定(socket
 ) {
 	FARPROC ret;
 	ret = Old_GetProcAddress(hModule, lpProcName);
-	LOQ_nonnull("process", "ps", "hModule", hModule, "lpProcName", lpProcName);
+	LOQ_nonnull("process", "ps", "Module", hModule, "ProcName", lpProcName);
 	return ret;
 }
 
@@ -1667,7 +1677,7 @@ HOOKDEF(VOID, WINAPI, GetStartupInfoW, // 呼出規約は WINAPI 仮定(socket/n
 	// [7.5] ② 固定サイズ構造体: STARTUPINFOW は定義済み(引数型が通っている)。
 	//       dwFlags/wShowWindow/dwX/dwY 等が読める。文字列メンバは呼び出し失敗時に
 	//       未初期化ポインタになりうるので u では読まず、バイトダンプに留める。
-	LOQ_void("process", "b", "lpStartupInfo", sizeof(STARTUPINFOW), lpStartupInfo);
+	LOQ_void("process", "b", "StartupInfo", sizeof(STARTUPINFOW), lpStartupInfo);
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:System Information Functions
@@ -1686,7 +1696,7 @@ HOOKDEF(VOID, WINAPI, Sleep, // 呼出規約は WINAPI 仮定(socket/native/CRT�
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_Sleep(dwMilliseconds);
-	LOQ_void("process", "i", "dwMilliseconds", dwMilliseconds);
+	LOQ_void("process", "i", "Milliseconds", dwMilliseconds);
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
@@ -1696,7 +1706,7 @@ HOOKDEF(BOOL, WINAPI, TerminateProcess, // 呼出規約は WINAPI 仮定(socket/
 ) {
 	BOOL ret;
 	ret = Old_TerminateProcess(hProcess, uExitCode);
-	LOQ_bool("process", "pi", "hProcess", hProcess, "uExitCode", uExitCode);
+	LOQ_bool("process", "pi", "Process", hProcess, "UExitCode", uExitCode);
 	return ret;
 }
 
@@ -1717,7 +1727,7 @@ HOOKDEF(BOOL, WINAPI, TlsFree, // 呼出規約は WINAPI 仮定(socket/native/CR
 ) {
 	BOOL ret;
 	ret = Old_TlsFree(dwTlsIndex);
-	LOQ_bool("process", "i", "dwTlsIndex", dwTlsIndex);
+	LOQ_bool("process", "i", "TlsIndex", dwTlsIndex);
 	return ret;
 }
 
@@ -1727,7 +1737,7 @@ HOOKDEF(LPVOID, WINAPI, TlsGetValue, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	LPVOID ret;
 	ret = Old_TlsGetValue(dwTlsIndex);
-	LOQ_nonnull("process", "i", "dwTlsIndex", dwTlsIndex);
+	LOQ_nonnull("process", "i", "TlsIndex", dwTlsIndex);
 	return ret;
 }
 
@@ -1739,8 +1749,8 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 ) {
 	BOOL ret;
 	ret = Old_TlsSetValue(dwTlsIndex, lpTlsValue);
-	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
+	LOQ_bool("process", "ip", "TlsIndex", dwTlsIndex, "TlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
 
