@@ -178,14 +178,14 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 HOOKDEF(void, WINAPI, DeleteCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_DeleteCriticalSection(lpCriticalSection);
-	LOQ_void("sync", "P", "CriticalSection", lpCriticalSection);
+	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
@@ -194,7 +194,7 @@ HOOKDEF(void, WINAPI, EnterCriticalSection, // 呼出規約は WINAPI 仮定(soc
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_EnterCriticalSection(lpCriticalSection);
-	LOQ_void("sync", "P", "CriticalSection", lpCriticalSection);
+	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
@@ -204,7 +204,7 @@ HOOKDEF(BOOL, WINAPI, InitializeCriticalSectionAndSpinCount, // 呼出規約は 
 ) {
 	BOOL ret;
 	ret = Old_InitializeCriticalSectionAndSpinCount(lpCriticalSection, dwSpinCount);
-	LOQ_bool("sync", "Pi", "CriticalSection", lpCriticalSection, "SpinCount", dwSpinCount);
+	LOQ_bool("sync", "Pi", "lpCriticalSection", lpCriticalSection, "dwSpinCount", dwSpinCount);
 	return ret;
 }
 
@@ -216,7 +216,7 @@ HOOKDEF(BOOL, WINAPI, InitializeCriticalSectionEx, // 呼出規約は WINAPI 仮
 ) {
 	BOOL ret;
 	ret = Old_InitializeCriticalSectionEx(lpCriticalSection, dwSpinCount, Flags);
-	LOQ_bool("sync", "Pii", "CriticalSection", lpCriticalSection, "SpinCount", dwSpinCount, "Flags", Flags);
+	LOQ_bool("sync", "Pii", "lpCriticalSection", lpCriticalSection, "dwSpinCount", dwSpinCount, "Flags", Flags);
 	return ret;
 }
 
@@ -226,7 +226,19 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection, // 呼出規約は WINAPI 仮定(soc
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_LeaveCriticalSection(lpCriticalSection);
-	LOQ_void("sync", "P", "CriticalSection", lpCriticalSection);
+	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
 }
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
+
+// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hHandle,
+	_In_ DWORD dwMilliseconds
+) {
+	DWORD ret;
+	ret = Old_WaitForSingleObject(hHandle, dwMilliseconds);
+	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
+	return ret;
+}
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 END <<< */
 

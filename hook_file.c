@@ -1929,7 +1929,7 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 BEGIN <<< */
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -1956,7 +1956,7 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW, // 呼出規約は WINAPI 仮定(socket/nat
 	// [7.5] ② 固定サイズ構造体: SECURITY_ATTRIBUTES(引数型が通っている=定義済み)。
 	//       CreatePipe.PipeAttributes と同一の扱い。bInheritHandle が読めるのが要点。
 	//       多くの呼び出しで NULL だが b は NULL 安全。
-	LOQ_handle("filesystem", "Fiibiip", "FileName", lpFileName, "DesiredAccess", dwDesiredAccess, "ShareMode", dwShareMode, "SecurityAttributes", sizeof(SECURITY_ATTRIBUTES), lpSecurityAttributes, "CreationDisposition", dwCreationDisposition, "FlagsAndAttributes", dwFlagsAndAttributes, "TemplateFile", hTemplateFile);
+	LOQ_handle("filesystem", "Fiibiip", "lpFileName", lpFileName, "dwDesiredAccess", dwDesiredAccess, "dwShareMode", dwShareMode, "lpSecurityAttributes", sizeof(SECURITY_ATTRIBUTES), lpSecurityAttributes, "dwCreationDisposition", dwCreationDisposition, "dwFlagsAndAttributes", dwFlagsAndAttributes, "hTemplateFile", hTemplateFile);
 	return ret;
 }
 
@@ -1966,7 +1966,7 @@ HOOKDEF(BOOL, WINAPI, FindClose, // 呼出規約は WINAPI 仮定(socket/native/
 ) {
 	BOOL ret;
 	ret = Old_FindClose(hFindFile);
-	LOQ_bool("filesystem", "p", "FindFile", hFindFile);
+	LOQ_bool("filesystem", "p", "hFindFile", hFindFile);
 	return ret;
 }
 
@@ -1976,7 +1976,7 @@ HOOKDEF(BOOL, WINAPI, FlushFileBuffers, // 呼出規約は WINAPI 仮定(socket/
 ) {
 	BOOL ret;
 	ret = Old_FlushFileBuffers(hFile);
-	LOQ_bool("filesystem", "p", "File", hFile);
+	LOQ_bool("filesystem", "p", "hFile", hFile);
 	return ret;
 }
 
@@ -1987,7 +1987,7 @@ HOOKDEF(BOOL, WINAPI, GetFileSizeEx, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	BOOL ret;
 	ret = Old_GetFileSizeEx(hFile, lpFileSize);
-	LOQ_bool("filesystem", "pX", "File", hFile, "FileSize", lpFileSize);
+	LOQ_bool("filesystem", "pX", "hFile", hFile, "lpFileSize", lpFileSize);
 	return ret;
 }
 
@@ -1998,7 +1998,7 @@ HOOKDEF(DWORD, WINAPI, GetFileType, // 呼出規約は WINAPI 仮定(socket/nati
 ) {
 	DWORD ret;
 	ret = Old_GetFileType(hFile);
-	LOQ_nonzero("filesystem", "p", "File", hFile);
+	LOQ_nonzero("filesystem", "p", "hFile", hFile);
 	return ret;
 }
 
@@ -2016,7 +2016,7 @@ HOOKDEF(BOOL, WINAPI, ReadFile, // 呼出規約は WINAPI 仮定(socket/native/C
 	// [7.5] ⑤/単一出力バッファ: 実書込長は *lpNumberOfBytesRead(観測 37)。容量 nNumberOfBytesToRead
 	//       で上限を締め、非同期時に NULL になりうるので三項でガードしてから参照する。
 	//       ※ 提案の (size_t)(ret < NumberOfBytesToRead ? ...) は誤り — ret は BOOL(1)なので1バイトになる。
-	LOQ_bool("filesystem", "pbiIP", "File", hFile, "Buffer", (size_t)(lpNumberOfBytesRead ? (*lpNumberOfBytesRead < nNumberOfBytesToRead ? *lpNumberOfBytesRead : nNumberOfBytesToRead) : 0), lpBuffer, "NumberOfBytesToRead", nNumberOfBytesToRead, "NumberOfBytesRead", lpNumberOfBytesRead, "Overlapped", lpOverlapped);
+	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)(lpNumberOfBytesRead ? (*lpNumberOfBytesRead < nNumberOfBytesToRead ? *lpNumberOfBytesRead : nNumberOfBytesToRead) : 0), lpBuffer, "nNumberOfBytesToRead", nNumberOfBytesToRead, "lpNumberOfBytesRead", lpNumberOfBytesRead, "lpOverlapped", lpOverlapped);
 	return ret;
 }
 
@@ -2042,7 +2042,7 @@ HOOKDEF(BOOL, WINAPI, SetFilePointerEx, // 呼出規約は WINAPI 仮定(socket/
 ) {
 	BOOL ret;
 	ret = Old_SetFilePointerEx(hFile, liDistanceToMove, lpNewFilePointer, dwMoveMethod);
-	LOQ_bool("filesystem", "pxXi", "File", hFile, "LiDistanceToMove", liDistanceToMove, "NewFilePointer", lpNewFilePointer, "MoveMethod", dwMoveMethod);
+	LOQ_bool("filesystem", "pxXi", "hFile", hFile, "liDistanceToMove", liDistanceToMove, "lpNewFilePointer", lpNewFilePointer, "dwMoveMethod", dwMoveMethod);
 	return ret;
 }
 
@@ -2057,8 +2057,8 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 ) {
 	BOOL ret;
 	ret = Old_WriteFile(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, lpOverlapped);
-	LOQ_bool("filesystem", "pbiIP", "File", hFile, "Buffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "NumberOfBytesToWrite", nNumberOfBytesToWrite, "NumberOfBytesWritten", lpNumberOfBytesWritten, "Overlapped", lpOverlapped);
+	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 END <<< */
 

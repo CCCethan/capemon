@@ -2008,41 +2008,31 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:Authentication
-// REVIEW: 戻り型 SECURITY_STATUS の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 pvContextBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PVOID pvContextBuffer
-) {
-	SECURITY_STATUS ret;
-	ret = Old_FreeContextBuffer(pvContextBuffer);
-	LOQ_nonzero("misc", "p", "pvContextBuffer", pvContextBuffer);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:Authentication
-HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ ULONG LsaVersion,
-	_Out_ PULONG PackageVersion,
-	_Out_ PSECPKG_USER_FUNCTION_TABLE* ppTables,
-	_Out_ PULONG pcTables
-) {
-	NTSTATUS ret;
-	ret = Old_SpUserModeInitialize(LsaVersion, PackageVersion, ppTables, pcTables);
-	LOQ_ntstatus("misc", "iIPI", "LsaVersion", LsaVersion, "PackageVersion", PackageVersion, "ppTables", ppTables, "pcTables", pcTables);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
 ) {
 	BOOL ret;
 	ret = Old_CloseHandle(hObject);
-	LOQ_bool("misc", "p", "Object", hObject);
+	LOQ_bool("misc", "p", "hObject", hObject);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Pipes
+// REVIEW: 引数 lpPipeAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, CreatePipe, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PHANDLE hReadPipe,
+	_Out_ PHANDLE hWritePipe,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpPipeAttributes,
+	_In_ DWORD nSize
+) {
+	BOOL ret;
+	ret = Old_CreatePipe(hReadPipe, hWritePipe, lpPipeAttributes, nSize);
+	// [7.5] ② 固定サイズ構造体: desc どおり SECURITY_ATTRIBUTES。引数型が通っている=定義済み。
+	//       bInheritHandle(子プロセスへ継承するか)が読めるのが要点。
+	//       ※ 容量候補として出た Size(=1024) はパイプのバッファサイズで構造体長ではない。
+	LOQ_bool("misc", "PPbi", "hReadPipe", hReadPipe, "hWritePipe", hWritePipe, "lpPipeAttributes", sizeof(SECURITY_ATTRIBUTES), lpPipeAttributes, "nSize", nSize);
 	return ret;
 }
 
@@ -2058,7 +2048,7 @@ HOOKDEF(BOOL, WINAPI, EnumSystemLocalesEx, // 呼出規約は WINAPI 仮定(sock
 ) {
 	BOOL ret;
 	ret = Old_EnumSystemLocalesEx(lpLocaleEnumProcEx, dwFlags, lParam, lpReserved);
-	LOQ_bool("misc", "iipp", "LocaleEnumProcEx", lpLocaleEnumProcEx, "Flags", dwFlags, "LParam", lParam, "Reserved", lpReserved);
+	LOQ_bool("misc", "iipp", "lpLocaleEnumProcEx", lpLocaleEnumProcEx, "dwFlags", dwFlags, "lParam", lParam, "lpReserved", lpReserved);
 	return ret;
 }
 
@@ -2070,7 +2060,19 @@ HOOKDEF(BOOL, WINAPI, EnumSystemLocalesW, // 呼出規約は WINAPI 仮定(socke
 ) {
 	BOOL ret;
 	ret = Old_EnumSystemLocalesW(lpLocaleEnumProc, dwFlags);
-	LOQ_bool("misc", "ii", "LocaleEnumProc", lpLocaleEnumProc, "Flags", dwFlags);
+	LOQ_bool("misc", "ii", "lpLocaleEnumProc", lpLocaleEnumProc, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authentication
+// REVIEW: 戻り型 SECURITY_STATUS の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 pvContextBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PVOID pvContextBuffer
+) {
+	SECURITY_STATUS ret;
+	ret = Old_FreeContextBuffer(pvContextBuffer);
+	LOQ_nonzero("misc", "p", "pvContextBuffer", pvContextBuffer);
 	return ret;
 }
 
@@ -2094,7 +2096,7 @@ HOOKDEF(BOOL, WINAPI, GetCPInfo, // 呼出規約は WINAPI 仮定(socket/native/
 	ret = Old_GetCPInfo(CodePage, lpCPInfo);
 	// [7.5] ② 固定サイズ構造体: CPINFO は引数型 LPCPINFO が通っている=ビルドで定義済み。
 	//       sizeof を長さにバイトダンプ(MaxCharSize/DefaultChar/LeadByte が読める)。
-	LOQ_bool("misc", "ib", "CodePage", CodePage, "CPInfo", sizeof(CPINFO), lpCPInfo);
+	LOQ_bool("misc", "ib", "CodePage", CodePage, "lpCPInfo", sizeof(CPINFO), lpCPInfo);
 	return ret;
 }
 
@@ -2112,7 +2114,7 @@ HOOKDEF(int, WINAPI, GetDateFormatEx, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	int ret;
 	ret = Old_GetDateFormatEx(lpLocaleName, dwFlags, lpDate, lpFormat, lpDateStr, cchDate, lpCalendar);
-	LOQ_nonzero("misc", "uipuuiu", "LocaleName", lpLocaleName, "Flags", dwFlags, "Date", lpDate, "Format", lpFormat, "DateStr", lpDateStr, "Date", cchDate, "Calendar", lpCalendar);
+	LOQ_nonzero("misc", "uipuuiu", "lpLocaleName", lpLocaleName, "dwFlags", dwFlags, "lpDate", lpDate, "lpFormat", lpFormat, "lpDateStr", lpDateStr, "cchDate", cchDate, "lpCalendar", lpCalendar);
 	return ret;
 }
 
@@ -2130,7 +2132,7 @@ HOOKDEF(int, WINAPI, GetDateFormatW, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	int ret;
 	ret = Old_GetDateFormatW(Locale, dwFlags, lpDate, lpFormat, lpDateStr, cchDate);
-	LOQ_nonzero("misc", "iipuui", "Locale", Locale, "Flags", dwFlags, "Date", lpDate, "Format", lpFormat, "DateStr", lpDateStr, "Date", cchDate);
+	LOQ_nonzero("misc", "iipuui", "Locale", Locale, "dwFlags", dwFlags, "lpDate", lpDate, "lpFormat", lpFormat, "lpDateStr", lpDateStr, "cchDate", cchDate);
 	return ret;
 }
 
@@ -2155,7 +2157,7 @@ HOOKDEF(int, WINAPI, GetLocaleInfoEx, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	int ret;
 	ret = Old_GetLocaleInfoEx(lpLocaleName, LCType, lpLCData, cchData);
-	LOQ_nonzero("misc", "uiui", "LocaleName", lpLocaleName, "LCType", LCType, "LCData", lpLCData, "Data", cchData);
+	LOQ_nonzero("misc", "uiui", "lpLocaleName", lpLocaleName, "LCType", LCType, "lpLCData", lpLCData, "cchData", cchData);
 	return ret;
 }
 
@@ -2171,7 +2173,7 @@ HOOKDEF(int, WINAPI, GetLocaleInfoW, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	int ret;
 	ret = Old_GetLocaleInfoW(Locale, LCType, lpLCData, cchData);
-	LOQ_nonzero("misc", "iiui", "Locale", Locale, "LCType", LCType, "LCData", lpLCData, "Data", cchData);
+	LOQ_nonzero("misc", "iiui", "Locale", Locale, "LCType", LCType, "lpLCData", lpLCData, "cchData", cchData);
 	return ret;
 }
 
@@ -2195,7 +2197,7 @@ HOOKDEF(BOOL, WINAPI, GetStringTypeW, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	BOOL ret;
 	ret = Old_GetStringTypeW(dwInfoType, lpSrcStr, cchSrc, lpCharType);
-	LOQ_bool("misc", "iuiI", "InfoType", dwInfoType, "SrcStr", lpSrcStr, "Src", cchSrc, "CharType", lpCharType);
+	LOQ_bool("misc", "iuiI", "dwInfoType", dwInfoType, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpCharType", lpCharType);
 	return ret;
 }
 
@@ -2212,7 +2214,7 @@ HOOKDEF(int, WINAPI, GetTimeFormatEx, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	int ret;
 	ret = Old_GetTimeFormatEx(lpLocaleName, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime);
-	LOQ_nonzero("misc", "uipuui", "LocaleName", lpLocaleName, "Flags", dwFlags, "Time", lpTime, "Format", lpFormat, "TimeStr", lpTimeStr, "Time", cchTime);
+	LOQ_nonzero("misc", "uipuui", "lpLocaleName", lpLocaleName, "dwFlags", dwFlags, "lpTime", lpTime, "lpFormat", lpFormat, "lpTimeStr", lpTimeStr, "cchTime", cchTime);
 	return ret;
 }
 
@@ -2230,7 +2232,7 @@ HOOKDEF(int, WINAPI, GetTimeFormatW, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	int ret;
 	ret = Old_GetTimeFormatW(Locale, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime);
-	LOQ_nonzero("misc", "iipuui", "Locale", Locale, "Flags", dwFlags, "Time", lpTime, "Format", lpFormat, "TimeStr", lpTimeStr, "Time", cchTime);
+	LOQ_nonzero("misc", "iipuui", "Locale", Locale, "dwFlags", dwFlags, "lpTime", lpTime, "lpFormat", lpFormat, "lpTimeStr", lpTimeStr, "cchTime", cchTime);
 	return ret;
 }
 
@@ -2243,7 +2245,7 @@ HOOKDEF(DWORD, WINAPI, GetTimeZoneInformation, // 呼出規約は WINAPI 仮定(
 	ret = Old_GetTimeZoneInformation(lpTimeZoneInformation);
 	// [7.5] ② 固定サイズ構造体: TIME_ZONE_INFORMATION は定義済み(引数型が通っている)。
 	//       Bias/StandardName/DaylightName を含む 172 バイトをダンプ。
-	LOQ_nonzero("misc", "b", "TimeZoneInformation", sizeof(TIME_ZONE_INFORMATION), lpTimeZoneInformation);
+	LOQ_nonzero("misc", "b", "lpTimeZoneInformation", sizeof(TIME_ZONE_INFORMATION), lpTimeZoneInformation);
 	return ret;
 }
 
@@ -2255,7 +2257,7 @@ HOOKDEF(int, WINAPI, GetUserDefaultLocaleName, // 呼出規約は WINAPI 仮定(
 ) {
 	int ret;
 	ret = Old_GetUserDefaultLocaleName(lpLocaleName, cchLocaleName);
-	LOQ_nonzero("misc", "ui", "LocaleName", lpLocaleName, "LocaleName", cchLocaleName);
+	LOQ_nonzero("misc", "ui", "lpLocaleName", lpLocaleName, "cchLocaleName", cchLocaleName);
 	return ret;
 }
 
@@ -2267,7 +2269,7 @@ HOOKDEF(LPVOID, WINAPI, HeapAlloc, // 呼出規約は WINAPI 仮定(socket/nativ
 ) {
 	LPVOID ret;
 	ret = Old_HeapAlloc(hHeap, dwFlags, dwBytes);
-	LOQ_nonnull("misc", "pii", "Heap", hHeap, "Flags", dwFlags, "Bytes", dwBytes);
+	LOQ_nonnull("misc", "pii", "hHeap", hHeap, "dwFlags", dwFlags, "dwBytes", dwBytes);
 	return ret;
 }
 
@@ -2280,7 +2282,7 @@ HOOKDEF(BOOL, WINAPI, HeapFree, // 呼出規約は WINAPI 仮定(socket/native/C
 ) {
 	BOOL ret;
 	ret = Old_HeapFree(hHeap, dwFlags, lpMem);
-	LOQ_bool("misc", "pip", "Heap", hHeap, "Flags", dwFlags, "Mem", lpMem);
+	LOQ_bool("misc", "pip", "hHeap", hHeap, "dwFlags", dwFlags, "lpMem", lpMem);
 	return ret;
 }
 
@@ -2294,7 +2296,7 @@ HOOKDEF(LPVOID, WINAPI, HeapReAlloc, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	LPVOID ret;
 	ret = Old_HeapReAlloc(hHeap, dwFlags, lpMem, dwBytes);
-	LOQ_nonnull("misc", "pibi", "Heap", hHeap, "Flags", dwFlags, "Mem", (size_t)dwBytes, lpMem, "Bytes", dwBytes);
+	LOQ_nonnull("misc", "pibi", "hHeap", hHeap, "dwFlags", dwFlags, "lpMem", (size_t)dwBytes, lpMem, "dwBytes", dwBytes);
 	return ret;
 }
 
@@ -2308,7 +2310,7 @@ HOOKDEF(SIZE_T, WINAPI, HeapSize, // 呼出規約は WINAPI 仮定(socket/native
 ) {
 	SIZE_T ret;
 	ret = Old_HeapSize(hHeap, dwFlags, lpMem);
-	LOQ_nonzero("misc", "pip", "Heap", hHeap, "Flags", dwFlags, "Mem", lpMem);
+	LOQ_nonzero("misc", "pip", "hHeap", hHeap, "dwFlags", dwFlags, "lpMem", lpMem);
 	return ret;
 }
 
@@ -2330,7 +2332,7 @@ HOOKDEF(BOOL, WINAPI, IsValidLocale, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	BOOL ret;
 	ret = Old_IsValidLocale(Locale, dwFlags);
-	LOQ_bool("misc", "ii", "Locale", Locale, "Flags", dwFlags);
+	LOQ_bool("misc", "ii", "Locale", Locale, "dwFlags", dwFlags);
 	return ret;
 }
 
@@ -2340,7 +2342,7 @@ HOOKDEF(BOOL, WINAPI, IsValidLocaleName, // 呼出規約は WINAPI 仮定(socket
 ) {
 	BOOL ret;
 	ret = Old_IsValidLocaleName(lpLocaleName);
-	LOQ_bool("misc", "u", "LocaleName", lpLocaleName);
+	LOQ_bool("misc", "u", "lpLocaleName", lpLocaleName);
 	return ret;
 }
 
@@ -2355,7 +2357,7 @@ HOOKDEF(int, WINAPI, LCIDToLocaleName, // 呼出規約は WINAPI 仮定(socket/n
 ) {
 	int ret;
 	ret = Old_LCIDToLocaleName(Locale, lpName, cchName, dwFlags);
-	LOQ_nonzero("misc", "iuii", "Locale", Locale, "Name", lpName, "Name", cchName, "Flags", dwFlags);
+	LOQ_nonzero("misc", "iuii", "Locale", Locale, "lpName", lpName, "cchName", cchName, "dwFlags", dwFlags);
 	return ret;
 }
 
@@ -2377,7 +2379,7 @@ HOOKDEF(int, WINAPI, LCMapStringEx, // 呼出規約は WINAPI 仮定(socket/nati
 ) {
 	int ret;
 	ret = Old_LCMapStringEx(lpLocaleName, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest, lpVersionInformation, lpReserved, sortHandle);
-	LOQ_nonzero("misc", "uiuiuippp", "LocaleName", lpLocaleName, "MapFlags", dwMapFlags, "SrcStr", lpSrcStr, "Src", cchSrc, "DestStr", lpDestStr, "Dest", cchDest, "VersionInformation", lpVersionInformation, "Reserved", lpReserved, "SortHandle", sortHandle);
+	LOQ_nonzero("misc", "uiuiuippp", "lpLocaleName", lpLocaleName, "dwMapFlags", dwMapFlags, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpDestStr", lpDestStr, "cchDest", cchDest, "lpVersionInformation", lpVersionInformation, "lpReserved", lpReserved, "sortHandle", sortHandle);
 	return ret;
 }
 
@@ -2394,7 +2396,7 @@ HOOKDEF(int, WINAPI, LCMapStringW, // 呼出規約は WINAPI 仮定(socket/nativ
 ) {
 	int ret;
 	ret = Old_LCMapStringW(Locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest);
-	LOQ_nonzero("misc", "iiuiui", "Locale", Locale, "MapFlags", dwMapFlags, "SrcStr", lpSrcStr, "Src", cchSrc, "DestStr", lpDestStr, "Dest", cchDest);
+	LOQ_nonzero("misc", "iiuiui", "Locale", Locale, "dwMapFlags", dwMapFlags, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpDestStr", lpDestStr, "cchDest", cchDest);
 	return ret;
 }
 
@@ -2406,7 +2408,7 @@ HOOKDEF(LCID, WINAPI, LocaleNameToLCID, // 呼出規約は WINAPI 仮定(socket/
 ) {
 	LCID ret;
 	ret = Old_LocaleNameToLCID(lpName, dwFlags);
-	LOQ_nonzero("misc", "ui", "Name", lpName, "Flags", dwFlags);
+	LOQ_nonzero("misc", "ui", "lpName", lpName, "dwFlags", dwFlags);
 	return ret;
 }
 
@@ -2416,7 +2418,7 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter, // 呼出規約は WINAPI 仮定(
 ) {
 	BOOL ret;
 	ret = Old_QueryPerformanceCounter(lpPerformanceCount);
-	LOQ_bool("misc", "X", "PerformanceCount", lpPerformanceCount);
+	LOQ_bool("misc", "X", "lpPerformanceCount", lpPerformanceCount);
 	return ret;
 }
 
@@ -2426,7 +2428,7 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency, // 呼出規約は WINAPI 仮�
 ) {
 	BOOL ret;
 	ret = Old_QueryPerformanceFrequency(lpFrequency);
-	LOQ_bool("misc", "X", "Frequency", lpFrequency);
+	LOQ_bool("misc", "X", "lpFrequency", lpFrequency);
 	return ret;
 }
 
@@ -2439,7 +2441,7 @@ HOOKDEF(void, WINAPI, RaiseException, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_RaiseException(dwExceptionCode, dwExceptionFlags, nNumberOfArguments, lpArguments);
-	LOQ_void("misc", "iiiI", "ExceptionCode", dwExceptionCode, "ExceptionFlags", dwExceptionFlags, "NumberOfArguments", nNumberOfArguments, "Arguments", lpArguments);
+	LOQ_void("misc", "iiiI", "dwExceptionCode", dwExceptionCode, "dwExceptionFlags", dwExceptionFlags, "nNumberOfArguments", nNumberOfArguments, "lpArguments", lpArguments);
 }
 
 // -> hook_misc.c に追加 | category="misc" | winapi:Error Handling
@@ -2477,7 +2479,7 @@ HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW, // 呼出規約は WINAPI 仮定(
 ) {
 	BOOL ret;
 	ret = Old_SetEnvironmentVariableW(lpName, lpValue);
-	LOQ_bool("misc", "uu", "Name", lpName, "Value", lpValue);
+	LOQ_bool("misc", "uu", "lpName", lpName, "lpValue", lpValue);
 	return ret;
 }
 
@@ -2487,7 +2489,20 @@ HOOKDEF(void, WINAPI, SetLastError, // 呼出規約は WINAPI 仮定(socket/nati
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_SetLastError(dwErrCode);
-	LOQ_void("misc", "i", "ErrCode", dwErrCode);
+	LOQ_void("misc", "i", "dwErrCode", dwErrCode);
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authentication
+HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ ULONG LsaVersion,
+	_Out_ PULONG PackageVersion,
+	_Out_ PVOID* ppTables,
+	_Out_ PULONG pcTables
+) {
+	NTSTATUS ret;
+	ret = Old_SpUserModeInitialize(LsaVersion, PackageVersion, ppTables, pcTables);
+	LOQ_ntstatus("misc", "iIPI", "LsaVersion", LsaVersion, "PackageVersion", PackageVersion, "ppTables", ppTables, "pcTables", pcTables);
+	return ret;
 }
 
 // -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
@@ -2500,8 +2515,8 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	BOOL ret;
 	ret = Old_VirtualProtect(lpAddress, dwSize, flNewProtect, lpflOldProtect);
-	LOQ_bool("misc", "biiI", "Address", (size_t)dwSize, lpAddress, "Size", dwSize, "LNewProtect", flNewProtect, "FlOldProtect", lpflOldProtect);
+	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 END <<< */
 

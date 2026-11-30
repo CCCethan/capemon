@@ -72,7 +72,7 @@ HOOKDEF(HRESULT, WINAPI, WbemLocator_ConnectServer,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 BEGIN <<< */
 // -> hook_com.c に追加 | category="com" | winapi:National Language Support (NLS)
 // REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 lpVersionInformation: 型 LPNLSVERSIONINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
@@ -91,7 +91,7 @@ HOOKDEF(int, WINAPI, CompareStringEx, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	int ret;
 	ret = Old_CompareStringEx(lpLocaleName, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2, lpVersionInformation, lpReserved, lParam);
-	LOQ_nonzero("com", "uiuiuippp", "LocaleName", lpLocaleName, "CmpFlags", dwCmpFlags, "String1", lpString1, "Count1", cchCount1, "String2", lpString2, "Count2", cchCount2, "VersionInformation", lpVersionInformation, "Reserved", lpReserved, "LParam", lParam);
+	LOQ_nonzero("com", "uiuiuippp", "lpLocaleName", lpLocaleName, "dwCmpFlags", dwCmpFlags, "lpString1", lpString1, "cchCount1", cchCount1, "lpString2", lpString2, "cchCount2", cchCount2, "lpVersionInformation", lpVersionInformation, "lpReserved", lpReserved, "lParam", lParam);
 	return ret;
 }
 
@@ -108,7 +108,7 @@ HOOKDEF(int, WINAPI, CompareStringW, // 呼出規約は WINAPI 仮定(socket/nat
 ) {
 	int ret;
 	ret = Old_CompareStringW(Locale, dwCmpFlags, lpString1, cchCount1, lpString2, cchCount2);
-	LOQ_nonzero("com", "iiuiui", "Locale", Locale, "CmpFlags", dwCmpFlags, "String1", lpString1, "Count1", cchCount1, "String2", lpString2, "Count2", cchCount2);
+	LOQ_nonzero("com", "iiuiui", "Locale", Locale, "dwCmpFlags", dwCmpFlags, "lpString1", lpString1, "cchCount1", cchCount1, "lpString2", lpString2, "cchCount2", cchCount2);
 	return ret;
 }
 
@@ -119,7 +119,7 @@ HOOKDEF(BOOL, WINAPI, GetConsoleMode, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	BOOL ret;
 	ret = Old_GetConsoleMode(hConsoleHandle, lpMode);
-	LOQ_bool("com", "pI", "ConsoleHandle", hConsoleHandle, "Mode", lpMode);
+	LOQ_bool("com", "pI", "hConsoleHandle", hConsoleHandle, "lpMode", lpMode);
 	return ret;
 }
 
@@ -140,7 +140,7 @@ HOOKDEF(HANDLE, WINAPI, GetStdHandle, // 呼出規約は WINAPI 仮定(socket/na
 ) {
 	HANDLE ret;
 	ret = Old_GetStdHandle(nStdHandle);
-	LOQ_handle("com", "i", "StdHandle", nStdHandle);
+	LOQ_handle("com", "i", "nStdHandle", nStdHandle);
 	return ret;
 }
 
@@ -156,7 +156,7 @@ HOOKDEF(BOOL, WINAPI, ReadConsoleW, // 呼出規約は WINAPI 仮定(socket/nati
 ) {
 	BOOL ret;
 	ret = Old_ReadConsoleW(hConsoleInput, lpBuffer, nNumberOfCharsToRead, lpNumberOfCharsRead, pInputControl);
-	LOQ_bool("com", "ppiIp", "ConsoleInput", hConsoleInput, "Buffer", lpBuffer, "NumberOfCharsToRead", nNumberOfCharsToRead, "NumberOfCharsRead", lpNumberOfCharsRead, "InputControl", pInputControl);
+	LOQ_bool("com", "ppiIp", "hConsoleInput", hConsoleInput, "lpBuffer", lpBuffer, "nNumberOfCharsToRead", nNumberOfCharsToRead, "lpNumberOfCharsRead", lpNumberOfCharsRead, "pInputControl", pInputControl);
 	return ret;
 }
 
@@ -167,8 +167,8 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle, // 呼出規約は WINAPI 仮定(socket/nati
 ) {
 	BOOL ret;
 	ret = Old_SetStdHandle(nStdHandle, hHandle);
-	LOQ_bool("com", "ip", "StdHandle", nStdHandle, "Handle", hHandle);
+	LOQ_bool("com", "ip", "nStdHandle", nStdHandle, "hHandle", hHandle);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_013_clipboard_update_activity_checker END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 END <<< */
 
