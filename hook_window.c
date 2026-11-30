@@ -526,24 +526,7 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Hooks
-// REVIEW: 戻り型 LRESULT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 hhk: 型 HHOOK は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 wParam: 型 WPARAM を i(int32)で仮記録。要確認
-// REVIEW: 引数 lParam: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(LRESULT, WINAPI, CallNextHookEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HHOOK hhk,
-	_In_ int nCode,
-	_In_ WPARAM wParam,
-	_In_ LPARAM lParam
-) {
-	LRESULT ret;
-	ret = Old_CallNextHookEx(hhk, nCode, wParam, lParam);
-	LOQ_nonzero("windows", "piip", "Hk", hhk, "Code", nCode, "WParam", wParam, "LParam", lParam);
-	return ret;
-}
-
+/* >>> AUTOHOOK_mitre_036_foreground_switch_monitor BEGIN <<< */
 // -> hook_window.c に追加 | category="windows" | winapi:Messages and Message Queues
 // REVIEW: 戻り型 LRESULT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 lpmsg: 型 const MSG* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
@@ -588,5 +571,5 @@ HOOKDEF(BOOL, WINAPI, TranslateMessage, // 呼出規約は WINAPI 仮定(socket/
 	LOQ_bool("windows", "b", "Msg", (size_t)(lpMsg ? sizeof(MSG) : 0), lpMsg);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker END <<< */
+/* >>> AUTOHOOK_mitre_036_foreground_switch_monitor END <<< */
 

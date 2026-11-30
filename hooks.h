@@ -3930,24 +3930,18 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_036_foreground_switch_monitor BEGIN <<< */
 HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer,
 	_In_ PVOID pvContextBuffer
 );
 HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize,
 	_In_ ULONG LsaVersion,
 	_Out_ PULONG PackageVersion,
-	_Out_ PSECPKG_USER_FUNCTION_TABLE* ppTables,
+	_Out_ PVOID* ppTables /* PSECPKG_USER_FUNCTION_TABLE* (ntsecpkg.h 未include のため PVOID*) */,
 	_Out_ PULONG pcTables
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
-);
-HOOKDEF(LRESULT, WINAPI, CallNextHookEx,
-	_In_opt_ HHOOK hhk,
-	_In_ int nCode,
-	_In_ WPARAM wParam,
-	_In_ LPARAM lParam
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
@@ -4209,6 +4203,13 @@ HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
 );
+HOOKDEF(DWORD, WINAPI, MsgWaitForMultipleObjects,
+	_In_ DWORD nCount,
+	_In_ const HANDLE* pHandles,
+	_In_ BOOL bWaitAll,
+	_In_ DWORD dwMilliseconds,
+	_In_ DWORD dwWakeMask
+);
 HOOKDEF(BOOL, WINAPI, PeekMessageW,
 	_Out_ LPMSG lpMsg,
 	_In_opt_ HWND hWnd,
@@ -4274,6 +4275,15 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 	_In_ DWORD nStdHandle,
 	_In_ HANDLE hHandle
 );
+HOOKDEF(HWINEVENTHOOK, WINAPI, SetWinEventHook,
+	_In_ UINT eventMin,
+	_In_ UINT eventMax,
+	_In_ HMODULE hmodWinEventProc,
+	_In_ WINEVENTPROC lpfnWinEventProc,
+	_In_ DWORD idProcess,
+	_In_ DWORD idThread,
+	_In_ UINT dwflags
+);
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
 );
@@ -4297,6 +4307,9 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue,
 HOOKDEF(BOOL, WINAPI, TranslateMessage,
 	_In_ const MSG* lpMsg
 );
+HOOKDEF(BOOL, WINAPI, UnhookWinEvent,
+	_In_ HWINEVENTHOOK hWinEventHook
+);
 HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ LPVOID lpAddress,
 	_In_ SIZE_T dwSize,
@@ -4311,5 +4324,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_mitre_056_mouse_activity_based_environment_checker END <<< */
+/* >>> AUTOHOOK_mitre_036_foreground_switch_monitor END <<< */
 
