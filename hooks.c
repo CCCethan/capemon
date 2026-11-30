@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_mitre_057_mouse_button_ratio_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_060_mouse_wheel_event_analysis BEGIN <<< */
 HOOK(secur32, FreeContextBuffer),
 HOOK(sspicli, FreeContextBuffer),
 HOOK(kernel32, SpUserModeInitialize),
@@ -980,7 +980,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_mitre_057_mouse_button_ratio_checker END <<< */
+/* >>> AUTOHOOK_mitre_060_mouse_wheel_event_analysis END <<< */
 };
 
 hook_t native_hooks[] = {
