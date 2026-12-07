@@ -178,7 +178,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_7 BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 // REVIEW: 引数 lpEventAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
 HOOKDEF(HANDLE, WINAPI, CreateEventA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -268,5 +268,5 @@ HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(soc
 	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_7 END <<< */
 

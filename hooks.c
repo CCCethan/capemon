@@ -818,15 +818,9 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_6_debug BEGIN <<< */
-HOOK(kernel32, CloseThreadpoolTimer),
-HOOK(kernelbase, CloseThreadpoolTimer),
-HOOK(kernel32, CreateThreadpoolTimer),
-HOOK(kernelbase, CreateThreadpoolTimer),
-HOOK(kernel32, SetThreadpoolTimer),
-HOOK(kernelbase, SetThreadpoolTimer),
-HOOK(kernel32, WaitForThreadpoolTimerCallbacks),
-HOOK(kernelbase, WaitForThreadpoolTimerCallbacks),
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_7 BEGIN <<< */
+HOOK(kernel32, TerminateThread),
+HOOK(kernelbase, TerminateThread),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -990,7 +984,7 @@ HOOK(kernel32, WaitForSingleObject),
 HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_7 END <<< */
 };
 
 hook_t native_hooks[] = {
