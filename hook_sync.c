@@ -178,17 +178,34 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_3_debug BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 引数 lpTimerAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(HANDLE, WINAPI, CreateWaitableTimerW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPSECURITY_ATTRIBUTES lpTimerAttributes,
-	_In_ BOOL bManualReset,
-	_In_opt_ LPCWSTR lpTimerName
+HOOKDEF(VOID, WINAPI, InitializeConditionVariable, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PCONDITION_VARIABLE ConditionVariable
 ) {
-	HANDLE ret;
-	ret = Old_CreateWaitableTimerW(lpTimerAttributes, bManualReset, lpTimerName);
-	LOQ_handle("sync", "piu", "lpTimerAttributes", lpTimerAttributes, "bManualReset", bManualReset, "lpTimerName", lpTimerName);
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_InitializeConditionVariable(ConditionVariable);
+	LOQ_void("sync", "P", "ConditionVariable", ConditionVariable);
+}
+
+// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
+HOOKDEF(void, WINAPI, InitializeCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPCRITICAL_SECTION lpCriticalSection
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_InitializeCriticalSection(lpCriticalSection);
+	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
+}
+
+// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
+HOOKDEF(BOOL, WINAPI, SleepConditionVariableCS, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PCONDITION_VARIABLE ConditionVariable,
+	_Inout_ PCRITICAL_SECTION CriticalSection,
+	_In_ DWORD dwMilliseconds
+) {
+	BOOL ret;
+	ret = Old_SleepConditionVariableCS(ConditionVariable, CriticalSection, dwMilliseconds);
+	LOQ_bool("sync", "PPi", "ConditionVariable", ConditionVariable, "CriticalSection", CriticalSection, "dwMilliseconds", dwMilliseconds);
 	return ret;
 }
 
@@ -243,34 +260,5 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection, // 呼出規約は WINAPI 仮定(soc
 	Old_LeaveCriticalSection(lpCriticalSection);
 	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
 }
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 引数 pfnCompletionRoutine: 型 PTIMERAPCROUTINE は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 lpArgToCompletionRoutine: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, SetWaitableTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hTimer,
-	_In_ const LARGE_INTEGER* pDueTime,
-	_In_ LONG lPeriod,
-	_In_opt_ PTIMERAPCROUTINE pfnCompletionRoutine,
-	_In_opt_ LPVOID lpArgToCompletionRoutine,
-	_In_ BOOL fResume
-) {
-	BOOL ret;
-	ret = Old_SetWaitableTimer(hTimer, pDueTime, lPeriod, pfnCompletionRoutine, lpArgToCompletionRoutine, fResume);
-	LOQ_bool("sync", "pXippi", "hTimer", hTimer, "pDueTime", pDueTime, "lPeriod", lPeriod, "pfnCompletionRoutine", pfnCompletionRoutine, "lpArgToCompletionRoutine", lpArgToCompletionRoutine, "fResume", fResume);
-	return ret;
-}
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hHandle,
-	_In_ DWORD dwMilliseconds
-) {
-	DWORD ret;
-	ret = Old_WaitForSingleObject(hHandle, dwMilliseconds);
-	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
-	return ret;
-}
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_3_debug END <<< */
 

@@ -818,9 +818,13 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_1 BEGIN <<< */
-HOOK(kernel32, CreateWaitableTimerW),
-HOOK(kernelbase, CreateWaitableTimerW),
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_3_debug BEGIN <<< */
+HOOK(kernel32, InitializeConditionVariable),
+HOOK(kernelbase, InitializeConditionVariable),
+HOOK(kernel32, InitializeCriticalSection),
+HOOK(kernelbase, InitializeCriticalSection),
+HOOK(kernel32, SleepConditionVariableCS),
+HOOK(kernelbase, SleepConditionVariableCS),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -959,8 +963,6 @@ HOOK(kernel32, SetLastError),
 HOOK(kernelbase, SetLastError),
 HOOK(kernel32, SetStdHandle),
 HOOK(kernelbase, SetStdHandle),
-HOOK(kernel32, SetWaitableTimer),
-HOOK(kernelbase, SetWaitableTimer),
 HOOK(kernel32, Sleep),
 HOOK(kernelbase, Sleep),
 HOOK(kernel32, SpUserModeInitialize),
@@ -978,11 +980,9 @@ HOOK(kernel32, TlsSetValue),
 HOOK(kernelbase, TlsSetValue),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
-HOOK(kernel32, WaitForSingleObject),
-HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_3_debug END <<< */
 };
 
 hook_t native_hooks[] = {
