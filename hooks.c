@@ -818,15 +818,18 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_4 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_5 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
+HOOK(user32, CallNextHookEx),
 HOOK(kernel32, CloseHandle),
 HOOK(kernelbase, CloseHandle),
 HOOK(kernel32, CompareStringEx),
 HOOK(kernelbase, CompareStringEx),
 HOOK(kernel32, CompareStringW),
 HOOK(kernelbase, CompareStringW),
+HOOK(kernel32, CreateEventA),
+HOOK(kernelbase, CreateEventA),
 HOOK(kernel32, CreateFileW),
 HOOK(kernelbase, CreateFileW),
 HOOK(kernel32, DeleteCriticalSection),
@@ -951,6 +954,8 @@ HOOK(kernel32, RtlUnwind),
 HOOK(kernelbase, RtlUnwind),
 HOOK(kernel32, SetEnvironmentVariableW),
 HOOK(kernelbase, SetEnvironmentVariableW),
+HOOK(kernel32, SetEvent),
+HOOK(kernelbase, SetEvent),
 HOOK(kernel32, SetFilePointerEx),
 HOOK(kernelbase, SetFilePointerEx),
 HOOK(kernel32, SetLastError),
@@ -974,9 +979,11 @@ HOOK(kernel32, TlsSetValue),
 HOOK(kernelbase, TlsSetValue),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
+HOOK(kernel32, WaitForSingleObject),
+HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_5 END <<< */
 };
 
 hook_t native_hooks[] = {
