@@ -818,7 +818,13 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_2 BEGIN <<< */
+HOOK(kernel32, CreateFileMappingW),
+HOOK(kernelbase, CreateFileMappingW),
+HOOK(kernel32, MapViewOfFile),
+HOOK(kernelbase, MapViewOfFile),
+HOOK(kernel32, UnmapViewOfFile),
+HOOK(kernelbase, UnmapViewOfFile),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -979,7 +985,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_2 END <<< */
 };
 
 hook_t native_hooks[] = {
