@@ -525,3 +525,23 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 		LOQ_zero("windows", "uui", "Text", lpszText, "Caption", lpszCaption, "Timeout", dwTimeout);
 	return ret;
 }
+
+/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_4_debug BEGIN <<< */
+// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
+// REVIEW: 引数 pbc: 型 IBindCtx* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 riid: 型 REFIID を i(int32)で仮記録。要確認
+HOOKDEF(HRESULT, WINAPI, SHCreateItemFromParsingName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PCWSTR pszPath,
+	_In_opt_ PVOID* pbc,
+	_In_ REFIID riid,
+	_Out_ void** ppv
+) {
+	HRESULT ret;
+	ret = Old_SHCreateItemFromParsingName(pszPath, pbc, riid, ppv);
+	LOQ_hresult("windows", "FpiP", "pszPath", pszPath, "pbc", pbc, "riid", riid, "ppv", ppv);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_4_debug END <<< */
+
