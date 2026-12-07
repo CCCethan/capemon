@@ -1540,23 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, WTSEnumerateProcessesA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hServer,
-	_In_ DWORD Reserved,
-	_In_ DWORD Version,
-	_Out_ PWTS_PROCESS_INFO* ppProcessInfo,
-	_Out_ DWORD* pCount
-) {
-	BOOL ret;
-	ret = Old_WTSEnumerateProcessesA(hServer, Reserved, Version, ppProcessInfo, pCount);
-	LOQ_bool("process", "piiPI", "hServer", hServer, "Reserved", Reserved, "Version", Version, "ppProcessInfo", ppProcessInfo, "pCount", pCount);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
@@ -1758,5 +1742,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_7 END <<< */
 
