@@ -3930,9 +3930,15 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_7 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
+);
+HOOKDEF(LRESULT, WINAPI, CallNextHookEx,
+	_In_opt_ HHOOK hhk,
+	_In_ int nCode,
+	_In_ WPARAM wParam,
+	_In_ LPARAM lParam
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
@@ -3965,17 +3971,8 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ DWORD dwFlagsAndAttributes,
 	_In_opt_ HANDLE hTemplateFile
 );
-HOOKDEF(LRESULT, WINAPI, DefWindowProcA,
-	_In_ HWND hWnd,
-	_In_ UINT Msg,
-	_In_ WPARAM wParam,
-	_In_ LPARAM lParam
-);
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
-);
-HOOKDEF(BOOL, WINAPI, DestroyWindow,
-	_In_ HWND hWnd
 );
 HOOKDEF(LRESULT, WINAPI, DispatchMessageA,
 	_In_ const MSG* lpmsg
@@ -4098,13 +4095,6 @@ HOOKDEF(FARPROC, WINAPI, GetProcAddress,
 );
 HOOKDEF(HANDLE, WINAPI, GetProcessHeap,
 	void
-);
-HOOKDEF(UINT, WINAPI, GetRawInputData,
-	_In_ HRAWINPUT hRawInput,
-	_In_ UINT uiCommand,
-	_Out_opt_ LPVOID pData,
-	_Inout_ PUINT pcbSize,
-	_In_ UINT cbSizeHeader
 );
 HOOKDEF(VOID, WINAPI, GetStartupInfoW,
 	_Out_ LPSTARTUPINFOW lpStartupInfo
@@ -4256,14 +4246,6 @@ HOOKDEF(BOOL, WINAPI, ReadFile,
 	_Out_opt_ LPDWORD lpNumberOfBytesRead,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
-HOOKDEF(ATOM, WINAPI, RegisterClassExA,
-	_In_ const WNDCLASSEXA* lpwcx
-);
-HOOKDEF(BOOL, WINAPI, RegisterRawInputDevices,
-	_In_ PCRAWINPUTDEVICE pRawInputDevices,
-	_In_ UINT uiNumDevices,
-	_In_ UINT cbSize
-);
 HOOKDEF(PVOID, WINAPI, RtlLookupFunctionEntry,
 	_In_ ULONGLONG ControlPc,
 	_Out_ PULONGLONG ImageBase,
@@ -4325,10 +4307,6 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue,
 HOOKDEF(BOOL, WINAPI, TranslateMessage,
 	_In_ const MSG* lpMsg
 );
-HOOKDEF(BOOL, WINAPI, UnregisterClassA,
-	_In_ LPCSTR lpClassName,
-	_In_opt_ HINSTANCE hInstance
-);
 HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ LPVOID lpAddress,
 	_In_ SIZE_T dwSize,
@@ -4343,5 +4321,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_110_mouse_movement_checker_rewrites_7 END <<< */
 
