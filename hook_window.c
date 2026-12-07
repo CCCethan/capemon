@@ -525,17 +525,3 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 		LOQ_zero("windows", "uui", "Text", lpszText, "Caption", lpszCaption, "Timeout", dwTimeout);
 	return ret;
 }
-
-/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_1_debug BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-HOOKDEF(HRESULT, WINAPI, SHQueryRecycleBinW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPCWSTR pszRootPath,
-	_Inout_ LPSHQUERYRBINFO pSHQueryRBInfo
-) {
-	HRESULT ret;
-	ret = Old_SHQueryRecycleBinW(pszRootPath, pSHQueryRBInfo);
-	LOQ_hresult("windows", "FP", "pszRootPath", pszRootPath, "pSHQueryRBInfo", pSHQueryRBInfo);
-	return ret;
-}
-/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_1_debug END <<< */
-
