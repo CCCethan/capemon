@@ -818,13 +818,9 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_8 BEGIN <<< */
-HOOK(kernel32, CreateFileMappingW),
-HOOK(kernelbase, CreateFileMappingW),
-HOOK(kernel32, MapViewOfFile),
-HOOK(kernelbase, MapViewOfFile),
-HOOK(kernel32, UnmapViewOfFile),
-HOOK(kernelbase, UnmapViewOfFile),
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 BEGIN <<< */
+HOOK(kernel32, CreateEventW),
+HOOK(kernelbase, CreateEventW),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -845,8 +841,6 @@ HOOK(kernel32, EnumSystemLocalesW),
 HOOK(kernelbase, EnumSystemLocalesW),
 HOOK(kernel32, ExitProcess),
 HOOK(kernelbase, ExitProcess),
-HOOK(kernel32, ExpandEnvironmentStringsA),
-HOOK(kernelbase, ExpandEnvironmentStringsA),
 HOOK(kernel32, FindClose),
 HOOK(kernelbase, FindClose),
 HOOK(kernel32, FlushFileBuffers),
@@ -959,6 +953,8 @@ HOOK(kernel32, RtlUnwind),
 HOOK(kernelbase, RtlUnwind),
 HOOK(kernel32, SetEnvironmentVariableW),
 HOOK(kernelbase, SetEnvironmentVariableW),
+HOOK(kernel32, SetEvent),
+HOOK(kernelbase, SetEvent),
 HOOK(kernel32, SetFilePointerEx),
 HOOK(kernelbase, SetFilePointerEx),
 HOOK(kernel32, SetLastError),
@@ -982,9 +978,11 @@ HOOK(kernel32, TlsSetValue),
 HOOK(kernelbase, TlsSetValue),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
+HOOK(kernel32, WaitForSingleObject),
+HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 END <<< */
 };
 
 hook_t native_hooks[] = {

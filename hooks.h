@@ -3930,24 +3930,12 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_8 BEGIN <<< */
-HOOKDEF(HANDLE, WINAPI, CreateFileMappingW,
-	_In_ HANDLE hFile,
-	_In_opt_ LPSECURITY_ATTRIBUTES lpAttributes,
-	_In_ DWORD flProtect,
-	_In_ DWORD dwMaximumSizeHigh,
-	_In_ DWORD dwMaximumSizeLow,
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 BEGIN <<< */
+HOOKDEF(HANDLE, WINAPI, CreateEventW,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpEventAttributes,
+	_In_ BOOL bManualReset,
+	_In_ BOOL bInitialState,
 	_In_opt_ LPCWSTR lpName
-);
-HOOKDEF(LPVOID, WINAPI, MapViewOfFile,
-	_In_ HANDLE hFileMappingObject,
-	_In_ DWORD dwDesiredAccess,
-	_In_ DWORD dwFileOffsetHigh,
-	_In_ DWORD dwFileOffsetLow,
-	_In_ SIZE_T dwNumberOfBytesToMap
-);
-HOOKDEF(BOOL, WINAPI, UnmapViewOfFile,
-	_In_ LPCVOID lpBaseAddress
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -4001,11 +3989,6 @@ HOOKDEF(BOOL, WINAPI, EnumSystemLocalesW,
 );
 HOOKDEF(VOID, WINAPI, ExitProcess,
 	_In_ UINT uExitCode
-);
-HOOKDEF(DWORD, WINAPI, ExpandEnvironmentStringsA,
-	_In_ LPCSTR lpSrc,
-	_Out_opt_ LPSTR lpDst,
-	_In_ DWORD nSize
 );
 HOOKDEF(BOOL, WINAPI, FindClose,
 	_Inout_ HANDLE hFindFile
@@ -4262,6 +4245,9 @@ HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW,
 	_In_ LPCWSTR lpName,
 	_In_opt_ LPCWSTR lpValue
 );
+HOOKDEF(BOOL, WINAPI, SetEvent,
+	_In_ HANDLE hEvent
+);
 HOOKDEF(BOOL, WINAPI, SetFilePointerEx,
 	_In_ HANDLE hFile,
 	_In_ LARGE_INTEGER liDistanceToMove,
@@ -4307,6 +4293,10 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ DWORD flNewProtect,
 	_Out_ PDWORD lpflOldProtect
 );
+HOOKDEF(DWORD, WINAPI, WaitForSingleObject,
+	_In_ HANDLE hHandle,
+	_In_ DWORD dwMilliseconds
+);
 HOOKDEF(BOOL, WINAPI, WriteFile,
 	_In_ HANDLE hFile,
 	_In_ LPCVOID lpBuffer,
@@ -4315,5 +4305,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 END <<< */
 

@@ -1929,50 +1929,7 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_8 BEGIN <<< */
-// -> hook_file.c に追加 | category="filesystem" | winapi:Memory Management
-// REVIEW: 引数 lpAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(HANDLE, WINAPI, CreateFileMappingW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hFile,
-	_In_opt_ LPSECURITY_ATTRIBUTES lpAttributes,
-	_In_ DWORD flProtect,
-	_In_ DWORD dwMaximumSizeHigh,
-	_In_ DWORD dwMaximumSizeLow,
-	_In_opt_ LPCWSTR lpName
-) {
-	HANDLE ret;
-	ret = Old_CreateFileMappingW(hFile, lpAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, lpName);
-	LOQ_handle("filesystem", "ppiiiu", "hFile", hFile, "lpAttributes", lpAttributes, "flProtect", flProtect, "dwMaximumSizeHigh", dwMaximumSizeHigh, "dwMaximumSizeLow", dwMaximumSizeLow, "lpName", lpName);
-	return ret;
-}
-
-// -> hook_file.c に追加 | category="filesystem" | winapi:Memory Management
-HOOKDEF(LPVOID, WINAPI, MapViewOfFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hFileMappingObject,
-	_In_ DWORD dwDesiredAccess,
-	_In_ DWORD dwFileOffsetHigh,
-	_In_ DWORD dwFileOffsetLow,
-	_In_ SIZE_T dwNumberOfBytesToMap
-) {
-	LPVOID ret;
-	ret = Old_MapViewOfFile(hFileMappingObject, dwDesiredAccess, dwFileOffsetHigh, dwFileOffsetLow, dwNumberOfBytesToMap);
-	LOQ_nonnull("filesystem", "piiii", "hFileMappingObject", hFileMappingObject, "dwDesiredAccess", dwDesiredAccess, "dwFileOffsetHigh", dwFileOffsetHigh, "dwFileOffsetLow", dwFileOffsetLow, "dwNumberOfBytesToMap", dwNumberOfBytesToMap);
-	return ret;
-}
-
-// -> hook_file.c に追加 | category="filesystem" | winapi:Memory Management
-// REVIEW: 引数 lpBaseAddress: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, UnmapViewOfFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ LPCVOID lpBaseAddress
-) {
-	BOOL ret;
-	ret = Old_UnmapViewOfFile(lpBaseAddress);
-	LOQ_bool("filesystem", "p", "lpBaseAddress", lpBaseAddress);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 BEGIN <<< */
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -2103,5 +2060,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 END <<< */
 
