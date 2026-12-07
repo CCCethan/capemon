@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_2 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_3 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4050,11 +4050,6 @@ HOOKDEF(int, WINAPI, GetDateFormatW,
 HOOKDEF(LPWSTR, WINAPI, GetEnvironmentStringsW,
 	void
 );
-HOOKDEF(DWORD, WINAPI, GetEnvironmentVariableA,
-	_In_opt_ LPCSTR lpName,
-	_Out_opt_ LPSTR lpBuffer,
-	_In_ DWORD nSize
-);
 HOOKDEF(BOOL, WINAPI, GetFileSizeEx,
 	_In_ HANDLE hFile,
 	_Out_ PLARGE_INTEGER lpFileSize
@@ -4073,6 +4068,9 @@ HOOKDEF(int, WINAPI, GetLocaleInfoW,
 	_In_ LCTYPE LCType,
 	_Out_opt_ LPWSTR lpLCData,
 	_In_ int cchData
+);
+HOOKDEF(DWORD, WINAPI, GetLogicalDrives,
+	void
 );
 HOOKDEF(DWORD, WINAPI, GetModuleFileNameW,
 	_In_opt_ HMODULE hModule,
@@ -4305,5 +4303,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_2 END <<< */
+/* >>> AUTOHOOK_pa_alk_141_recycle_bin_item_checker_rewrites_3 END <<< */
 
