@@ -1540,7 +1540,18 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_1 BEGIN <<< */
+// -> hook_process.c に追加 | category="process" | winapi:Processes
+HOOKDEF(BOOL, WINAPI, GetExitCodeThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hThread,
+	_Out_ LPDWORD lpExitCode
+) {
+	BOOL ret;
+	ret = Old_GetExitCodeThread(hThread, lpExitCode);
+	LOQ_bool("process", "pI", "hThread", hThread, "lpExitCode", lpExitCode);
+	return ret;
+}
+
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
@@ -1548,6 +1559,15 @@ HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/nativ
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_ExitProcess(uExitCode);
 	LOQ_void("process", "i", "uExitCode", uExitCode);
+}
+
+// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
+HOOKDEF(VOID, WINAPI, ExitThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD dwExitCode
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_ExitThread(dwExitCode);
+	LOQ_void("process", "i", "dwExitCode", dwExitCode);
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
@@ -1568,6 +1588,16 @@ HOOKDEF(BOOL, WINAPI, FreeLibrary, // 呼出規約は WINAPI 仮定(socket/nativ
 	ret = Old_FreeLibrary(hModule);
 	LOQ_bool("process", "p", "hModule", hModule);
 	return ret;
+}
+
+// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
+HOOKDEF(VOID, WINAPI, FreeLibraryAndExitThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HMODULE hModule,
+	_In_ DWORD dwExitCode
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_FreeLibraryAndExitThread(hModule, dwExitCode);
+	LOQ_void("process", "pi", "hModule", hModule, "dwExitCode", dwExitCode);
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
@@ -1612,16 +1642,6 @@ HOOKDEF(DWORD, WINAPI, GetModuleFileNameW, // 呼出規約は WINAPI 仮定(sock
 	DWORD ret;
 	ret = Old_GetModuleFileNameW(hModule, lpFilename, nSize);
 	LOQ_nonzero("process", "pFi", "hModule", hModule, "lpFilename", lpFilename, "nSize", nSize);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-HOOKDEF(HMODULE, WINAPI, GetModuleHandleA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPCSTR lpModuleName
-) {
-	HMODULE ret;
-	ret = Old_GetModuleHandleA(lpModuleName);
-	LOQ_nonnull("process", "f", "lpModuleName", lpModuleName);
 	return ret;
 }
 
@@ -1752,5 +1772,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_1 END <<< */
 
