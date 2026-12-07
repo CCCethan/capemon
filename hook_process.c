@@ -1540,18 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_1 BEGIN <<< */
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, GetExitCodeThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hThread,
-	_Out_ LPDWORD lpExitCode
-) {
-	BOOL ret;
-	ret = Old_GetExitCodeThread(hThread, lpExitCode);
-	LOQ_bool("process", "pI", "hThread", hThread, "lpExitCode", lpExitCode);
-	return ret;
-}
-
+/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_8_debug BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
@@ -1629,6 +1618,17 @@ HOOKDEF(DWORD, WINAPI, GetCurrentThreadId, // 呼出規約は WINAPI 仮定(sock
 	DWORD ret;
 	ret = Old_GetCurrentThreadId();
 	LOQ_nonzero("process", "");
+	return ret;
+}
+
+// -> hook_process.c に追加 | category="process" | winapi:Processes
+HOOKDEF(BOOL, WINAPI, GetExitCodeThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hThread,
+	_Out_ LPDWORD lpExitCode
+) {
+	BOOL ret;
+	ret = Old_GetExitCodeThread(hThread, lpExitCode);
+	LOQ_bool("process", "pI", "hThread", hThread, "lpExitCode", lpExitCode);
 	return ret;
 }
 
@@ -1772,5 +1772,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_108_mouse_activity_checker_01_rewrites_8_debug END <<< */
 
