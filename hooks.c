@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_113_network_adapter_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_3_debug BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -976,7 +976,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_113_network_adapter_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_3_debug END <<< */
 };
 
 hook_t native_hooks[] = {
