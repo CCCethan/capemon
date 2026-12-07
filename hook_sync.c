@@ -178,47 +178,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_10 BEGIN <<< */
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 引数 lpEventAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(HANDLE, WINAPI, CreateEventW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPSECURITY_ATTRIBUTES lpEventAttributes,
-	_In_ BOOL bManualReset,
-	_In_ BOOL bInitialState,
-	_In_opt_ LPCWSTR lpName
-) {
-	HANDLE ret;
-	ret = Old_CreateEventW(lpEventAttributes, bManualReset, bInitialState, lpName);
-	LOQ_handle("sync", "piiu", "lpEventAttributes", lpEventAttributes, "bManualReset", bManualReset, "bInitialState", bInitialState, "lpName", lpName);
-	return ret;
-}
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 引数 lpOverlapped: 型 LPOVERLAPPED は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BOOL, WINAPI, GetOverlappedResult, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hFile,
-	_In_ LPOVERLAPPED lpOverlapped,
-	_Out_ LPDWORD lpNumberOfBytesTransferred,
-	_In_ BOOL bWait
-) {
-	BOOL ret;
-	ret = Old_GetOverlappedResult(hFile, lpOverlapped, lpNumberOfBytesTransferred, bWait);
-	LOQ_bool("sync", "ppIi", "hFile", hFile, "lpOverlapped", lpOverlapped, "lpNumberOfBytesTransferred", lpNumberOfBytesTransferred, "bWait", bWait);
-	return ret;
-}
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-HOOKDEF(BOOL, WINAPI, ResetEvent, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hEvent
-) {
-	BOOL ret;
-	ret = Old_ResetEvent(hEvent);
-	LOQ_bool("sync", "p", "hEvent", hEvent);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_1 BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 HOOKDEF(void, WINAPI, DeleteCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -268,17 +228,5 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection, // 呼出規約は WINAPI 仮定(soc
 	Old_LeaveCriticalSection(lpCriticalSection);
 	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
 }
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hHandle,
-	_In_ DWORD dwMilliseconds
-) {
-	DWORD ret;
-	ret = Old_WaitForSingleObject(hHandle, dwMilliseconds);
-	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
-	return ret;
-}
-/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_155_shell_history_checker_rewrites_1 END <<< */
 
