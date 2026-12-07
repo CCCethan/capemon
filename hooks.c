@@ -818,8 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_098_mac_address_prefix_checker_rewrites_3 BEGIN <<< */
-HOOK(iphlpapi, GetIfTable),
+/* >>> AUTOHOOK_pa_alk_098_mac_address_prefix_checker_rewrites_6 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -830,8 +829,12 @@ HOOK(kernel32, CompareStringW),
 HOOK(kernelbase, CompareStringW),
 HOOK(kernel32, CreateFileW),
 HOOK(kernelbase, CreateFileW),
+HOOK(kernel32, CreatePipe),
+HOOK(kernelbase, CreatePipe),
 HOOK(kernel32, DeleteCriticalSection),
 HOOK(kernelbase, DeleteCriticalSection),
+HOOK(kernel32, DuplicateHandle),
+HOOK(kernelbase, DuplicateHandle),
 HOOK(kernel32, EnterCriticalSection),
 HOOK(kernelbase, EnterCriticalSection),
 HOOK(kernel32, EnumSystemLocalesEx),
@@ -870,6 +873,10 @@ HOOK(kernel32, GetDateFormatW),
 HOOK(kernelbase, GetDateFormatW),
 HOOK(kernel32, GetEnvironmentStringsW),
 HOOK(kernelbase, GetEnvironmentStringsW),
+HOOK(kernel32, GetExitCodeProcess),
+HOOK(kernelbase, GetExitCodeProcess),
+HOOK(kernel32, GetFileAttributesExW),
+HOOK(kernelbase, GetFileAttributesExW),
 HOOK(kernel32, GetFileSizeEx),
 HOOK(kernelbase, GetFileSizeEx),
 HOOK(kernel32, GetFileType),
@@ -975,9 +982,11 @@ HOOK(kernel32, TlsSetValue),
 HOOK(kernelbase, TlsSetValue),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
+HOOK(kernel32, WaitForSingleObject),
+HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_098_mac_address_prefix_checker_rewrites_3 END <<< */
+/* >>> AUTOHOOK_pa_alk_098_mac_address_prefix_checker_rewrites_6 END <<< */
 };
 
 hook_t native_hooks[] = {
