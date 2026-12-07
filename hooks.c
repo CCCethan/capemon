@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_142_registry_artifact_checker_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_142_registry_artifact_checker_rewrites_8 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -990,11 +990,14 @@ HOOK(kernelbase, TlsSetValue),
 HOOK(combase, VariantClear),
 HOOK(ole32, VariantClear),
 HOOK(oleaut32, VariantClear),
+HOOK(combase, VariantInit),
+HOOK(ole32, VariantInit),
+HOOK(oleaut32, VariantInit),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_142_registry_artifact_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_142_registry_artifact_checker_rewrites_8 END <<< */
 };
 
 hook_t native_hooks[] = {
