@@ -818,9 +818,9 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 BEGIN <<< */
-HOOK(kernel32, CreateEventW),
-HOOK(kernelbase, CreateEventW),
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_1 BEGIN <<< */
+HOOK(kernel32, CreateWaitableTimerW),
+HOOK(kernelbase, CreateWaitableTimerW),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -953,14 +953,14 @@ HOOK(kernel32, RtlUnwind),
 HOOK(kernelbase, RtlUnwind),
 HOOK(kernel32, SetEnvironmentVariableW),
 HOOK(kernelbase, SetEnvironmentVariableW),
-HOOK(kernel32, SetEvent),
-HOOK(kernelbase, SetEvent),
 HOOK(kernel32, SetFilePointerEx),
 HOOK(kernelbase, SetFilePointerEx),
 HOOK(kernel32, SetLastError),
 HOOK(kernelbase, SetLastError),
 HOOK(kernel32, SetStdHandle),
 HOOK(kernelbase, SetStdHandle),
+HOOK(kernel32, SetWaitableTimer),
+HOOK(kernelbase, SetWaitableTimer),
 HOOK(kernel32, Sleep),
 HOOK(kernelbase, Sleep),
 HOOK(kernel32, SpUserModeInitialize),
@@ -982,7 +982,7 @@ HOOK(kernel32, WaitForSingleObject),
 HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_1 END <<< */
 };
 
 hook_t native_hooks[] = {
