@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_3 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -976,7 +976,9 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_1 END <<< */
+HOOK(winmm, timeBeginPeriod),
+HOOK(winmm, timeEndPeriod),
+/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_3 END <<< */
 };
 
 hook_t native_hooks[] = {
