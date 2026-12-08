@@ -818,13 +818,11 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_160_sleep_skip_checker_rewrites_7_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_3 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
 HOOK(kernelbase, CloseHandle),
-HOOK(kernel32, CloseThreadpoolTimer),
-HOOK(kernelbase, CloseThreadpoolTimer),
 HOOK(kernel32, CompareStringEx),
 HOOK(kernelbase, CompareStringEx),
 HOOK(kernel32, CompareStringW),
@@ -833,10 +831,10 @@ HOOK(kernel32, CreateEventA),
 HOOK(kernelbase, CreateEventA),
 HOOK(kernel32, CreateFileW),
 HOOK(kernelbase, CreateFileW),
-HOOK(kernel32, CreateThreadpoolTimer),
-HOOK(kernelbase, CreateThreadpoolTimer),
 HOOK(kernel32, DeleteCriticalSection),
 HOOK(kernelbase, DeleteCriticalSection),
+HOOK(kernel32, DeleteTimerQueueTimer),
+HOOK(kernelbase, DeleteTimerQueueTimer),
 HOOK(kernel32, EnterCriticalSection),
 HOOK(kernelbase, EnterCriticalSection),
 HOOK(kernel32, EnumSystemLocalesEx),
@@ -965,8 +963,6 @@ HOOK(kernel32, SetLastError),
 HOOK(kernelbase, SetLastError),
 HOOK(kernel32, SetStdHandle),
 HOOK(kernelbase, SetStdHandle),
-HOOK(kernel32, SetThreadpoolTimer),
-HOOK(kernelbase, SetThreadpoolTimer),
 HOOK(kernel32, Sleep),
 HOOK(kernelbase, Sleep),
 HOOK(kernel32, SpUserModeInitialize),
@@ -988,7 +984,7 @@ HOOK(kernel32, WaitForSingleObject),
 HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_160_sleep_skip_checker_rewrites_7_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_3 END <<< */
 };
 
 hook_t native_hooks[] = {
