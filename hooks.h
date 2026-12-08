@@ -3930,19 +3930,24 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_5 BEGIN <<< */
-HOOKDEF(MMRESULT, WINAPI, timeBeginPeriod,
-	UINT uPeriod
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_6_debug BEGIN <<< */
+HOOKDEF(VOID, WINAPI, CloseThreadpoolTimer,
+	_Inout_ PTP_TIMER pti
 );
-HOOKDEF(MMRESULT, WINAPI, timeEndPeriod,
-	UINT uPeriod
+HOOKDEF(PTP_TIMER, WINAPI, CreateThreadpoolTimer,
+	_In_ PTP_TIMER_CALLBACK pfnti,
+	_Inout_opt_ PVOID pv,
+	_In_opt_ PTP_CALLBACK_ENVIRON pcbe
 );
-HOOKDEF(MMRESULT, WINAPI, timeGetDevCaps,
-	LPTIMECAPS ptc,
-	UINT cbtc
+HOOKDEF(VOID, WINAPI, SetThreadpoolTimer,
+	_Inout_ PTP_TIMER pti,
+	_In_opt_ PFILETIME pftDueTime,
+	_In_ DWORD msPeriod,
+	_In_opt_ DWORD msWindowLength
 );
-HOOKDEF(MMRESULT, WINAPI, timeKillEvent,
-	UINT uTimerID
+HOOKDEF(VOID, WINAPI, WaitForThreadpoolTimerCallbacks,
+	_Inout_ PTP_TIMER pti,
+	_In_ BOOL fCancelPendingCallbacks
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -4318,5 +4323,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_6_debug END <<< */
 
