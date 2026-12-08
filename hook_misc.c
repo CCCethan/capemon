@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_5_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_7 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2415,15 +2415,6 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency, // 呼出規約は WINAPI 仮�
 	return ret;
 }
 
-// -> hook_misc.c に追加 | category="misc" | winapi:Time
-HOOKDEF(VOID, WINAPI, QueryUnbiasedInterruptTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PULONGLONG lpUnbiasedInterruptTime
-) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_QueryUnbiasedInterruptTime(lpUnbiasedInterruptTime);
-	LOQ_void("misc", "I", "lpUnbiasedInterruptTime", lpUnbiasedInterruptTime);
-}
-
 // -> hook_misc.c に追加 | category="misc" | winapi:Structured Exception Handling
 HOOKDEF(void, WINAPI, RaiseException, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ DWORD dwExceptionCode,
@@ -2510,5 +2501,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_5_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_7 END <<< */
 
