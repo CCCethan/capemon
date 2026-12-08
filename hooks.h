@@ -3930,7 +3930,17 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_3 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_7 BEGIN <<< */
+HOOKDEF(BOOL, WINAPI, GetNumberOfConsoleInputEvents,
+	_In_ HANDLE hConsoleInput,
+	_Out_ LPDWORD lpcNumberOfEvents
+);
+HOOKDEF(BOOL, WINAPI, ReadConsoleInputA,
+	_In_ HANDLE hConsoleInput,
+	_Out_ PINPUT_RECORD lpBuffer,
+	_In_ DWORD nLength,
+	_Out_ LPDWORD lpNumberOfEventsRead
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -3965,20 +3975,8 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ DWORD dwFlagsAndAttributes,
 	_In_opt_ HANDLE hTemplateFile
 );
-HOOKDEF(LRESULT, WINAPI, DefWindowProcA,
-	_In_ HWND hWnd,
-	_In_ UINT Msg,
-	_In_ WPARAM wParam,
-	_In_ LPARAM lParam
-);
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
-);
-HOOKDEF(BOOL, WINAPI, DestroyWindow,
-	_In_ HWND hWnd
-);
-HOOKDEF(LRESULT, WINAPI, DispatchMessageW,
-	_In_ const MSG* lpmsg
 );
 HOOKDEF(void, WINAPI, EnterCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -4096,13 +4094,6 @@ HOOKDEF(FARPROC, WINAPI, GetProcAddress,
 HOOKDEF(HANDLE, WINAPI, GetProcessHeap,
 	void
 );
-HOOKDEF(UINT, WINAPI, GetRawInputData,
-	_In_ HRAWINPUT hRawInput,
-	_In_ UINT uiCommand,
-	_Out_opt_ LPVOID pData,
-	_Inout_ PUINT pcbSize,
-	_In_ UINT cbSizeHeader
-);
 HOOKDEF(VOID, WINAPI, GetStartupInfoW,
 	_Out_ LPSTARTUPINFOW lpStartupInfo
 );
@@ -4213,13 +4204,6 @@ HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
 );
-HOOKDEF(BOOL, WINAPI, PeekMessageW,
-	_Out_ LPMSG lpMsg,
-	_In_opt_ HWND hWnd,
-	_In_ UINT wMsgFilterMin,
-	_In_ UINT wMsgFilterMax,
-	_In_ UINT wRemoveMsg
-);
 HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 	_Out_ LARGE_INTEGER* lpPerformanceCount
 );
@@ -4246,14 +4230,6 @@ HOOKDEF(BOOL, WINAPI, ReadFile,
 	_Out_opt_ LPDWORD lpNumberOfBytesRead,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
-HOOKDEF(ATOM, WINAPI, RegisterClassExA,
-	_In_ const WNDCLASSEXA* lpwcx
-);
-HOOKDEF(BOOL, WINAPI, RegisterRawInputDevices,
-	_In_ PCRAWINPUTDEVICE pRawInputDevices,
-	_In_ UINT uiNumDevices,
-	_In_ UINT cbSize
-);
 HOOKDEF(PVOID, WINAPI, RtlLookupFunctionEntry,
 	_In_ ULONGLONG ControlPc,
 	_Out_ PULONGLONG ImageBase,
@@ -4268,6 +4244,10 @@ HOOKDEF(void, WINAPI, RtlUnwind,
 	_In_opt_ PVOID TargetIp,
 	_In_opt_ PEXCEPTION_RECORD ExceptionRecord,
 	_In_ PVOID ReturnValue
+);
+HOOKDEF(BOOL, WINAPI, SetConsoleMode,
+	_In_ HANDLE hConsoleHandle,
+	_In_ DWORD dwMode
 );
 HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW,
 	_In_ LPCWSTR lpName,
@@ -4312,13 +4292,6 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue,
 	_In_ DWORD dwTlsIndex,
 	_In_opt_ LPVOID lpTlsValue
 );
-HOOKDEF(BOOL, WINAPI, TranslateMessage,
-	_In_ const MSG* lpMsg
-);
-HOOKDEF(BOOL, WINAPI, UnregisterClassA,
-	_In_ LPCSTR lpClassName,
-	_In_opt_ HINSTANCE hInstance
-);
 HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ LPVOID lpAddress,
 	_In_ SIZE_T dwSize,
@@ -4333,5 +4306,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_3 END <<< */
+/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_7 END <<< */
 
