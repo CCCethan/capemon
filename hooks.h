@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_3 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_6 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4291,12 +4291,6 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Out_opt_ LPDWORD lpNumberOfBytesWritten,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
-HOOKDEF(MMRESULT, WINAPI, timeBeginPeriod,
-	UINT uPeriod
-);
-HOOKDEF(MMRESULT, WINAPI, timeEndPeriod,
-	UINT uPeriod
-);
 
-/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_3 END <<< */
+/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_6 END <<< */
 
