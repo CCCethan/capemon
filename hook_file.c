@@ -1929,7 +1929,21 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
+// -> hook_file.c に追加 | category="filesystem" | winapi:Time
+// REVIEW: 引数 lpSystemTime: 型 const SYSTEMTIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SystemTimeToFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ const SYSTEMTIME* lpSystemTime,
+	_Out_ LPFILETIME lpFileTime
+) {
+	BOOL ret;
+	ret = Old_SystemTimeToFileTime(lpSystemTime, lpFileTime);
+	LOQ_bool("filesystem", "pP", "lpSystemTime", lpSystemTime, "lpFileTime", lpFileTime);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -2110,5 +2124,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
 

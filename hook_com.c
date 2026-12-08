@@ -72,7 +72,7 @@ HOOKDEF(HRESULT, WINAPI, WbemLocator_ConnectServer,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
 // -> hook_com.c に追加 | category="com" | winapi:COM
 // REVIEW: 引数 pvReserved: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
 HOOKDEF(HRESULT, WINAPI, CoInitializeEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -268,5 +268,5 @@ HOOKDEF(HRESULT, WINAPI, StringFromIID, // 呼出規約は WINAPI 仮定(socket/
 	LOQ_hresult("com", "iP", "rclsid", rclsid, "lplpsz", lplpsz);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
 

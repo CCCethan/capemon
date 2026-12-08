@@ -818,7 +818,15 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
+HOOK(kernel32, SHGetPathFromIDListW),
+HOOK(kernelbase, SHGetPathFromIDListW),
+HOOK(shell32, SHGetPathFromIDListW),
+HOOK(kernel32, SHParseDisplayName),
+HOOK(kernelbase, SHParseDisplayName),
+HOOK(shell32, SHParseDisplayName),
+HOOK(kernel32, SystemTimeToFileTime),
+HOOK(kernelbase, SystemTimeToFileTime),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -976,7 +984,9 @@ HOOK(kernel32, RtlPcToFileHeader),
 HOOK(kernelbase, RtlPcToFileHeader),
 HOOK(kernel32, RtlUnwind),
 HOOK(kernelbase, RtlUnwind),
-HOOK(shell32, SHCreateItemFromParsingName),
+HOOK(kernel32, SHGetDesktopFolder),
+HOOK(kernelbase, SHGetDesktopFolder),
+HOOK(shell32, SHGetDesktopFolder),
 HOOK(kernel32, SetEnvironmentVariableW),
 HOOK(kernelbase, SetEnvironmentVariableW),
 HOOK(kernel32, SetFilePointerEx),
@@ -1007,7 +1017,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
 };
 
 hook_t native_hooks[] = {

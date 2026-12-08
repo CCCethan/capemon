@@ -3930,7 +3930,22 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
+HOOKDEF(BOOL, WINAPI, SHGetPathFromIDListW,
+	_In_ PVOID pidl,
+	_Out_ LPWSTR pszPath
+);
+HOOKDEF(HRESULT, WINAPI, SHParseDisplayName,
+	_In_ LPCWSTR pszName,
+	_In_opt_ PVOID* pbc,
+	_Out_ PVOID* ppidl,
+	_In_ SFGAOF sfgaoIn,
+	_Out_opt_ SFGAOF* psfgaoOut
+);
+HOOKDEF(BOOL, WINAPI, SystemTimeToFileTime,
+	_In_ const SYSTEMTIME* lpSystemTime,
+	_Out_ LPFILETIME lpFileTime
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4277,11 +4292,8 @@ HOOKDEF(void, WINAPI, RtlUnwind,
 	_In_opt_ PEXCEPTION_RECORD ExceptionRecord,
 	_In_ PVOID ReturnValue
 );
-HOOKDEF(HRESULT, WINAPI, SHCreateItemFromParsingName,
-	_In_ PCWSTR pszPath,
-	_In_opt_ PVOID* pbc,
-	_In_ REFIID riid,
-	_Out_ void** ppv
+HOOKDEF(HRESULT, WINAPI, SHGetDesktopFolder,
+	_Out_ PVOID** ppshf
 );
 HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW,
 	_In_ LPCWSTR lpName,
@@ -4344,5 +4356,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_2 END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
 
