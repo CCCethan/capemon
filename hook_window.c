@@ -526,21 +526,30 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_2 BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Hooks
+/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_3 BEGIN <<< */
+// -> hook_window.c に追加 | category="windows" | winapi:Window Procedures
 // REVIEW: 戻り型 LRESULT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 hhk: 型 HHOOK は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
 // REVIEW: 引数 wParam: 型 WPARAM を i(int32)で仮記録。要確認
 // REVIEW: 引数 lParam: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(LRESULT, WINAPI, CallNextHookEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HHOOK hhk,
-	_In_ int nCode,
+HOOKDEF(LRESULT, WINAPI, DefWindowProcA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hWnd,
+	_In_ UINT Msg,
 	_In_ WPARAM wParam,
 	_In_ LPARAM lParam
 ) {
 	LRESULT ret;
-	ret = Old_CallNextHookEx(hhk, nCode, wParam, lParam);
-	LOQ_nonzero("windows", "piip", "hhk", hhk, "nCode", nCode, "wParam", wParam, "lParam", lParam);
+	ret = Old_DefWindowProcA(hWnd, Msg, wParam, lParam);
+	LOQ_nonzero("windows", "piip", "hWnd", hWnd, "Msg", Msg, "wParam", wParam, "lParam", lParam);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Windows
+HOOKDEF(BOOL, WINAPI, DestroyWindow, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HWND hWnd
+) {
+	BOOL ret;
+	ret = Old_DestroyWindow(hWnd);
+	LOQ_bool("windows", "p", "hWnd", hWnd);
 	return ret;
 }
 
@@ -556,6 +565,23 @@ HOOKDEF(LRESULT, WINAPI, DispatchMessageW, // 呼出規約は WINAPI 仮定(sock
 	// どのメッセージをディスパッチしたかを追えるようバイト内容を残す。
 	// NULL は log.c の 'b' が 0 バイト扱いにする。
 	LOQ_nonzero("windows", "b", "lpmsg", (size_t)(lpmsg ? sizeof(MSG) : 0), lpmsg);
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Raw Input
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 hRawInput: 型 HRAWINPUT は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 pData: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(UINT, WINAPI, GetRawInputData, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HRAWINPUT hRawInput,
+	_In_ UINT uiCommand,
+	_Out_opt_ LPVOID pData,
+	_Inout_ PUINT pcbSize,
+	_In_ UINT cbSizeHeader
+) {
+	UINT ret;
+	ret = Old_GetRawInputData(hRawInput, uiCommand, pData, pcbSize, cbSizeHeader);
+	LOQ_nonzero("windows", "pipIi", "hRawInput", hRawInput, "uiCommand", uiCommand, "pData", pData, "pcbSize", pcbSize, "cbSizeHeader", cbSizeHeader);
 	return ret;
 }
 
@@ -576,6 +602,36 @@ HOOKDEF(BOOL, WINAPI, PeekMessageW, // 呼出規約は WINAPI 仮定(socket/nati
 	return ret;
 }
 
+// -> hook_window.c に追加 | category="windows" | winapi:Window Classes
+// REVIEW: 戻り型 ATOM の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpwcx: 型 const WNDCLASSEXA* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(ATOM, WINAPI, RegisterClassExA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ const WNDCLASSEXA* lpwcx
+) {
+	ATOM ret;
+	ret = Old_RegisterClassExA(lpwcx);
+	// [可読性7.5] WNDCLASSEXA はバイトダンプではポインタ列で可読でない。読める実体は
+	// lpszClassName(ANSI なので 's')。mitre_129 の RegisterClassExW(u) と同じ扱い。
+	LOQ_nonzero("windows", "ps", "lpwcx", lpwcx, "ClassName", lpwcx ? lpwcx->lpszClassName : "");
+	return ret;
+}
+
+// -> hook_window.c に追加 | category="windows" | winapi:Raw Input
+// REVIEW: 引数 pRawInputDevices: 型 PCRAWINPUTDEVICE は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, RegisterRawInputDevices, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PCRAWINPUTDEVICE pRawInputDevices,
+	_In_ UINT uiNumDevices,
+	_In_ UINT cbSize
+) {
+	BOOL ret;
+	ret = Old_RegisterRawInputDevices(pRawInputDevices, uiNumDevices, cbSize);
+	LOQ_bool("windows", "piiiih", "pRawInputDevices", pRawInputDevices, "uiNumDevices", uiNumDevices, "cbSize", cbSize,
+		"UsagePage", (pRawInputDevices && uiNumDevices >= 1 && cbSize >= sizeof(RAWINPUTDEVICE)) ? pRawInputDevices[0].usUsagePage : 0,
+		"Usage", (pRawInputDevices && uiNumDevices >= 1 && cbSize >= sizeof(RAWINPUTDEVICE)) ? pRawInputDevices[0].usUsage : 0,
+		"Flags", (pRawInputDevices && uiNumDevices >= 1 && cbSize >= sizeof(RAWINPUTDEVICE)) ? pRawInputDevices[0].dwFlags : 0);
+	return ret;
+}
+
 // -> hook_window.c に追加 | category="windows" | winapi:Keyboard Input
 // REVIEW: 引数 lpMsg: 型 const MSG* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
 HOOKDEF(BOOL, WINAPI, TranslateMessage, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -588,5 +644,16 @@ HOOKDEF(BOOL, WINAPI, TranslateMessage, // 呼出規約は WINAPI 仮定(socket/
 	LOQ_bool("windows", "b", "lpMsg", (size_t)(lpMsg ? sizeof(MSG) : 0), lpMsg);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_2 END <<< */
+
+// -> hook_window.c に追加 | category="windows" | winapi:Window Classes
+HOOKDEF(BOOL, WINAPI, UnregisterClassA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCSTR lpClassName,
+	_In_opt_ HINSTANCE hInstance
+) {
+	BOOL ret;
+	ret = Old_UnregisterClassA(lpClassName, hInstance);
+	LOQ_bool("windows", "sp", "lpClassName", lpClassName, "hInstance", hInstance);
+	return ret;
+}
+/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_3 END <<< */
 
