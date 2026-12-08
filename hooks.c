@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_203_virtualbox_guest_additions_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_2_debug BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -895,8 +895,6 @@ HOOK(kernel32, GetStdHandle),
 HOOK(kernelbase, GetStdHandle),
 HOOK(kernel32, GetStringTypeW),
 HOOK(kernelbase, GetStringTypeW),
-HOOK(kernel32, GetSystemFirmwareTable),
-HOOK(kernelbase, GetSystemFirmwareTable),
 HOOK(kernel32, GetTimeFormatEx),
 HOOK(kernelbase, GetTimeFormatEx),
 HOOK(kernel32, GetTimeFormatW),
@@ -978,7 +976,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_203_virtualbox_guest_additions_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_2_debug END <<< */
 };
 
 hook_t native_hooks[] = {
