@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_188_vbox_registry_key_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_10 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -3955,15 +3955,6 @@ HOOKDEF(int, WINAPI, CompareStringW,
 	_In_ int cchCount1,
 	_In_ LPCWSTR lpString2,
 	_In_ int cchCount2
-);
-HOOKDEF(HANDLE, WINAPI, CreateFileA,
-	_In_ LPCSTR lpFileName,
-	_In_ DWORD dwDesiredAccess,
-	_In_ DWORD dwShareMode,
-	_In_opt_ LPSECURITY_ATTRIBUTES lpSecurityAttributes,
-	_In_ DWORD dwCreationDisposition,
-	_In_ DWORD dwFlagsAndAttributes,
-	_In_opt_ HANDLE hTemplateFile
 );
 HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ LPCWSTR lpFileName,
@@ -4075,9 +4066,6 @@ HOOKDEF(DWORD, WINAPI, GetModuleFileNameW,
 	_Out_ LPWSTR lpFilename,
 	_In_ DWORD nSize
 );
-HOOKDEF(HMODULE, WINAPI, GetModuleHandleA,
-	_In_opt_ LPCSTR lpModuleName
-);
 HOOKDEF(BOOL, WINAPI, GetModuleHandleExW,
 	_In_ DWORD dwFlags,
 	_In_opt_ LPCWSTR lpModuleName,
@@ -4173,10 +4161,6 @@ HOOKDEF(BOOL, WINAPI, IsValidLocale,
 );
 HOOKDEF(BOOL, WINAPI, IsValidLocaleName,
 	_In_ LPCWSTR lpLocaleName
-);
-HOOKDEF(BOOL, WINAPI, IsWow64Process,
-	_In_ HANDLE hProcess,
-	_Out_ PBOOL Wow64Process
 );
 HOOKDEF(int, WINAPI, LCIDToLocaleName,
 	_In_ LCID Locale,
@@ -4308,5 +4292,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_188_vbox_registry_key_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_10 END <<< */
 
