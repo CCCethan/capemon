@@ -818,13 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug BEGIN <<< */
-HOOK(kernel32, PeekConsoleInputW),
-HOOK(kernelbase, PeekConsoleInputW),
-HOOK(kernel32, ReadConsoleInputW),
-HOOK(kernelbase, ReadConsoleInputW),
-HOOK(kernel32, SetConsoleMode),
-HOOK(kernelbase, SetConsoleMode),
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_8 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -982,7 +976,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_8 END <<< */
 };
 
 hook_t native_hooks[] = {

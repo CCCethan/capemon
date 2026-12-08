@@ -3930,23 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug BEGIN <<< */
-HOOKDEF(BOOL, WINAPI, PeekConsoleInputW,
-	_In_ HANDLE hConsoleInput,
-	_Out_ PINPUT_RECORD lpBuffer,
-	_In_ DWORD nLength,
-	_Out_ LPDWORD lpNumberOfEventsRead
-);
-HOOKDEF(BOOL, WINAPI, ReadConsoleInputW,
-	_In_ HANDLE hConsoleInput,
-	_Out_ PINPUT_RECORD lpBuffer,
-	_In_ DWORD nLength,
-	_Out_ LPDWORD lpNumberOfEventsRead
-);
-HOOKDEF(BOOL, WINAPI, SetConsoleMode,
-	_In_ HANDLE hConsoleHandle,
-	_In_ DWORD dwMode
-);
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_8 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4308,5 +4292,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_8 END <<< */
 

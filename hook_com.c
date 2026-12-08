@@ -72,46 +72,7 @@ HOOKDEF(HRESULT, WINAPI, WbemLocator_ConnectServer,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug BEGIN <<< */
-// -> hook_com.c に追加 | category="com" | winapi:Consoles
-HOOKDEF(BOOL, WINAPI, PeekConsoleInputW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hConsoleInput,
-	_Out_ PINPUT_RECORD lpBuffer,
-	_In_ DWORD nLength,
-	_Out_ LPDWORD lpNumberOfEventsRead
-) {
-	BOOL ret;
-	ret = Old_PeekConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead);
-	LOQ_bool("com", "pPiI", "hConsoleInput", hConsoleInput, "lpBuffer", lpBuffer, "nLength", nLength, "lpNumberOfEventsRead", lpNumberOfEventsRead);
-	return ret;
-}
-
-// -> hook_com.c に追加 | category="com" | winapi:Consoles
-HOOKDEF(BOOL, WINAPI, ReadConsoleInputW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hConsoleInput,
-	_Out_ PINPUT_RECORD lpBuffer,
-	_In_ DWORD nLength,
-	_Out_ LPDWORD lpNumberOfEventsRead
-) {
-	BOOL ret;
-	ret = Old_ReadConsoleInputW(hConsoleInput, lpBuffer, nLength, lpNumberOfEventsRead);
-	LOQ_bool("com", "pPiI", "hConsoleInput", hConsoleInput, "lpBuffer", lpBuffer, "nLength", nLength, "lpNumberOfEventsRead", lpNumberOfEventsRead);
-	return ret;
-}
-
-// -> hook_com.c に追加 | category="com" | winapi:Consoles
-HOOKDEF(BOOL, WINAPI, SetConsoleMode, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hConsoleHandle,
-	_In_ DWORD dwMode
-) {
-	BOOL ret;
-	ret = Old_SetConsoleMode(hConsoleHandle, dwMode);
-	LOQ_bool("com", "pi", "hConsoleHandle", hConsoleHandle, "dwMode", dwMode);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_8 BEGIN <<< */
 // -> hook_com.c に追加 | category="com" | winapi:National Language Support (NLS)
 // REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 lpVersionInformation: 型 LPNLSVERSIONINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
@@ -209,5 +170,5 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle, // 呼出規約は WINAPI 仮定(socket/nati
 	LOQ_bool("com", "ip", "nStdHandle", nStdHandle, "hHandle", hHandle);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_8 END <<< */
 
