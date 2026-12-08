@@ -526,17 +526,18 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_3_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_195_virtual_dir_checker_rewrites_1_debug BEGIN <<< */
 // -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-HOOKDEF(PWSTR, WINAPI, PathFindExtensionW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PWSTR pszPath
+HOOKDEF(BOOL, WINAPI, SHGetSpecialFolderPathA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	HWND hwndOwner,
+	_Out_ LPSTR lpszPath,
+	_In_ int csidl,
+	_In_ BOOL fCreate
 ) {
-	PWSTR ret;
-	ret = Old_PathFindExtensionW(pszPath);
-	LOQ_nonnull("windows", "F", "pszPath", pszPath);
+	BOOL ret;
+	ret = Old_SHGetSpecialFolderPathA(hwndOwner, lpszPath, csidl, fCreate);
+	LOQ_bool("windows", "pfii", "hwndOwner", hwndOwner, "lpszPath", lpszPath, "csidl", csidl, "fCreate", fCreate);
 	return ret;
 }
-
-/* >>> restored from hookdb <<< */
-/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_3_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_195_virtual_dir_checker_rewrites_1_debug END <<< */
 
