@@ -2008,7 +2008,22 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_8_debug BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:IP Helper
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetIfTable, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PMIB_IFTABLE pIfTable,
+	_Inout_ PULONG pdwSize,
+	_In_ BOOL bOrder
+) {
+	DWORD ret;
+	ret = Old_GetIfTable(pIfTable, pdwSize, bOrder);
+	LOQ_nonzero("misc", "PIi", "pIfTable", pIfTable, "pdwSize", pdwSize, "bOrder", bOrder);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2501,5 +2516,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_8_debug END <<< */
 
