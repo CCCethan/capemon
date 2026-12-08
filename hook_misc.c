@@ -2008,15 +2008,16 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_1 BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:Strings
-// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(int, WINAPI, lstrlenA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ LPCSTR lpString
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_3 BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(UINT, WINAPI, GetSystemDirectoryA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPSTR lpBuffer,
+	_In_ UINT uSize
 ) {
-	int ret;
-	ret = Old_lstrlenA(lpString);
-	LOQ_nonzero("misc", "s", "lpString", lpString);
+	UINT ret;
+	ret = Old_GetSystemDirectoryA(lpBuffer, uSize);
+	LOQ_nonzero("misc", "si", "lpBuffer", lpBuffer, "uSize", uSize);
 	return ret;
 }
 
@@ -2514,5 +2515,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_3 END <<< */
 
