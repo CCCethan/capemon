@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_10 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_1_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2181,18 +2181,6 @@ HOOKDEF(BOOL, WINAPI, GetStringTypeW, // 呼出規約は WINAPI 仮定(socket/na
 	BOOL ret;
 	ret = Old_GetStringTypeW(dwInfoType, lpSrcStr, cchSrc, lpCharType);
 	LOQ_bool("misc", "iuiI", "dwInfoType", dwInfoType, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpCharType", lpCharType);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
-// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(UINT, WINAPI, GetSystemDirectoryA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ LPSTR lpBuffer,
-	_In_ UINT uSize
-) {
-	UINT ret;
-	ret = Old_GetSystemDirectoryA(lpBuffer, uSize);
-	LOQ_nonzero("misc", "si", "lpBuffer", lpBuffer, "uSize", uSize);
 	return ret;
 }
 
@@ -2513,5 +2501,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_1_debug END <<< */
 
