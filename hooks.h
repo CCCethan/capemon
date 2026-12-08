@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_199_virtualbox_detection_pnp_devices_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_10 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4096,6 +4096,10 @@ HOOKDEF(BOOL, WINAPI, GetStringTypeW,
 	_In_ int cchSrc,
 	_Out_ LPWORD lpCharType
 );
+HOOKDEF(UINT, WINAPI, GetSystemDirectoryA,
+	_Out_ LPSTR lpBuffer,
+	_In_ UINT uSize
+);
 HOOKDEF(int, WINAPI, GetTimeFormatEx,
 	_In_opt_ LPCWSTR lpLocaleName,
 	_In_ DWORD dwFlags,
@@ -4193,6 +4197,9 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection,
 HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
+);
+HOOKDEF(BOOL, WINAPI, PathFileExistsA,
+	_In_ LPCSTR pszPath
 );
 HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 	_Out_ LARGE_INTEGER* lpPerformanceCount
@@ -4292,5 +4299,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_199_virtualbox_detection_pnp_devices_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_10 END <<< */
 
