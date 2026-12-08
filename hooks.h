@@ -3930,7 +3930,30 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 BEGIN <<< */
+HOOKDEF(PDH_STATUS, WINAPI, PdhAddEnglishCounterW,
+	_In_ PDH_HQUERY hQuery,
+	_In_ LPCWSTR szFullCounterPath,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ PDH_HCOUNTER* phCounter
+);
+HOOKDEF(PDH_STATUS, WINAPI, PdhCloseQuery,
+	_In_ PDH_HQUERY hQuery
+);
+HOOKDEF(PDH_STATUS, WINAPI, PdhCollectQueryData,
+	_Inout_ PDH_HQUERY hQuery
+);
+HOOKDEF(PDH_STATUS, WINAPI, PdhGetFormattedCounterValue,
+	_In_ PDH_HCOUNTER hCounter,
+	_In_ DWORD dwFormat,
+	_Out_ LPDWORD lpdwType,
+	_Out_ PPDH_FMT_COUNTERVALUE pValue
+);
+HOOKDEF(PDH_STATUS, WINAPI, PdhOpenQueryW,
+	_In_ LPCWSTR szDataSource,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ PDH_HQUERY* phQuery
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4065,9 +4088,6 @@ HOOKDEF(DWORD, WINAPI, GetModuleFileNameW,
 	_In_opt_ HMODULE hModule,
 	_Out_ LPWSTR lpFilename,
 	_In_ DWORD nSize
-);
-HOOKDEF(HMODULE, WINAPI, GetModuleHandleA,
-	_In_opt_ LPCSTR lpModuleName
 );
 HOOKDEF(BOOL, WINAPI, GetModuleHandleExW,
 	_In_ DWORD dwFlags,
@@ -4295,5 +4315,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 END <<< */
 

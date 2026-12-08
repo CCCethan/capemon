@@ -2008,7 +2008,70 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:Performance Counters
+// REVIEW: 引数 hQuery: 型 PDH_HQUERY は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(PDH_STATUS, WINAPI, PdhAddEnglishCounterW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PDH_HQUERY hQuery,
+	_In_ LPCWSTR szFullCounterPath,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ PDH_HCOUNTER* phCounter
+) {
+	PDH_STATUS ret;
+	ret = Old_PdhAddEnglishCounterW(hQuery, szFullCounterPath, dwUserData, phCounter);
+	LOQ_nonnull("misc", "pFiP", "hQuery", hQuery, "szFullCounterPath", szFullCounterPath, "dwUserData", dwUserData, "phCounter", phCounter);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Performance Counters
+// REVIEW: 引数 hQuery: 型 PDH_HQUERY は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(PDH_STATUS, WINAPI, PdhCloseQuery, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PDH_HQUERY hQuery
+) {
+	PDH_STATUS ret;
+	ret = Old_PdhCloseQuery(hQuery);
+	LOQ_nonnull("misc", "p", "hQuery", hQuery);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Performance Counters
+HOOKDEF(PDH_STATUS, WINAPI, PdhCollectQueryData, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PDH_HQUERY hQuery
+) {
+	PDH_STATUS ret;
+	ret = Old_PdhCollectQueryData(hQuery);
+	LOQ_nonnull("misc", "P", "hQuery", hQuery);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Performance Counters
+// REVIEW: 引数 hCounter: 型 PDH_HCOUNTER は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(PDH_STATUS, WINAPI, PdhGetFormattedCounterValue, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PDH_HCOUNTER hCounter,
+	_In_ DWORD dwFormat,
+	_Out_ LPDWORD lpdwType,
+	_Out_ PPDH_FMT_COUNTERVALUE pValue
+) {
+	PDH_STATUS ret;
+	ret = Old_PdhGetFormattedCounterValue(hCounter, dwFormat, lpdwType, pValue);
+	LOQ_nonnull("misc", "piIP", "hCounter", hCounter, "dwFormat", dwFormat, "lpdwType", lpdwType, "pValue", pValue);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Performance Counters
+HOOKDEF(PDH_STATUS, WINAPI, PdhOpenQueryW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR szDataSource,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ PDH_HQUERY* phQuery
+) {
+	PDH_STATUS ret;
+	ret = Old_PdhOpenQueryW(szDataSource, dwUserData, phQuery);
+	LOQ_nonnull("misc", "uiP", "szDataSource", szDataSource, "dwUserData", dwUserData, "phQuery", phQuery);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2501,5 +2564,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 END <<< */
 
