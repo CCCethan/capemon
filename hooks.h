@@ -3930,30 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_4_debug BEGIN <<< */
-HOOKDEF(PDH_STATUS, WINAPI, PdhAddEnglishCounterW,
-	_In_ PDH_HQUERY hQuery,
-	_In_ LPCWSTR szFullCounterPath,
-	_In_ DWORD_PTR dwUserData,
-	_Out_ PDH_HCOUNTER* phCounter
-);
-HOOKDEF(PDH_STATUS, WINAPI, PdhCloseQuery,
-	_In_ PDH_HQUERY hQuery
-);
-HOOKDEF(PDH_STATUS, WINAPI, PdhCollectQueryData,
-	_Inout_ PDH_HQUERY hQuery
-);
-HOOKDEF(PDH_STATUS, WINAPI, PdhGetFormattedCounterValue,
-	_In_ PDH_HCOUNTER hCounter,
-	_In_ DWORD dwFormat,
-	_Out_ LPDWORD lpdwType,
-	_Out_ PPDH_FMT_COUNTERVALUE pValue
-);
-HOOKDEF(PDH_STATUS, WINAPI, PdhOpenQueryW,
-	_In_ LPCWSTR szDataSource,
-	_In_ DWORD_PTR dwUserData,
-	_Out_ PDH_HQUERY* phQuery
-);
+/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_5_debug BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4223,6 +4200,9 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency,
 	_Out_ LARGE_INTEGER* lpFrequency
 );
+HOOKDEF(VOID, WINAPI, QueryUnbiasedInterruptTime,
+	_Out_ PULONGLONG lpUnbiasedInterruptTime
+);
 HOOKDEF(void, WINAPI, RaiseException,
 	_In_ DWORD dwExceptionCode,
 	_In_ DWORD dwExceptionFlags,
@@ -4315,5 +4295,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_5_debug END <<< */
 
