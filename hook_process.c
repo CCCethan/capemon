@@ -1540,45 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_181_timer_accuracy_checker_rewrites_9 BEGIN <<< */
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(VOID, WINAPI, CloseThreadpoolWait, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Inout_ PTP_WAIT pwa
-) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_CloseThreadpoolWait(pwa);
-	LOQ_void("process", "P", "pwa", pwa);
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-// REVIEW: 引数 pfnwa: 型 PTP_WAIT_CALLBACK は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 pv: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-// REVIEW: 引数 pcbe: 型 PTP_CALLBACK_ENVIRON は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(PTP_WAIT, WINAPI, CreateThreadpoolWait, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PTP_WAIT_CALLBACK pfnwa,
-	_Inout_opt_ PVOID pv,
-	_In_opt_ PTP_CALLBACK_ENVIRON pcbe
-) {
-	PTP_WAIT ret;
-	ret = Old_CreateThreadpoolWait(pfnwa, pv, pcbe);
-	LOQ_nonnull("process", "ppp", "pfnwa", pfnwa, "pv", pv, "pcbe", pcbe);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-// REVIEW: 引数 pftTimeout: 型 PFILETIME は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(VOID, WINAPI, SetThreadpoolWait, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Inout_ PTP_WAIT pwa,
-	_In_opt_ HANDLE h,
-	_In_opt_ PFILETIME pftTimeout
-) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_SetThreadpoolWait(pwa, h, pftTimeout);
-	LOQ_void("process", "Ppp", "pwa", pwa, "h", h, "pftTimeout", pftTimeout);
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
@@ -1780,5 +1742,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_181_timer_accuracy_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_183_user_inactivity_checker_rewrites_10_debug END <<< */
 
