@@ -3930,17 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_7 BEGIN <<< */
-HOOKDEF(BOOL, WINAPI, GetNumberOfConsoleInputEvents,
-	_In_ HANDLE hConsoleInput,
-	_Out_ LPDWORD lpcNumberOfEvents
-);
-HOOKDEF(BOOL, WINAPI, ReadConsoleInputA,
-	_In_ HANDLE hConsoleInput,
-	_Out_ PINPUT_RECORD lpBuffer,
-	_In_ DWORD nLength,
-	_Out_ LPDWORD lpNumberOfEventsRead
-);
+/* >>> AUTOHOOK_pa_alk_187_vbox_pnp_entity_checker_rewrites_1_debug BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4245,10 +4235,6 @@ HOOKDEF(void, WINAPI, RtlUnwind,
 	_In_opt_ PEXCEPTION_RECORD ExceptionRecord,
 	_In_ PVOID ReturnValue
 );
-HOOKDEF(BOOL, WINAPI, SetConsoleMode,
-	_In_ HANDLE hConsoleHandle,
-	_In_ DWORD dwMode
-);
 HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW,
 	_In_ LPCWSTR lpName,
 	_In_opt_ LPCWSTR lpValue
@@ -4306,5 +4292,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_187_vbox_pnp_entity_checker_rewrites_1_debug END <<< */
 

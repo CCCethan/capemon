@@ -818,11 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_7 BEGIN <<< */
-HOOK(kernel32, GetNumberOfConsoleInputEvents),
-HOOK(kernelbase, GetNumberOfConsoleInputEvents),
-HOOK(kernel32, ReadConsoleInputA),
-HOOK(kernelbase, ReadConsoleInputA),
+/* >>> AUTOHOOK_pa_alk_187_vbox_pnp_entity_checker_rewrites_1_debug BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -953,8 +949,6 @@ HOOK(kernel32, RtlPcToFileHeader),
 HOOK(kernelbase, RtlPcToFileHeader),
 HOOK(kernel32, RtlUnwind),
 HOOK(kernelbase, RtlUnwind),
-HOOK(kernel32, SetConsoleMode),
-HOOK(kernelbase, SetConsoleMode),
 HOOK(kernel32, SetEnvironmentVariableW),
 HOOK(kernelbase, SetEnvironmentVariableW),
 HOOK(kernel32, SetFilePointerEx),
@@ -982,7 +976,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_184_user_input_activity_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_187_vbox_pnp_entity_checker_rewrites_1_debug END <<< */
 };
 
 hook_t native_hooks[] = {
