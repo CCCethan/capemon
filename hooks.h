@@ -3930,15 +3930,25 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_181_timer_accuracy_checker_rewrites_8_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_181_timer_accuracy_checker_rewrites_9 BEGIN <<< */
+HOOKDEF(VOID, WINAPI, CloseThreadpoolWait,
+	_Inout_ PTP_WAIT pwa
+);
+HOOKDEF(PTP_WAIT, WINAPI, CreateThreadpoolWait,
+	_In_ PTP_WAIT_CALLBACK pfnwa,
+	_Inout_opt_ PVOID pv,
+	_In_opt_ PTP_CALLBACK_ENVIRON pcbe
+);
+HOOKDEF(VOID, WINAPI, SetThreadpoolWait,
+	_Inout_ PTP_WAIT pwa,
+	_In_opt_ HANDLE h,
+	_In_opt_ PFILETIME pftTimeout
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
-);
-HOOKDEF(VOID, WINAPI, CloseThreadpoolTimer,
-	_Inout_ PTP_TIMER pti
 );
 HOOKDEF(int, WINAPI, CompareStringEx,
 	_In_opt_ LPCWSTR lpLocaleName,
@@ -3974,10 +3984,10 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ DWORD dwFlagsAndAttributes,
 	_In_opt_ HANDLE hTemplateFile
 );
-HOOKDEF(PTP_TIMER, WINAPI, CreateThreadpoolTimer,
-	_In_ PTP_TIMER_CALLBACK pfnti,
-	_Inout_opt_ PVOID pv,
-	_In_opt_ PTP_CALLBACK_ENVIRON pcbe
+HOOKDEF(HANDLE, WINAPI, CreateWaitableTimerA,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpTimerAttributes,
+	_In_ BOOL bManualReset,
+	_In_opt_ LPCSTR lpTimerName
 );
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -4269,11 +4279,13 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 	_In_ DWORD nStdHandle,
 	_In_ HANDLE hHandle
 );
-HOOKDEF(VOID, WINAPI, SetThreadpoolTimer,
-	_Inout_ PTP_TIMER pti,
-	_In_opt_ PFILETIME pftDueTime,
-	_In_ DWORD msPeriod,
-	_In_opt_ DWORD msWindowLength
+HOOKDEF(BOOL, WINAPI, SetWaitableTimer,
+	_In_ HANDLE hTimer,
+	_In_ const LARGE_INTEGER* pDueTime,
+	_In_ LONG lPeriod,
+	_In_opt_ PTIMERAPCROUTINE pfnCompletionRoutine,
+	_In_opt_ LPVOID lpArgToCompletionRoutine,
+	_In_ BOOL fResume
 );
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
@@ -4319,5 +4331,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_181_timer_accuracy_checker_rewrites_8_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_181_timer_accuracy_checker_rewrites_9 END <<< */
 
