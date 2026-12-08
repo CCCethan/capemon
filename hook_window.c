@@ -525,3 +525,18 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 		LOQ_zero("windows", "uui", "Text", lpszText, "Caption", lpszCaption, "Timeout", dwTimeout);
 	return ret;
 }
+
+/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_3_debug BEGIN <<< */
+// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
+HOOKDEF(PWSTR, WINAPI, PathFindExtensionW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PWSTR pszPath
+) {
+	PWSTR ret;
+	ret = Old_PathFindExtensionW(pszPath);
+	LOQ_nonnull("windows", "F", "pszPath", pszPath);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_3_debug END <<< */
+

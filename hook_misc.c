@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_3_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2131,14 +2131,14 @@ HOOKDEF(LPWSTR, WINAPI, GetEnvironmentStringsW, // 呼出規約は WINAPI 仮定
 
 // -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, GetEnvironmentVariableA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPCSTR lpName,
-	_Out_opt_ LPSTR lpBuffer,
+HOOKDEF(DWORD, WINAPI, GetEnvironmentVariableW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpName,
+	_Out_opt_ LPWSTR lpBuffer,
 	_In_ DWORD nSize
 ) {
 	DWORD ret;
-	ret = Old_GetEnvironmentVariableA(lpName, lpBuffer, nSize);
-	LOQ_nonzero("misc", "ssi", "lpName", lpName, "lpBuffer", lpBuffer, "nSize", nSize);
+	ret = Old_GetEnvironmentVariableW(lpName, lpBuffer, nSize);
+	LOQ_nonzero("misc", "uui", "lpName", lpName, "lpBuffer", lpBuffer, "nSize", nSize);
 	return ret;
 }
 
@@ -2514,5 +2514,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_193_video_conference_log_checker_rewrites_3_debug END <<< */
 
