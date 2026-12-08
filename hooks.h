@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_198_virtual_process_checker_rewrites_4_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_198_virtual_process_checker_rewrites_7_debug BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4292,5 +4292,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_198_virtual_process_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_198_virtual_process_checker_rewrites_7_debug END <<< */
 
