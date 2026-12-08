@@ -178,7 +178,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_160_sleep_skip_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_160_sleep_skip_checker_rewrites_7_debug BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 // REVIEW: 引数 lpEventAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
 HOOKDEF(HANDLE, WINAPI, CreateEventA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -198,44 +198,12 @@ HOOKDEF(HANDLE, WINAPI, CreateEventA, // 呼出規約は WINAPI 仮定(socket/na
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-HOOKDEF(HANDLE, WINAPI, CreateTimerQueue, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	void
-) {
-	HANDLE ret;
-	ret = Old_CreateTimerQueue();
-	LOQ_handle("sync", "");
-	return ret;
-}
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 HOOKDEF(void, WINAPI, DeleteCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
 ) {
 	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
 	Old_DeleteCriticalSection(lpCriticalSection);
 	LOQ_void("sync", "P", "lpCriticalSection", lpCriticalSection);
-}
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-HOOKDEF(BOOL, WINAPI, DeleteTimerQueue, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE TimerQueue
-) {
-	BOOL ret;
-	ret = Old_DeleteTimerQueue(TimerQueue);
-	LOQ_bool("sync", "p", "TimerQueue", TimerQueue);
-	return ret;
-}
-
-// -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
-HOOKDEF(BOOL, WINAPI, DeleteTimerQueueTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HANDLE TimerQueue,
-	_In_ HANDLE Timer,
-	_In_opt_ HANDLE CompletionEvent
-) {
-	BOOL ret;
-	ret = Old_DeleteTimerQueueTimer(TimerQueue, Timer, CompletionEvent);
-	LOQ_bool("sync", "ppp", "TimerQueue", TimerQueue, "Timer", Timer, "CompletionEvent", CompletionEvent);
-	return ret;
 }
 
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
@@ -300,5 +268,5 @@ HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(soc
 	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_160_sleep_skip_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_160_sleep_skip_checker_rewrites_7_debug END <<< */
 
