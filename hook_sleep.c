@@ -585,6 +585,8 @@ HOOKDEF(DWORD, WINAPI, timeGetTime,
 	if (sleep_skip_active)
 		ret += (DWORD)(time_skipped.QuadPart / 10000);
 
+	/* AUTOHOOK augment: 既存フックに LOQ を追記(機能は維持) */
+	LOQ_nonzero("windows", "");
 	return ret;
 }
 

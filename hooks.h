@@ -3930,7 +3930,10 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_159_sleep_duration_checker_rewrites_2_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_159_sleep_duration_checker_rewrites_4 BEGIN <<< */
+HOOKDEF(MMRESULT, WINAPI, timeKillEvent,
+	UINT uTimerID
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -3973,11 +3976,6 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 );
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
-);
-HOOKDEF(BOOL, WINAPI, DeleteTimerQueueTimer,
-	_In_opt_ HANDLE TimerQueue,
-	_In_ HANDLE Timer,
-	_In_opt_ HANDLE CompletionEvent
 );
 HOOKDEF(void, WINAPI, EnterCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -4309,6 +4307,12 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Out_opt_ LPDWORD lpNumberOfBytesWritten,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
+HOOKDEF(MMRESULT, WINAPI, timeBeginPeriod,
+	UINT uPeriod
+);
+HOOKDEF(MMRESULT, WINAPI, timeEndPeriod,
+	UINT uPeriod
+);
 
-/* >>> AUTOHOOK_pa_alk_159_sleep_duration_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_159_sleep_duration_checker_rewrites_4 END <<< */
 
