@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_3 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_5 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4301,5 +4301,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_3 END <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_5 END <<< */
 
