@@ -3930,7 +3930,13 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_2_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_3_debug BEGIN <<< */
+HOOKDEF(VOID, WINAPI, FreeMibTable,
+	_In_ PVOID Memory
+);
+HOOKDEF(NETIOAPI_API, WINAPI, GetIfTable2,
+	_Out_ PMIB_IF_TABLE2* Table
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4292,5 +4298,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_3_debug END <<< */
 

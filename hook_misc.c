@@ -2008,7 +2008,30 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_2_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_3_debug BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:IP Helper
+// REVIEW: 引数 Memory: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(VOID, WINAPI, FreeMibTable, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PVOID Memory
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_FreeMibTable(Memory);
+	LOQ_void("misc", "p", "Memory", Memory);
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:IP Helper
+// REVIEW: 戻り型 NETIOAPI_API の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(NETIOAPI_API, WINAPI, GetIfTable2, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PMIB_IF_TABLE2* Table
+) {
+	NETIOAPI_API ret;
+	ret = Old_GetIfTable2(Table);
+	LOQ_nonzero("misc", "P", "Table", Table);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2501,5 +2524,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_3_debug END <<< */
 
