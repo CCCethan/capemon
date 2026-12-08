@@ -2008,18 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_157_sleep_accuracy_checker_01_rewrites_9 BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:Time
-HOOKDEF(VOID, WINAPI, QueryInterruptTimePrecise, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PULONGLONG lpInterruptTimePrecise
-) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_QueryInterruptTimePrecise(lpInterruptTimePrecise);
-	LOQ_void("misc", "I", "lpInterruptTimePrecise", lpInterruptTimePrecise);
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_1 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2512,5 +2501,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_157_sleep_accuracy_checker_01_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_158_sleep_accuracy_checker_02_rewrites_1 END <<< */
 
