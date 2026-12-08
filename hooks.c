@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_1 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -879,6 +879,8 @@ HOOK(kernel32, GetLocaleInfoW),
 HOOK(kernelbase, GetLocaleInfoW),
 HOOK(kernel32, GetModuleFileNameW),
 HOOK(kernelbase, GetModuleFileNameW),
+HOOK(kernel32, GetModuleHandleA),
+HOOK(kernelbase, GetModuleHandleA),
 HOOK(kernel32, GetModuleHandleExW),
 HOOK(kernelbase, GetModuleHandleExW),
 HOOK(kernel32, GetModuleHandleW),
@@ -976,7 +978,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_1 END <<< */
 };
 
 hook_t native_hooks[] = {
