@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_192_vhd_boot_checker_rewrites_4 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_192_vhd_boot_checker_rewrites_9 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4326,6 +4326,9 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue,
 HOOKDEF(HRESULT, WINAPI, VariantClear,
 	_Inout_ VARIANTARG* pvarg
 );
+HOOKDEF(void, WINAPI, VariantInit,
+	_Out_ VARIANTARG* pvarg
+);
 HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ LPVOID lpAddress,
 	_In_ SIZE_T dwSize,
@@ -4340,5 +4343,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_192_vhd_boot_checker_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_192_vhd_boot_checker_rewrites_9 END <<< */
 
