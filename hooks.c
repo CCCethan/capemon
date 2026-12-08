@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_169_smbios_virtualbox_checker_rewrites_10 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_169_smbios_virtualbox_checker_rewrites_2 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -833,8 +833,6 @@ HOOK(kernel32, DeleteCriticalSection),
 HOOK(kernelbase, DeleteCriticalSection),
 HOOK(kernel32, EnterCriticalSection),
 HOOK(kernelbase, EnterCriticalSection),
-HOOK(kernel32, EnumSystemFirmwareTables),
-HOOK(kernelbase, EnumSystemFirmwareTables),
 HOOK(kernel32, EnumSystemLocalesEx),
 HOOK(kernelbase, EnumSystemLocalesEx),
 HOOK(kernel32, EnumSystemLocalesW),
@@ -980,7 +978,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_169_smbios_virtualbox_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_169_smbios_virtualbox_checker_rewrites_2 END <<< */
 };
 
 hook_t native_hooks[] = {
