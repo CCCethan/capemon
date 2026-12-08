@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_9 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4200,6 +4200,9 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency,
 	_Out_ LARGE_INTEGER* lpFrequency
 );
+HOOKDEF(VOID, WINAPI, QueryUnbiasedInterruptTime,
+	_Out_ PULONGLONG lpUnbiasedInterruptTime
+);
 HOOKDEF(void, WINAPI, RaiseException,
 	_In_ DWORD dwExceptionCode,
 	_In_ DWORD dwExceptionFlags,
@@ -4292,5 +4295,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_9 END <<< */
 
