@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_4_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_7 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -959,8 +959,6 @@ HOOK(kernel32, SetStdHandle),
 HOOK(kernelbase, SetStdHandle),
 HOOK(kernel32, Sleep),
 HOOK(kernelbase, Sleep),
-HOOK(kernel32, SleepEx),
-HOOK(kernelbase, SleepEx),
 HOOK(kernel32, SpUserModeInitialize),
 HOOK(kernelbase, SpUserModeInitialize),
 HOOK(schannel, SpUserModeInitialize),
@@ -978,10 +976,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-HOOK(winmm, timeBeginPeriod),
-HOOK(winmm, timeEndPeriod),
-HOOK(winmm, timeGetDevCaps),
-/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_7 END <<< */
 };
 
 hook_t native_hooks[] = {

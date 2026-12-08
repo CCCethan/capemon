@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_4_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_7 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4255,10 +4255,6 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
 );
-HOOKDEF(DWORD, WINAPI, SleepEx,
-	_In_ DWORD dwMilliseconds,
-	_In_ BOOL bAlertable
-);
 HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize,
 	_In_ ULONG LsaVersion,
 	_Out_ PULONG PackageVersion,
@@ -4295,16 +4291,6 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Out_opt_ LPDWORD lpNumberOfBytesWritten,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
-HOOKDEF(MMRESULT, WINAPI, timeBeginPeriod,
-	UINT uPeriod
-);
-HOOKDEF(MMRESULT, WINAPI, timeEndPeriod,
-	UINT uPeriod
-);
-HOOKDEF(MMRESULT, WINAPI, timeGetDevCaps,
-	LPTIMECAPS ptc,
-	UINT cbtc
-);
 
-/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_7 END <<< */
 
