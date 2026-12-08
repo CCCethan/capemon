@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_167_smbios_table_checker_rewrites_6 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_169_smbios_virtualbox_checker_rewrites_10 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4303,5 +4303,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_167_smbios_table_checker_rewrites_6 END <<< */
+/* >>> AUTOHOOK_pa_alk_169_smbios_virtualbox_checker_rewrites_10 END <<< */
 
