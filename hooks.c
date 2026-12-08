@@ -818,12 +818,9 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug BEGIN <<< */
-HOOK(pdh, PdhAddEnglishCounterW),
-HOOK(pdh, PdhCloseQuery),
-HOOK(pdh, PdhCollectQueryData),
-HOOK(pdh, PdhGetFormattedCounterValue),
-HOOK(pdh, PdhOpenQueryW),
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_5 BEGIN <<< */
+HOOK(kernel32, QueryUnbiasedInterruptTime),
+HOOK(kernelbase, QueryUnbiasedInterruptTime),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -981,7 +978,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_5 END <<< */
 };
 
 hook_t native_hooks[] = {
