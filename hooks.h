@@ -3930,12 +3930,15 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_202_virtualbox_file_checker_rewrites_4 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_203_virtualbox_guest_additions_checker_rewrites_1 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
+);
+HOOKDEF(BOOL, WINAPI, CloseServiceHandle,
+	_In_ SC_HANDLE hSCObject
 );
 HOOKDEF(int, WINAPI, CompareStringEx,
 	_In_opt_ LPCWSTR lpLocaleName,
@@ -3986,14 +3989,6 @@ HOOKDEF(VOID, WINAPI, ExitProcess,
 );
 HOOKDEF(BOOL, WINAPI, FindClose,
 	_Inout_ HANDLE hFindFile
-);
-HOOKDEF(HANDLE, WINAPI, FindFirstFileA,
-	_In_ LPCSTR lpFileName,
-	_Out_ LPWIN32_FIND_DATAA lpFindFileData
-);
-HOOKDEF(BOOL, WINAPI, FindNextFileA,
-	_In_ HANDLE hFindFile,
-	_Out_ LPWIN32_FIND_DATAA lpFindFileData
 );
 HOOKDEF(BOOL, WINAPI, FlushFileBuffers,
 	_In_ HANDLE hFile
@@ -4127,10 +4122,6 @@ HOOKDEF(int, WINAPI, GetUserDefaultLocaleName,
 	_Out_ LPWSTR lpLocaleName,
 	_In_ int cchLocaleName
 );
-HOOKDEF(UINT, WINAPI, GetWindowsDirectoryA,
-	_Out_ LPSTR lpBuffer,
-	_In_ UINT uSize
-);
 HOOKDEF(LPVOID, WINAPI, HeapAlloc,
 	_In_ HANDLE hHeap,
 	_In_ DWORD dwFlags,
@@ -4211,6 +4202,13 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 );
 HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency,
 	_Out_ LARGE_INTEGER* lpFrequency
+);
+HOOKDEF(BOOL, WINAPI, QueryServiceStatusEx,
+	_In_ SC_HANDLE hService,
+	_In_ SC_STATUS_TYPE InfoLevel,
+	_Out_opt_ LPBYTE lpBuffer,
+	_In_ DWORD cbBufSize,
+	_Out_ LPDWORD pcbBytesNeeded
 );
 HOOKDEF(void, WINAPI, RaiseException,
 	_In_ DWORD dwExceptionCode,
@@ -4304,5 +4302,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_202_virtualbox_file_checker_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_203_virtualbox_guest_additions_checker_rewrites_1 END <<< */
 
