@@ -3930,9 +3930,12 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_3_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_5 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
+);
+HOOKDEF(BOOL, WINAPI, CloseEventLog,
+	_Inout_ HANDLE hEventLog
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
@@ -4194,6 +4197,10 @@ HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
 );
+HOOKDEF(HANDLE, WINAPI, OpenEventLogA,
+	_In_ LPCSTR lpUNCServerName,
+	_In_ LPCSTR lpSourceName
+);
 HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 	_Out_ LARGE_INTEGER* lpPerformanceCount
 );
@@ -4212,6 +4219,15 @@ HOOKDEF(BOOL, WINAPI, ReadConsoleW,
 	_In_ DWORD nNumberOfCharsToRead,
 	_Out_ LPDWORD lpNumberOfCharsRead,
 	_In_opt_ LPVOID pInputControl
+);
+HOOKDEF(BOOL, WINAPI, ReadEventLogA,
+	_In_ HANDLE hEventLog,
+	_In_ DWORD dwReadFlags,
+	_In_ DWORD dwRecordOffset,
+	_Out_ LPVOID lpBuffer,
+	_In_ DWORD nNumberOfBytesToRead,
+	_Out_ DWORD* pnBytesRead,
+	_Out_ DWORD* pnMinNumberOfBytesNeeded
 );
 HOOKDEF(BOOL, WINAPI, ReadFile,
 	_In_ HANDLE hFile,
@@ -4292,5 +4308,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_3_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_5 END <<< */
 
