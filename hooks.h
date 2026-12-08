@@ -3930,12 +3930,16 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_7 BEGIN <<< */
-HOOKDEF(HANDLE, WINAPI, CreateWaitableTimerExW,
-	_In_opt_ LPSECURITY_ATTRIBUTES lpTimerAttributes,
-	_In_opt_ LPCWSTR lpTimerName,
-	_In_ DWORD dwFlags,
-	_In_ DWORD dwDesiredAccess
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_8_debug BEGIN <<< */
+HOOKDEF(MMRESULT, WINAPI, timeBeginPeriod,
+	UINT uPeriod
+);
+HOOKDEF(MMRESULT, WINAPI, timeEndPeriod,
+	UINT uPeriod
+);
+HOOKDEF(MMRESULT, WINAPI, timeGetDevCaps,
+	LPTIMECAPS ptc,
+	UINT cbtc
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -4258,14 +4262,6 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 	_In_ DWORD nStdHandle,
 	_In_ HANDLE hHandle
 );
-HOOKDEF(BOOL, WINAPI, SetWaitableTimer,
-	_In_ HANDLE hTimer,
-	_In_ const LARGE_INTEGER* pDueTime,
-	_In_ LONG lPeriod,
-	_In_opt_ PTIMERAPCROUTINE pfnCompletionRoutine,
-	_In_opt_ LPVOID lpArgToCompletionRoutine,
-	_In_ BOOL fResume
-);
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
 );
@@ -4298,10 +4294,6 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ DWORD flNewProtect,
 	_Out_ PDWORD lpflOldProtect
 );
-HOOKDEF(DWORD, WINAPI, WaitForSingleObject,
-	_In_ HANDLE hHandle,
-	_In_ DWORD dwMilliseconds
-);
 HOOKDEF(BOOL, WINAPI, WriteFile,
 	_In_ HANDLE hFile,
 	_In_ LPCVOID lpBuffer,
@@ -4310,5 +4302,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_8_debug END <<< */
 
