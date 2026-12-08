@@ -526,43 +526,24 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-// REVIEW: 引数 pidl: 型 PCIDLIST_ABSOLUTE は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BOOL, WINAPI, SHGetPathFromIDListW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PVOID pidl,
-	_Out_ LPWSTR pszPath
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_8 BEGIN <<< */
+// -> hook_window.c に追加 | category="windows" | winapi:Error Handling
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpSource: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+// REVIEW: 引数 Arguments: 型 va_list* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(DWORD, WINAPI, FormatMessageA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD dwFlags,
+	_In_opt_ LPCVOID lpSource,
+	_In_ DWORD dwMessageId,
+	_In_ DWORD dwLanguageId,
+	_Out_ LPSTR lpBuffer,
+	_In_ DWORD nSize,
+	_In_opt_ va_list* Arguments
 ) {
-	BOOL ret;
-	ret = Old_SHGetPathFromIDListW(pidl, pszPath);
-	LOQ_bool("windows", "pF", "pidl", pidl, "pszPath", pszPath);
+	DWORD ret;
+	ret = Old_FormatMessageA(dwFlags, lpSource, dwMessageId, dwLanguageId, lpBuffer, nSize, Arguments);
+	LOQ_nonzero("windows", "ipiisip", "dwFlags", dwFlags, "lpSource", lpSource, "dwMessageId", dwMessageId, "dwLanguageId", dwLanguageId, "lpBuffer", lpBuffer, "nSize", nSize, "Arguments", Arguments);
 	return ret;
 }
-
-// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-// REVIEW: 引数 pbc: 型 IBindCtx* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 sfgaoIn: 型 SFGAOF を i(int32)で仮記録。要確認
-HOOKDEF(HRESULT, WINAPI, SHParseDisplayName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ LPCWSTR pszName,
-	_In_opt_ PVOID* pbc,
-	_Out_ PVOID* ppidl,
-	_In_ SFGAOF sfgaoIn,
-	_Out_opt_ SFGAOF* psfgaoOut
-) {
-	HRESULT ret;
-	ret = Old_SHParseDisplayName(pszName, pbc, ppidl, sfgaoIn, psfgaoOut);
-	LOQ_hresult("windows", "upPiP", "pszName", pszName, "pbc", pbc, "ppidl", ppidl, "sfgaoIn", sfgaoIn, "psfgaoOut", psfgaoOut);
-	return ret;
-}
-
-// -> hook_window.c に追加 | category="windows" | winapi:Windows Shell
-HOOKDEF(HRESULT, WINAPI, SHGetDesktopFolder, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PVOID** ppshf
-) {
-	HRESULT ret;
-	ret = Old_SHGetDesktopFolder(ppshf);
-	LOQ_hresult("windows", "P", "ppshf", ppshf);
-	return ret;
-}
-/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_8 END <<< */
 
