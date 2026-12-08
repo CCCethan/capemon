@@ -3930,7 +3930,10 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_10 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_1 BEGIN <<< */
+HOOKDEF(int, WINAPI, lstrlenA,
+	_In_ LPCSTR lpString
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4292,5 +4295,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_1 END <<< */
 

@@ -2008,7 +2008,20 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_10 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_1 BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:Strings
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(int, WINAPI, lstrlenA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCSTR lpString
+) {
+	int ret;
+	ret = Old_lstrlenA(lpString);
+	LOQ_nonzero("misc", "s", "lpString", lpString);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2501,5 +2514,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_190_vbox_window_checker_rewrites_1 END <<< */
 
