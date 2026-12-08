@@ -1540,7 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_3 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_4_debug BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
@@ -1690,6 +1690,18 @@ HOOKDEF(VOID, WINAPI, Sleep, // 呼出規約は WINAPI 仮定(socket/native/CRT�
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, SleepEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD dwMilliseconds,
+	_In_ BOOL bAlertable
+) {
+	DWORD ret;
+	ret = Old_SleepEx(dwMilliseconds, bAlertable);
+	LOQ_nonzero("process", "ii", "dwMilliseconds", dwMilliseconds, "bAlertable", bAlertable);
+	return ret;
+}
+
+// -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(BOOL, WINAPI, TerminateProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hProcess,
 	_In_ UINT uExitCode
@@ -1742,5 +1754,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_3 END <<< */
+/* >>> AUTOHOOK_pa_alk_162_sleep_timing_checker_rewrites_4_debug END <<< */
 
