@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_4_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, PdhAddEnglishCounterW,
 	_In_ HANDLE hQuery /* PDH_HQUERY */,
 	_In_ LPCWSTR szFullCounterPath,
@@ -4315,5 +4315,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 END <<< */
 
