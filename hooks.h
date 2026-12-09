@@ -3930,11 +3930,29 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_8_debug BEGIN <<< */
-HOOKDEF(DWORD, WINAPI, GetIfTable,
-	_Out_ PVOID pIfTable, // PMIB_IFTABLE
-	_Inout_ PULONG pdwSize,
-	_In_ BOOL bOrder
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug BEGIN <<< */
+HOOKDEF(LONG, WINAPI, PdhAddEnglishCounterW,
+	_In_ HANDLE hQuery /* PDH_HQUERY */,
+	_In_ LPCWSTR szFullCounterPath,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ HANDLE* phCounter /* PDH_HCOUNTER* */
+);
+HOOKDEF(LONG, WINAPI, PdhCloseQuery,
+	_In_ HANDLE hQuery /* PDH_HQUERY */
+);
+HOOKDEF(LONG, WINAPI, PdhCollectQueryData,
+	_Inout_ HANDLE hQuery /* PDH_HQUERY */
+);
+HOOKDEF(LONG, WINAPI, PdhGetFormattedCounterValue,
+	_In_ HANDLE hCounter /* PDH_HCOUNTER */,
+	_In_ DWORD dwFormat,
+	_Out_ LPDWORD lpdwType,
+	_Out_ PVOID pValue /* PPDH_FMT_COUNTERVALUE */
+);
+HOOKDEF(LONG, WINAPI, PdhOpenQueryW,
+	_In_ LPCWSTR szDataSource,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ HANDLE* phQuery /* PDH_HQUERY* */
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -4297,5 +4315,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_8_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug END <<< */
 

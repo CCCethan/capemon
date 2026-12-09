@@ -818,8 +818,12 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_8_debug BEGIN <<< */
-HOOK(iphlpapi, GetIfTable),
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug BEGIN <<< */
+HOOK(pdh, PdhAddEnglishCounterW),
+HOOK(pdh, PdhCloseQuery),
+HOOK(pdh, PdhCollectQueryData),
+HOOK(pdh, PdhGetFormattedCounterValue),
+HOOK(pdh, PdhOpenQueryW),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -977,7 +981,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_8_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug END <<< */
 };
 
 hook_t native_hooks[] = {
