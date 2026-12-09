@@ -3930,15 +3930,12 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_208_virtualbox_shared_folder_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_209_virtualbox_window_checker_rewrites_1 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
-);
-HOOKDEF(BOOL, WINAPI, CloseServiceHandle,
-	_In_ SC_HANDLE hSCObject
 );
 HOOKDEF(int, WINAPI, CompareStringEx,
 	_In_opt_ LPCWSTR lpLocaleName,
@@ -4203,13 +4200,6 @@ HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency,
 	_Out_ LARGE_INTEGER* lpFrequency
 );
-HOOKDEF(BOOL, WINAPI, QueryServiceStatusEx,
-	_In_ SC_HANDLE hService,
-	_In_ SC_STATUS_TYPE InfoLevel,
-	_Out_opt_ LPBYTE lpBuffer,
-	_In_ DWORD cbBufSize,
-	_Out_ LPDWORD pcbBytesNeeded
-);
 HOOKDEF(void, WINAPI, RaiseException,
 	_In_ DWORD dwExceptionCode,
 	_In_ DWORD dwExceptionFlags,
@@ -4302,5 +4292,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_208_virtualbox_shared_folder_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_209_virtualbox_window_checker_rewrites_1 END <<< */
 
