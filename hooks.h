@@ -3930,35 +3930,56 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug BEGIN <<< */
-HOOKDEF(LONG, WINAPI, PdhAddEnglishCounterW,
-	_In_ HANDLE hQuery /* PDH_HQUERY */,
-	_In_ LPCWSTR szFullCounterPath,
-	_In_ DWORD_PTR dwUserData,
-	_Out_ HANDLE* phCounter /* PDH_HCOUNTER* */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
+HOOKDEF(BOOL, WINAPI, SHGetPathFromIDListW,
+	_In_ PVOID pidl,
+	_Out_ LPWSTR pszPath
 );
-HOOKDEF(LONG, WINAPI, PdhCloseQuery,
-	_In_ HANDLE hQuery /* PDH_HQUERY */
+HOOKDEF(HRESULT, WINAPI, SHParseDisplayName,
+	_In_ LPCWSTR pszName,
+	_In_opt_ PVOID* pbc,
+	_Out_ PVOID* ppidl,
+	_In_ ULONG sfgaoIn, // SFGAOF
+	_Out_opt_ ULONG* psfgaoOut /* SFGAOF* */
 );
-HOOKDEF(LONG, WINAPI, PdhCollectQueryData,
-	_Inout_ HANDLE hQuery /* PDH_HQUERY */
-);
-HOOKDEF(LONG, WINAPI, PdhGetFormattedCounterValue,
-	_In_ HANDLE hCounter /* PDH_HCOUNTER */,
-	_In_ DWORD dwFormat,
-	_Out_ LPDWORD lpdwType,
-	_Out_ PVOID pValue /* PPDH_FMT_COUNTERVALUE */
-);
-HOOKDEF(LONG, WINAPI, PdhOpenQueryW,
-	_In_ LPCWSTR szDataSource,
-	_In_ DWORD_PTR dwUserData,
-	_Out_ HANDLE* phQuery /* PDH_HQUERY* */
+HOOKDEF(BOOL, WINAPI, SystemTimeToFileTime,
+	_In_ const SYSTEMTIME* lpSystemTime,
+	_Out_ LPFILETIME lpFileTime
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
+);
+HOOKDEF(HRESULT, WINAPI, CoInitializeEx,
+	_In_opt_ LPVOID pvReserved,
+	_In_ DWORD dwCoInit
+);
+HOOKDEF(HRESULT, WINAPI, CoMarshalInterface,
+	_In_ LPSTREAM pStm,
+	_In_ REFIID riid,
+	_In_ LPUNKNOWN pUnk,
+	_In_ DWORD dwDestContext,
+	_In_opt_ LPVOID pvDestContext,
+	_In_ DWORD mshlflags
+);
+HOOKDEF(HRESULT, WINAPI, CoReleaseMarshalData,
+	_In_ LPSTREAM pStm
+);
+HOOKDEF(LPVOID, WINAPI, CoTaskMemAlloc,
+	_In_ SIZE_T cb
+);
+HOOKDEF(void, WINAPI, CoTaskMemFree,
+	_In_opt_ LPVOID pv
+);
+HOOKDEF(void, WINAPI, CoUninitialize,
+	void
+);
+HOOKDEF(HRESULT, WINAPI, CoUnmarshalInterface,
+	_In_ LPSTREAM pStm,
+	_In_ REFIID riid,
+	_Out_ LPVOID* ppv
 );
 HOOKDEF(int, WINAPI, CompareStringEx,
 	_In_opt_ LPCWSTR lpLocaleName,
@@ -4006,6 +4027,14 @@ HOOKDEF(BOOL, WINAPI, EnumSystemLocalesW,
 );
 HOOKDEF(VOID, WINAPI, ExitProcess,
 	_In_ UINT uExitCode
+);
+HOOKDEF(BOOL, WINAPI, FileTimeToLocalFileTime,
+	_In_ const FILETIME* lpFileTime,
+	_Out_ LPFILETIME lpLocalFileTime
+);
+HOOKDEF(BOOL, WINAPI, FileTimeToSystemTime,
+	_In_ const FILETIME* lpFileTime,
+	_Out_ LPSYSTEMTIME lpSystemTime
 );
 HOOKDEF(BOOL, WINAPI, FindClose,
 	_Inout_ HANDLE hFindFile
@@ -4064,6 +4093,11 @@ HOOKDEF(int, WINAPI, GetDateFormatW,
 );
 HOOKDEF(LPWSTR, WINAPI, GetEnvironmentStringsW,
 	void
+);
+HOOKDEF(BOOL, WINAPI, GetFileAttributesExW,
+	_In_ LPCWSTR lpFileName,
+	_In_ GET_FILEEX_INFO_LEVELS fInfoLevelId,
+	_Out_ LPVOID lpFileInformation
 );
 HOOKDEF(BOOL, WINAPI, GetFileSizeEx,
 	_In_ HANDLE hFile,
@@ -4258,6 +4292,9 @@ HOOKDEF(void, WINAPI, RtlUnwind,
 	_In_opt_ PEXCEPTION_RECORD ExceptionRecord,
 	_In_ PVOID ReturnValue
 );
+HOOKDEF(HRESULT, WINAPI, SHGetDesktopFolder,
+	_Out_ PVOID** ppshf
+);
 HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW,
 	_In_ LPCWSTR lpName,
 	_In_opt_ LPCWSTR lpValue
@@ -4283,6 +4320,10 @@ HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize,
 	_Out_ PULONG PackageVersion,
 	_Out_ PVOID* ppTables,
 	_Out_ PULONG pcTables
+);
+HOOKDEF(HRESULT, WINAPI, StringFromIID,
+	_In_ REFIID rclsid,
+	_Out_ LPOLESTR* lplpsz
 );
 HOOKDEF(BOOL, WINAPI, TerminateProcess,
 	_In_ HANDLE hProcess,
@@ -4315,5 +4356,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
 
