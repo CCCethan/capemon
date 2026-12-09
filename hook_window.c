@@ -525,34 +525,3 @@ HOOKDEF(int, WINAPI, MessageBoxTimeoutW,
 		LOQ_zero("windows", "uui", "Text", lpszText, "Caption", lpszCaption, "Timeout", dwTimeout);
 	return ret;
 }
-
-/* >>> AUTOHOOK_pa_alk_209_virtualbox_window_checker_rewrites_2 BEGIN <<< */
-// -> hook_window.c に追加 | category="windows" | winapi:Window Classes
-// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(int, WINAPI, GetClassNameW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HWND hWnd,
-	_Out_ LPWSTR lpClassName,
-	_In_ int nMaxCount
-) {
-	int ret;
-	ret = Old_GetClassNameW(hWnd, lpClassName, nMaxCount);
-	LOQ_nonzero("windows", "pui", "hWnd", hWnd, "lpClassName", lpClassName, "nMaxCount", nMaxCount);
-	return ret;
-}
-
-// -> hook_window.c に追加 | category="windows" | winapi:Windows
-// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(int, WINAPI, GetWindowTextW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HWND hWnd,
-	_Out_ LPWSTR lpString,
-	_In_ int nMaxCount
-) {
-	int ret;
-	ret = Old_GetWindowTextW(hWnd, lpString, nMaxCount);
-	LOQ_nonzero("windows", "pui", "hWnd", hWnd, "lpString", lpString, "nMaxCount", nMaxCount);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-/* >>> AUTOHOOK_pa_alk_209_virtualbox_window_checker_rewrites_2 END <<< */
-
