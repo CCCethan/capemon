@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_1 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_6 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4220,6 +4220,15 @@ HOOKDEF(BOOL, WINAPI, ReadFile,
 	_Out_opt_ LPDWORD lpNumberOfBytesRead,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
+HOOKDEF(LONG, WINAPI, RegGetValueA,
+	_In_ HKEY hkey,
+	_In_opt_ LPCSTR lpSubKey,
+	_In_opt_ LPCSTR lpValue,
+	_In_opt_ DWORD dwFlags,
+	_Out_opt_ LPDWORD pdwType,
+	_Out_opt_ PVOID pvData,
+	_Inout_opt_ LPDWORD pcbData
+);
 HOOKDEF(PVOID, WINAPI, RtlLookupFunctionEntry,
 	_In_ ULONGLONG ControlPc,
 	_Out_ PULONGLONG ImageBase,
@@ -4292,5 +4301,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_1 END <<< */
+/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_6 END <<< */
 
