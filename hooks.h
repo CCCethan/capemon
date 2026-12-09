@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_093_mac_address_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_097_mac_address_checker_04_rewrites_8 BEGIN <<< */
 HOOKDEF(DWORD, WINAPI, GetIfTable,
 	_Out_ PVOID pIfTable, // PMIB_IFTABLE
 	_Inout_ PULONG pdwSize,
@@ -4297,5 +4297,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_093_mac_address_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_097_mac_address_checker_04_rewrites_8 END <<< */
 
