@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_215_vmware_device_checker_rewrites_9_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_221_vmware_registry_checker_rewrites_8_debug BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4329,5 +4329,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_215_vmware_device_checker_rewrites_9_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_221_vmware_registry_checker_rewrites_8_debug END <<< */
 
