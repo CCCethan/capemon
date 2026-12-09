@@ -2008,7 +2008,27 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:Power Management
+// REVIEW: 引数 InformationLevel: 型 POWER_INFORMATION_LEVEL は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpInputBuffer: 入力バッファとして nInputBufferSize バイト分を内容ログ('b')。nInputBufferSize が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
+// REVIEW: 引数 lpOutputBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(NTSTATUS, WINAPI, CallNtPowerInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ POWER_INFORMATION_LEVEL InformationLevel,
+	_In_ PVOID lpInputBuffer,
+	_In_ ULONG nInputBufferSize,
+	_Out_ PVOID lpOutputBuffer,
+	_In_ ULONG nOutputBufferSize
+) {
+	NTSTATUS ret;
+	ret = Old_CallNtPowerInformation(InformationLevel, lpInputBuffer, nInputBufferSize, lpOutputBuffer, nOutputBufferSize);
+	LOQ_ntstatus("misc", "ibibi", "InformationLevel", (int)InformationLevel, "lpInputBuffer", (size_t)nInputBufferSize, lpInputBuffer, "nInputBufferSize", nInputBufferSize,
+		"lpOutputBuffer", (size_t)((NT_SUCCESS(ret) && lpOutputBuffer) ? nOutputBufferSize : 0), lpOutputBuffer, "nOutputBufferSize", nOutputBufferSize);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2329,17 +2349,6 @@ HOOKDEF(BOOL, WINAPI, IsValidLocaleName, // 呼出規約は WINAPI 仮定(socket
 	return ret;
 }
 
-// -> hook_misc.c に追加 | category="misc" | winapi:Timer
-HOOKDEF(BOOL, WINAPI, KillTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HWND hWnd,
-	_In_ UINT_PTR uIDEvent
-) {
-	BOOL ret;
-	ret = Old_KillTimer(hWnd, uIDEvent);
-	LOQ_bool("misc", "pi", "hWnd", hWnd, "uIDEvent", uIDEvent);
-	return ret;
-}
-
 // -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
 // REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
@@ -2486,21 +2495,6 @@ HOOKDEF(void, WINAPI, SetLastError, // 呼出規約は WINAPI 仮定(socket/nati
 	LOQ_void("misc", "i", "dwErrCode", dwErrCode);
 }
 
-// -> hook_misc.c に追加 | category="misc" | winapi:Timer
-// REVIEW: 戻り型 UINT_PTR の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 lpTimerFunc: 型 TIMERPROC を i(int32)で仮記録。要確認
-HOOKDEF(UINT_PTR, WINAPI, SetTimer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HWND hWnd,
-	_In_ UINT_PTR nIDEvent,
-	_In_ UINT uElapse,
-	_In_opt_ TIMERPROC lpTimerFunc
-) {
-	UINT_PTR ret;
-	ret = Old_SetTimer(hWnd, nIDEvent, uElapse, lpTimerFunc);
-	LOQ_nonzero("misc", "piii", "hWnd", hWnd, "nIDEvent", nIDEvent, "uElapse", uElapse, "lpTimerFunc", lpTimerFunc);
-	return ret;
-}
-
 // -> hook_misc.c に追加 | category="misc" | winapi:Authentication
 HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ ULONG LsaVersion,
@@ -2527,5 +2521,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_107_mouse_activity_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug END <<< */
 
