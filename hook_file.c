@@ -1929,7 +1929,21 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 BEGIN <<< */
+// -> hook_file.c に追加 | category="filesystem" | winapi:Time
+// REVIEW: 引数 lpSystemTime: 型 const SYSTEMTIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SystemTimeToFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ const SYSTEMTIME* lpSystemTime,
+	_Out_ LPFILETIME lpFileTime
+) {
+	BOOL ret;
+	ret = Old_SystemTimeToFileTime(lpSystemTime, lpFileTime);
+	LOQ_bool("filesystem", "pP", "lpSystemTime", lpSystemTime, "lpFileTime", lpFileTime);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -1960,6 +1974,39 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW, // 呼出規約は WINAPI 仮定(socket/nat
 	return ret;
 }
 
+// -> hook_file.c に追加 | category="filesystem" | winapi:Time
+// REVIEW: 引数 lpFileTime: 型 const FILETIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, FileTimeToLocalFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ const FILETIME* lpFileTime,
+	_Out_ LPFILETIME lpLocalFileTime
+) {
+	BOOL ret;
+	ret = Old_FileTimeToLocalFileTime(lpFileTime, lpLocalFileTime);
+	// [7.5] ② 固定サイズ構造体(8バイト): FILETIME は LARGE_INTEGER と同一レイアウト
+	//       (dwLowDateTime/dwHighDateTime = LowPart/HighPart)。log.c の 'X' は
+	//       PLARGE_INTEGER を NULL ガード + __try 保護で参照し 64bit 値を出すので、
+	//       バイトダンプより読める形になる。
+	LOQ_bool("filesystem", "XP", "lpFileTime", (PLARGE_INTEGER)lpFileTime, "lpLocalFileTime", lpLocalFileTime);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Time
+// REVIEW: 引数 lpFileTime: 型 const FILETIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, FileTimeToSystemTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ const FILETIME* lpFileTime,
+	_Out_ LPSYSTEMTIME lpSystemTime
+) {
+	BOOL ret;
+	ret = Old_FileTimeToSystemTime(lpFileTime, lpSystemTime);
+	// [7.5] ② 固定サイズ構造体(8バイト): FileTimeToLocalFileTime と同一の扱い。
+	//       FILETIME を PLARGE_INTEGER として 'X' で 64bit 値化する。
+	// [可読性7.5] SystemTime は ②固定サイズ構造体(SYSTEMTIME=16バイト、windows.h 定義済み)。
+	// FileTime を X で出したうえで、その**デコード結果**(年月日時分秒を WORD x8)も残す。
+	// 失敗時は書き戻されないので成功時のみ読む。
+	LOQ_bool("filesystem", "Xb", "lpFileTime", (PLARGE_INTEGER)lpFileTime, "lpSystemTime", (size_t)(ret && lpSystemTime ? sizeof(SYSTEMTIME) : 0), lpSystemTime);
+	return ret;
+}
+
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, FindClose, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ HANDLE hFindFile
@@ -1977,6 +2024,23 @@ HOOKDEF(BOOL, WINAPI, FlushFileBuffers, // 呼出規約は WINAPI 仮定(socket/
 	BOOL ret;
 	ret = Old_FlushFileBuffers(hFile);
 	LOQ_bool("filesystem", "p", "hFile", hFile);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 fInfoLevelId: 型 GET_FILEEX_INFO_LEVELS を i(int32)で仮記録。要確認
+// REVIEW: 引数 lpFileInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, GetFileAttributesExW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpFileName,
+	_In_ GET_FILEEX_INFO_LEVELS fInfoLevelId,
+	_Out_ LPVOID lpFileInformation
+) {
+	BOOL ret;
+	ret = Old_GetFileAttributesExW(lpFileName, fInfoLevelId, lpFileInformation);
+	// [7.5] ② 固定サイズ構造体: fInfoLevelId が決める型は GetFileExInfoStandard の
+	//       WIN32_FILE_ATTRIBUTE_DATA のみ(他の水準は未定義)。その時だけ sizeof でダンプする。
+	//       ※ 提案の (size_t)ret は誤り — ret は BOOL なので長さ1バイトになってしまう。
+	LOQ_bool("filesystem", "Fib", "lpFileName", lpFileName, "fInfoLevelId", fInfoLevelId, "lpFileInformation", (size_t)(fInfoLevelId == GetFileExInfoStandard ? sizeof(WIN32_FILE_ATTRIBUTE_DATA) : 0), lpFileInformation);
 	return ret;
 }
 
@@ -2060,5 +2124,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_174_system_uptime_checker_02_rewrites_3 END <<< */
+/* >>> AUTOHOOK_pa_alk_175_taskbar_pinned_checker_rewrites_4 END <<< */
 
