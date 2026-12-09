@@ -818,8 +818,8 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug BEGIN <<< */
-HOOK(powrprof, CallNtPowerInformation),
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
+HOOK(wtsapi32, WTSEnumerateProcessesA),
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -977,7 +977,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
 };
 
 hook_t native_hooks[] = {

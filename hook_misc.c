@@ -2008,27 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:Power Management
-// REVIEW: 引数 InformationLevel: 型 POWER_INFORMATION_LEVEL は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 lpInputBuffer: 入力バッファとして nInputBufferSize バイト分を内容ログ('b')。nInputBufferSize が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
-// REVIEW: 引数 lpOutputBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(NTSTATUS, WINAPI, CallNtPowerInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ POWER_INFORMATION_LEVEL InformationLevel,
-	_In_ PVOID lpInputBuffer,
-	_In_ ULONG nInputBufferSize,
-	_Out_ PVOID lpOutputBuffer,
-	_In_ ULONG nOutputBufferSize
-) {
-	NTSTATUS ret;
-	ret = Old_CallNtPowerInformation(InformationLevel, lpInputBuffer, nInputBufferSize, lpOutputBuffer, nOutputBufferSize);
-	LOQ_ntstatus("misc", "ibibi", "InformationLevel", (int)InformationLevel, "lpInputBuffer", (size_t)nInputBufferSize, lpInputBuffer, "nInputBufferSize", nInputBufferSize,
-		"lpOutputBuffer", (size_t)((NT_SUCCESS(ret) && lpOutputBuffer) ? nOutputBufferSize : 0), lpOutputBuffer, "nOutputBufferSize", nOutputBufferSize);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2521,5 +2501,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
 

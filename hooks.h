@@ -3930,13 +3930,13 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug BEGIN <<< */
-HOOKDEF(NTSTATUS, WINAPI, CallNtPowerInformation,
-	_In_ POWER_INFORMATION_LEVEL InformationLevel,
-	_In_ PVOID lpInputBuffer,
-	_In_ ULONG nInputBufferSize,
-	_Out_ PVOID lpOutputBuffer,
-	_In_ ULONG nOutputBufferSize
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
+HOOKDEF(BOOL, WINAPI, WTSEnumerateProcessesA,
+	_In_ HANDLE hServer,
+	_In_ DWORD Reserved,
+	_In_ DWORD Version,
+	_Out_ PVOID* ppProcessInfo, // PWTS_PROCESS_INFOA*
+	_Out_ DWORD* pCount
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -4299,5 +4299,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_129_power_capabilities_checker_rewrites_1_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
 
