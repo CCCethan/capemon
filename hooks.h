@@ -3930,12 +3930,29 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_7 BEGIN <<< */
-HOOKDEF(HANDLE, WINAPI, CreateWaitableTimerExW,
-	_In_opt_ LPSECURITY_ATTRIBUTES lpTimerAttributes,
-	_In_opt_ LPCWSTR lpTimerName,
-	_In_ DWORD dwFlags,
-	_In_ DWORD dwDesiredAccess
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug BEGIN <<< */
+HOOKDEF(LONG, WINAPI, PdhAddEnglishCounterW,
+	_In_ HANDLE hQuery /* PDH_HQUERY */,
+	_In_ LPCWSTR szFullCounterPath,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ HANDLE* phCounter /* PDH_HCOUNTER* */
+);
+HOOKDEF(LONG, WINAPI, PdhCloseQuery,
+	_In_ HANDLE hQuery /* PDH_HQUERY */
+);
+HOOKDEF(LONG, WINAPI, PdhCollectQueryData,
+	_Inout_ HANDLE hQuery /* PDH_HQUERY */
+);
+HOOKDEF(LONG, WINAPI, PdhGetFormattedCounterValue,
+	_In_ HANDLE hCounter /* PDH_HCOUNTER */,
+	_In_ DWORD dwFormat,
+	_Out_ LPDWORD lpdwType,
+	_Out_ PVOID pValue /* PPDH_FMT_COUNTERVALUE */
+);
+HOOKDEF(LONG, WINAPI, PdhOpenQueryW,
+	_In_ LPCWSTR szDataSource,
+	_In_ DWORD_PTR dwUserData,
+	_Out_ HANDLE* phQuery /* PDH_HQUERY* */
 );
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
@@ -4258,14 +4275,6 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 	_In_ DWORD nStdHandle,
 	_In_ HANDLE hHandle
 );
-HOOKDEF(BOOL, WINAPI, SetWaitableTimer,
-	_In_ HANDLE hTimer,
-	_In_ const LARGE_INTEGER* pDueTime,
-	_In_ LONG lPeriod,
-	_In_opt_ PTIMERAPCROUTINE pfnCompletionRoutine,
-	_In_opt_ LPVOID lpArgToCompletionRoutine,
-	_In_ BOOL fResume
-);
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
 );
@@ -4298,10 +4307,6 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ DWORD flNewProtect,
 	_Out_ PDWORD lpflOldProtect
 );
-HOOKDEF(DWORD, WINAPI, WaitForSingleObject,
-	_In_ HANDLE hHandle,
-	_In_ DWORD dwMilliseconds
-);
 HOOKDEF(BOOL, WINAPI, WriteFile,
 	_In_ HANDLE hFile,
 	_In_ LPCVOID lpBuffer,
@@ -4310,5 +4315,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug END <<< */
 
