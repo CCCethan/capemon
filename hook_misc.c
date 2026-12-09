@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_4_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Performance Counters
 // REVIEW: 引数 hQuery: 型 HANDLE は自動解釈不可 /* PDH_HQUERY */(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
 HOOKDEF(LONG, WINAPI, PdhAddEnglishCounterW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2564,5 +2564,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_172_system_uptime_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_173_system_uptime_checker_01_rewrites_4_debug END <<< */
 
