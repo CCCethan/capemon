@@ -1496,6 +1496,8 @@ HOOKDEF(BOOL, WINAPI, FindNextFileW,
 
 	// not logging this due to the flood of logs it would cause
 
+	/* AUTOHOOK augment: 既存フックに LOQ を追記(機能は維持) */
+	LOQ_bool("filesystem", "pp", "hFindFile", hFindFile, "lpFindFileData", lpFindFileData);
 	return ret;
 }
 
@@ -1926,3 +1928,450 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 
 	return ret;
 }
+
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpFileName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpSecurityAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(HANDLE, WINAPI, CreateFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpFileName,
+	_In_ DWORD dwDesiredAccess,
+	_In_ DWORD dwShareMode,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+	_In_ DWORD dwCreationDisposition,
+	_In_ DWORD dwFlagsAndAttributes,
+	_In_opt_ HANDLE hTemplateFile
+) {
+	HANDLE ret;
+	ret = Old_CreateFile(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
+	LOQ_handle("filesystem", "piipiip", "lpFileName", lpFileName, "dwDesiredAccess", dwDesiredAccess, "dwShareMode", dwShareMode, "lpSecurityAttributes", lpSecurityAttributes, "dwCreationDisposition", dwCreationDisposition, "dwFlagsAndAttributes", dwFlagsAndAttributes, "hTemplateFile", hTemplateFile);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpFileName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, DeleteFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpFileName
+) {
+	BOOL ret;
+	ret = Old_DeleteFile(lpFileName);
+	LOQ_bool("filesystem", "p", "lpFileName", lpFileName);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpFileName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(HANDLE, WINAPI, FindFirstFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpFileName,
+	_Out_ LPWIN32_FIND_DATA lpFindFileData
+) {
+	HANDLE ret;
+	ret = Old_FindFirstFile(lpFileName, lpFindFileData);
+	LOQ_handle("filesystem", "pP", "lpFileName", lpFileName, "lpFindFileData", lpFindFileData);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(BOOL, WINAPI, FindNextFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFindFile,
+	_Out_ LPWIN32_FIND_DATA lpFindFileData
+) {
+	BOOL ret;
+	ret = Old_FindNextFile(hFindFile, lpFindFileData);
+	LOQ_bool("filesystem", "pP", "hFindFile", hFindFile, "lpFindFileData", lpFindFileData);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Volume Management
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpRootPathName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(UINT, WINAPI, GetDriveType, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCTSTR lpRootPathName
+) {
+	UINT ret;
+	ret = Old_GetDriveType(lpRootPathName);
+	LOQ_nonzero("filesystem", "p", "lpRootPathName", lpRootPathName);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpFileName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 fInfoLevelId: 型 GET_FILEEX_INFO_LEVELS を i(int32)で仮記録。要確認
+// REVIEW: 引数 lpFileInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, GetFileAttributesEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpFileName,
+	_In_ GET_FILEEX_INFO_LEVELS fInfoLevelId,
+	_Out_ LPVOID lpFileInformation
+) {
+	BOOL ret;
+	ret = Old_GetFileAttributesEx(lpFileName, fInfoLevelId, lpFileInformation);
+	LOQ_bool("filesystem", "pip", "lpFileName", lpFileName, "fInfoLevelId", fInfoLevelId, "lpFileInformation", lpFileInformation);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 dwHandle: 型 (n/a) DWORD を i(int32)で仮記録。要確認
+// REVIEW: 引数 lpData*/: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, GetFileVersionInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCSTR lptstrFilename,
+	(n/a) DWORD dwHandle,
+	_In_ DWORD dwLen,
+	_Out_ LPVOID lpData*/
+) {
+	BOOL ret;
+	ret = Old_GetFileVersionInfo(lptstrFilename, dwHandle, dwLen, lpData*/);
+	LOQ_bool("filesystem", "fiip", "lptstrFilename", lptstrFilename, "dwHandle", dwHandle, "dwLen", dwLen, "lpData*/", lpData*/);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetFileVersionInfoSize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCSTR lptstrFilename,
+	_Out_opt_ LPDWORD lpdwHandle
+) {
+	DWORD ret;
+	ret = Old_GetFileVersionInfoSize(lptstrFilename, lpdwHandle);
+	LOQ_nonzero("filesystem", "fI", "lptstrFilename", lptstrFilename, "lpdwHandle", lpdwHandle);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpFileName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(DWORD, WINAPI, GetFullPathName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpFileName,
+	_In_ DWORD nBufferLength,
+	_Out_ LPTSTR lpBuffer,
+	_Out_ LPTSTR* lpFilePart
+) {
+	DWORD ret;
+	ret = Old_GetFullPathName(lpFileName, nBufferLength, lpBuffer, lpFilePart);
+	LOQ_nonzero("filesystem", "piPP", "lpFileName", lpFileName, "nBufferLength", nBufferLength, "lpBuffer", lpBuffer, "lpFilePart", lpFilePart);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpszShortPath: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(DWORD, WINAPI, GetLongPathName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpszShortPath,
+	_Out_ LPTSTR lpszLongPath,
+	_In_ DWORD cchBuffer
+) {
+	DWORD ret;
+	ret = Old_GetLongPathName(lpszShortPath, lpszLongPath, cchBuffer);
+	LOQ_nonzero("filesystem", "pPi", "lpszShortPath", lpszShortPath, "lpszLongPath", lpszLongPath, "cchBuffer", cchBuffer);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetLongPathNameW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpszShortPath,
+	_Out_ LPWSTR lpszLongPath,
+	_In_ DWORD cchBuffer
+) {
+	DWORD ret;
+	ret = Old_GetLongPathNameW(lpszShortPath, lpszLongPath, cchBuffer);
+	LOQ_nonzero("filesystem", "FFi", "lpszShortPath", lpszShortPath, "lpszLongPath", lpszLongPath, "cchBuffer", cchBuffer);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Virtual Hard Disk (VHD)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Flags: 型 GET_STORAGE_DEPENDENCY_FLAG を i(int32)で仮記録。要確認
+HOOKDEF(DWORD, WINAPI, GetStorageDependencyInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE ObjectHandle,
+	_In_ GET_STORAGE_DEPENDENCY_FLAG Flags,
+	_In_ ULONG StorageDependencyInfoSize,
+	_Inout_ PSTORAGE_DEPENDENCY_INFO StorageDependencyInfo,
+	_Inout_opt_ PULONG SizeUsed
+) {
+	DWORD ret;
+	ret = Old_GetStorageDependencyInformation(ObjectHandle, Flags, StorageDependencyInfoSize, StorageDependencyInfo, SizeUsed);
+	LOQ_nonzero("filesystem", "piiPI", "ObjectHandle", ObjectHandle, "Flags", Flags, "StorageDependencyInfoSize", StorageDependencyInfoSize, "StorageDependencyInfo", StorageDependencyInfo, "SizeUsed", SizeUsed);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetTempPath, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD nBufferLength,
+	_Out_ LPTSTR lpBuffer
+) {
+	DWORD ret;
+	ret = Old_GetTempPath(nBufferLength, lpBuffer);
+	LOQ_nonzero("filesystem", "iP", "nBufferLength", nBufferLength, "lpBuffer", lpBuffer);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetTempPathW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD nBufferLength,
+	_Out_ LPWSTR lpBuffer
+) {
+	DWORD ret;
+	ret = Old_GetTempPathW(nBufferLength, lpBuffer);
+	LOQ_nonzero("filesystem", "iu", "nBufferLength", nBufferLength, "lpBuffer", lpBuffer);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Volume Management
+// REVIEW: 引数 lpRootPathName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, GetVolumeInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCTSTR lpRootPathName,
+	_Out_opt_ LPTSTR lpVolumeNameBuffer,
+	_In_ DWORD nVolumeNameSize,
+	_Out_opt_ LPDWORD lpVolumeSerialNumber,
+	_Out_opt_ LPDWORD lpMaximumComponentLength,
+	_Out_opt_ LPDWORD lpFileSystemFlags,
+	_Out_opt_ LPTSTR lpFileSystemNameBuffer,
+	_In_ DWORD nFileSystemNameSize
+) {
+	BOOL ret;
+	ret = Old_GetVolumeInformation(lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize, lpVolumeSerialNumber, lpMaximumComponentLength, lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize);
+	LOQ_bool("filesystem", "pPiIIIPi", "lpRootPathName", lpRootPathName, "lpVolumeNameBuffer", lpVolumeNameBuffer, "nVolumeNameSize", nVolumeNameSize, "lpVolumeSerialNumber", lpVolumeSerialNumber, "lpMaximumComponentLength", lpMaximumComponentLength, "lpFileSystemFlags", lpFileSystemFlags, "lpFileSystemNameBuffer", lpFileSystemNameBuffer, "nFileSystemNameSize", nFileSystemNameSize);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, SetFilePointer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile,
+	_In_ LONG lDistanceToMove,
+	_Inout_opt_ PLONG lpDistanceToMoveHigh,
+	_In_ DWORD dwMoveMethod
+) {
+	DWORD ret;
+	ret = Old_SetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod);
+	LOQ_nonzero("filesystem", "piIi", "hFile", hFile, "lDistanceToMove", lDistanceToMove, "lpDistanceToMoveHigh", lpDistanceToMoveHigh, "dwMoveMethod", dwMoveMethod);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Memory Management
+HOOKDEF(BOOL, WINAPI, SetSystemFileCacheSize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ SIZE_T MinimumFileCacheSize,
+	_In_ SIZE_T MaximumFileCacheSize,
+	_In_ DWORD Flags
+) {
+	BOOL ret;
+	ret = Old_SetSystemFileCacheSize(MinimumFileCacheSize, MaximumFileCacheSize, Flags);
+	LOQ_bool("filesystem", "iii", "MinimumFileCacheSize", MinimumFileCacheSize, "MaximumFileCacheSize", MaximumFileCacheSize, "Flags", Flags);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	void
+) {
+	BOOL ret;
+	ret = Old_AreFileApisANSI();
+	LOQ_bool("filesystem", "");
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpSecurityAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(HANDLE, WINAPI, CreateFileW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpFileName,
+	_In_ DWORD dwDesiredAccess,
+	_In_ DWORD dwShareMode,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+	_In_ DWORD dwCreationDisposition,
+	_In_ DWORD dwFlagsAndAttributes,
+	_In_opt_ HANDLE hTemplateFile
+) {
+	HANDLE ret;
+	ret = Old_CreateFileW(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
+	// [7.5] ② 固定サイズ構造体: SECURITY_ATTRIBUTES(引数型が通っている=定義済み)。
+	//       CreatePipe.PipeAttributes と同一の扱い。bInheritHandle が読めるのが要点。
+	//       多くの呼び出しで NULL だが b は NULL 安全。
+	LOQ_handle("filesystem", "Fiibiip", "lpFileName", lpFileName, "dwDesiredAccess", dwDesiredAccess, "dwShareMode", dwShareMode, "lpSecurityAttributes", sizeof(SECURITY_ATTRIBUTES), lpSecurityAttributes, "dwCreationDisposition", dwCreationDisposition, "dwFlagsAndAttributes", dwFlagsAndAttributes, "hTemplateFile", hTemplateFile);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(BOOL, WINAPI, FindClose, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ HANDLE hFindFile
+) {
+	BOOL ret;
+	ret = Old_FindClose(hFindFile);
+	LOQ_bool("filesystem", "p", "hFindFile", hFindFile);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(HANDLE, WINAPI, FindFirstFileW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpFileName,
+	_Out_ LPWIN32_FIND_DATAW lpFindFileData
+) {
+	HANDLE ret;
+	ret = Old_FindFirstFileW(lpFileName, lpFindFileData);
+	// [可読性7.5] FindFileData は ⑤出力構造体(WIN32_FIND_DATAW)。中身のうち人間可読で
+	// 価値があるのは **cFileName**(見つかったファイル名)なので、構造体ダンプではなく
+	// そのメンバを 'u'(wide文字列, log.c は NULL を L"" に落として安全)で記録する。
+	// ★exp5 では同種の FindNextFileW.FindFileData を「既定 capemon 所有で編集できない」として
+	//   keep-p にしたが、FindFirstFileW は**本パイプラインの生成物**なので改善できる。
+	// 失敗時(INVALID_HANDLE_VALUE)は構造体が埋まらないのでガードする。
+	LOQ_handle("filesystem", "Fpu", "lpFileName", lpFileName, "lpFindFileData", lpFindFileData, "FoundName", (ret != INVALID_HANDLE_VALUE && lpFindFileData) ? lpFindFileData->cFileName : L"");
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(BOOL, WINAPI, FlushFileBuffers, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile
+) {
+	BOOL ret;
+	ret = Old_FlushFileBuffers(hFile);
+	LOQ_bool("filesystem", "p", "hFile", hFile);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Volume Management
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(UINT, WINAPI, GetDriveTypeW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpRootPathName
+) {
+	UINT ret;
+	ret = Old_GetDriveTypeW(lpRootPathName);
+	LOQ_nonzero("filesystem", "F", "lpRootPathName", lpRootPathName);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 fInfoLevelId: 型 GET_FILEEX_INFO_LEVELS を i(int32)で仮記録。要確認
+// REVIEW: 引数 lpFileInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, GetFileAttributesExW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpFileName,
+	_In_ GET_FILEEX_INFO_LEVELS fInfoLevelId,
+	_Out_ LPVOID lpFileInformation
+) {
+	BOOL ret;
+	ret = Old_GetFileAttributesExW(lpFileName, fInfoLevelId, lpFileInformation);
+	// [7.5] ② 固定サイズ構造体: fInfoLevelId が決める型は GetFileExInfoStandard の
+	//       WIN32_FILE_ATTRIBUTE_DATA のみ(他の水準は未定義)。その時だけ sizeof でダンプする。
+	//       ※ 提案の (size_t)ret は誤り — ret は BOOL なので長さ1バイトになってしまう。
+	LOQ_bool("filesystem", "Fib", "lpFileName", lpFileName, "fInfoLevelId", fInfoLevelId, "lpFileInformation", (size_t)(fInfoLevelId == GetFileExInfoStandard ? sizeof(WIN32_FILE_ATTRIBUTE_DATA) : 0), lpFileInformation);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(BOOL, WINAPI, GetFileSizeEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile,
+	_Out_ PLARGE_INTEGER lpFileSize
+) {
+	BOOL ret;
+	ret = Old_GetFileSizeEx(hFile, lpFileSize);
+	LOQ_bool("filesystem", "pX", "hFile", hFile, "lpFileSize", lpFileSize);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetFileType, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile
+) {
+	DWORD ret;
+	ret = Old_GetFileType(hFile);
+	LOQ_nonzero("filesystem", "p", "hFile", hFile);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetFullPathNameW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpFileName,
+	_In_ DWORD nBufferLength,
+	_Out_ LPWSTR lpBuffer,
+	_Out_ LPWSTR* lpFilePart
+) {
+	DWORD ret;
+	ret = Old_GetFullPathNameW(lpFileName, nBufferLength, lpBuffer, lpFilePart);
+	LOQ_nonzero("filesystem", "FiuF", "lpFileName", lpFileName, "nBufferLength", nBufferLength, "lpBuffer", lpBuffer, "lpFilePart", lpFilePart);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Volume Management
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetLogicalDrives, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	void
+) {
+	DWORD ret;
+	ret = Old_GetLogicalDrives();
+	LOQ_nonzero("filesystem", "");
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, ReadFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile,
+	_Out_ LPVOID lpBuffer,
+	_In_ DWORD nNumberOfBytesToRead,
+	_Out_opt_ LPDWORD lpNumberOfBytesRead,
+	_Inout_opt_ LPOVERLAPPED lpOverlapped
+) {
+	BOOL ret;
+	ret = Old_ReadFile(hFile, lpBuffer, nNumberOfBytesToRead, lpNumberOfBytesRead, lpOverlapped);
+	// [7.5] ⑤/単一出力バッファ: 実書込長は *lpNumberOfBytesRead(観測 37)。容量 nNumberOfBytesToRead
+	//       で上限を締め、非同期時に NULL になりうるので三項でガードしてから参照する。
+	//       ※ 提案の (size_t)(ret < NumberOfBytesToRead ? ...) は誤り — ret は BOOL(1)なので1バイトになる。
+	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)(lpNumberOfBytesRead ? (*lpNumberOfBytesRead < nNumberOfBytesToRead ? *lpNumberOfBytesRead : nNumberOfBytesToRead) : 0), lpBuffer, "nNumberOfBytesToRead", nNumberOfBytesToRead, "lpNumberOfBytesRead", lpNumberOfBytesRead, "lpOverlapped", lpOverlapped);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Error Handling
+// REVIEW: 引数 PcValue: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+// REVIEW: 引数 BaseOfImage: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(PVOID, WINAPI, RtlPcToFileHeader, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PVOID PcValue,
+	_Out_ PVOID* BaseOfImage
+) {
+	PVOID ret;
+	ret = Old_RtlPcToFileHeader(PcValue, BaseOfImage);
+	LOQ_nonnull("filesystem", "pp", "PcValue", PcValue, "BaseOfImage", BaseOfImage);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+HOOKDEF(BOOL, WINAPI, SetFilePointerEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile,
+	_In_ LARGE_INTEGER liDistanceToMove,
+	_Out_opt_ PLARGE_INTEGER lpNewFilePointer,
+	_In_ DWORD dwMoveMethod
+) {
+	BOOL ret;
+	ret = Old_SetFilePointerEx(hFile, liDistanceToMove, lpNewFilePointer, dwMoveMethod);
+	LOQ_bool("filesystem", "pxXi", "hFile", hFile, "liDistanceToMove", liDistanceToMove, "lpNewFilePointer", lpNewFilePointer, "dwMoveMethod", dwMoveMethod);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Memory Management
+// REVIEW: 引数 lpBaseAddress: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, UnmapViewOfFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCVOID lpBaseAddress
+) {
+	BOOL ret;
+	ret = Old_UnmapViewOfFile(lpBaseAddress);
+	LOQ_bool("filesystem", "p", "lpBaseAddress", lpBaseAddress);
+	return ret;
+}
+
+// -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
+// REVIEW: 引数 lpBuffer: 入力バッファとして nNumberOfBytesToWrite バイト分を内容ログ('b')。nNumberOfBytesToWrite が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
+HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hFile,
+	_In_ LPCVOID lpBuffer,
+	_In_ DWORD nNumberOfBytesToWrite,
+	_Out_opt_ LPDWORD lpNumberOfBytesWritten,
+	_Inout_opt_ LPOVERLAPPED lpOverlapped
+) {
+	BOOL ret;
+	ret = Old_WriteFile(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, lpOverlapped);
+	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
+	return ret;
+}
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 END <<< */
+

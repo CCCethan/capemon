@@ -700,3 +700,81 @@ HOOKDEF(LONG, WINAPI, RegNotifyChangeKeyValue,
 
 	return ret;
 }
+
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
+// -> hook_reg.c に追加 | category="registry" | winapi:Registry
+// REVIEW: 戻り型 LONG の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(LONG, WINAPI, RegEnumKeyEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HKEY hKey,
+	_In_ DWORD dwIndex,
+	_Out_ LPTSTR lpName,
+	_Inout_ LPDWORD lpcName,
+	_Reserved_ LPDWORD lpReserved,
+	_Inout_ LPTSTR lpClass,
+	_Inout_opt_ LPDWORD lpcClass,
+	_Out_opt_ PFILETIME lpftLastWriteTime
+) {
+	LONG ret;
+	ret = Old_RegEnumKeyEx(hKey, dwIndex, lpName, lpcName, lpReserved, lpClass, lpcClass, lpftLastWriteTime);
+	LOQ_nonzero("registry", "piPIIPIP", "hKey", hKey, "dwIndex", dwIndex, "lpName", lpName, "lpcName", lpcName, "lpReserved", lpReserved, "lpClass", lpClass, "lpcClass", lpcClass, "lpftLastWriteTime", lpftLastWriteTime);
+	return ret;
+}
+
+// -> hook_reg.c に追加 | category="registry" | winapi:Registry
+// REVIEW: 戻り型 LONG の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpSubKey: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 samDesired: 型 REGSAM を i(int32)で仮記録。要確認
+HOOKDEF(LONG, WINAPI, RegOpenKeyEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HKEY hKey,
+	_In_opt_ LPCTSTR lpSubKey,
+	_In_ DWORD ulOptions,
+	_In_ REGSAM samDesired,
+	_Out_ PHKEY phkResult
+) {
+	LONG ret;
+	ret = Old_RegOpenKeyEx(hKey, lpSubKey, ulOptions, samDesired, phkResult);
+	LOQ_nonzero("registry", "ppiiP", "hKey", hKey, "lpSubKey", lpSubKey, "ulOptions", ulOptions, "samDesired", samDesired, "phkResult", phkResult);
+	return ret;
+}
+
+// -> hook_reg.c に追加 | category="registry" | winapi:Registry
+// REVIEW: 戻り型 LONG の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(LONG, WINAPI, RegQueryInfoKey, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HKEY hKey,
+	_Out_opt_ LPTSTR lpClass,
+	_Inout_opt_ LPDWORD lpcClass,
+	_Reserved_ LPDWORD lpReserved,
+	_Out_opt_ LPDWORD lpcSubKeys,
+	_Out_opt_ LPDWORD lpcMaxSubKeyLen,
+	_Out_opt_ LPDWORD lpcMaxClassLen,
+	_Out_opt_ LPDWORD lpcValues,
+	_Out_opt_ LPDWORD lpcMaxValueNameLen,
+	_Out_opt_ LPDWORD lpcMaxValueLen,
+	_Out_opt_ LPDWORD lpcbSecurityDescriptor,
+	_Out_opt_ PFILETIME lpftLastWriteTime
+) {
+	LONG ret;
+	ret = Old_RegQueryInfoKey(hKey, lpClass, lpcClass, lpReserved, lpcSubKeys, lpcMaxSubKeyLen, lpcMaxClassLen, lpcValues, lpcMaxValueNameLen, lpcMaxValueLen, lpcbSecurityDescriptor, lpftLastWriteTime);
+	LOQ_nonzero("registry", "pPIIIIIIIIIP", "hKey", hKey, "lpClass", lpClass, "lpcClass", lpcClass, "lpReserved", lpReserved, "lpcSubKeys", lpcSubKeys, "lpcMaxSubKeyLen", lpcMaxSubKeyLen, "lpcMaxClassLen", lpcMaxClassLen, "lpcValues", lpcValues, "lpcMaxValueNameLen", lpcMaxValueNameLen, "lpcMaxValueLen", lpcMaxValueLen, "lpcbSecurityDescriptor", lpcbSecurityDescriptor, "lpftLastWriteTime", lpftLastWriteTime);
+	return ret;
+}
+
+// -> hook_reg.c に追加 | category="registry" | winapi:Registry
+// REVIEW: 戻り型 LONG の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpValueName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpData: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(LONG, WINAPI, RegQueryValueEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HKEY hKey,
+	_In_opt_ LPCTSTR lpValueName,
+	_Reserved_ LPDWORD lpReserved,
+	_Out_opt_ LPDWORD lpType,
+	_Out_opt_ LPBYTE lpData,
+	_Inout_opt_ LPDWORD lpcbData
+) {
+	LONG ret;
+	ret = Old_RegQueryValueEx(hKey, lpValueName, lpReserved, lpType, lpData, lpcbData);
+	LOQ_nonzero("registry", "ppIIpI", "hKey", hKey, "lpValueName", lpValueName, "lpReserved", lpReserved, "lpType", lpType, "lpData", lpData, "lpcbData", lpcbData);
+	return ret;
+}
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 END <<< */
+

@@ -2007,3 +2007,1094 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 		"OutputBuffer", OutputBufferLength, OutputBuffer);
 	return ret;
 }
+
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 pSid: 型 PSID は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, AddAccessAllowedAce, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ PACL pAcl,
+	_In_ DWORD dwAceRevision,
+	_In_ DWORD AccessMask,
+	_In_ PSID pSid
+) {
+	BOOL ret;
+	ret = Old_AddAccessAllowedAce(pAcl, dwAceRevision, AccessMask, pSid);
+	LOQ_bool("misc", "Piip", "pAcl", pAcl, "dwAceRevision", dwAceRevision, "AccessMask", AccessMask, "pSid", pSid);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 NewState: 型 PTOKEN_PRIVILEGES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, AdjustTokenPrivileges, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE TokenHandle,
+	_In_ BOOL DisableAllPrivileges,
+	_In_opt_ PTOKEN_PRIVILEGES NewState,
+	_In_ DWORD BufferLength,
+	_Out_opt_ PTOKEN_PRIVILEGES PreviousState,
+	_Out_opt_ PDWORD ReturnLength
+) {
+	BOOL ret;
+	ret = Old_AdjustTokenPrivileges(TokenHandle, DisableAllPrivileges, NewState, BufferLength, PreviousState, ReturnLength);
+	LOQ_bool("misc", "pipiPI", "TokenHandle", TokenHandle, "DisableAllPrivileges", DisableAllPrivileges, "NewState", NewState, "BufferLength", BufferLength, "PreviousState", PreviousState, "ReturnLength", ReturnLength);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 NewState: 型 PTOKEN_PRIVILEGES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, AdjustTokenPrivilegesW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE TokenHandle,
+	_In_ BOOL DisableAllPrivileges,
+	_In_opt_ PTOKEN_PRIVILEGES NewState,
+	_In_ DWORD BufferLength,
+	_Out_opt_ PTOKEN_PRIVILEGES PreviousState,
+	_Out_opt_ PDWORD ReturnLength
+) {
+	BOOL ret;
+	ret = Old_AdjustTokenPrivilegesW(TokenHandle, DisableAllPrivileges, NewState, BufferLength, PreviousState, ReturnLength);
+	LOQ_bool("misc", "pipiPI", "TokenHandle", TokenHandle, "DisableAllPrivileges", DisableAllPrivileges, "NewState", NewState, "BufferLength", BufferLength, "PreviousState", PreviousState, "ReturnLength", ReturnLength);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 pIdentifierAuthority: 型 PSID_IDENTIFIER_AUTHORITY は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, AllocateAndInitializeSid, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PSID_IDENTIFIER_AUTHORITY pIdentifierAuthority,
+	_In_ BYTE nSubAuthorityCount,
+	_In_ DWORD dwSubAuthority0,
+	_In_ DWORD dwSubAuthority1,
+	_In_ DWORD dwSubAuthority2,
+	_In_ DWORD dwSubAuthority3,
+	_In_ DWORD dwSubAuthority4,
+	_In_ DWORD dwSubAuthority5,
+	_In_ DWORD dwSubAuthority6,
+	_In_ DWORD dwSubAuthority7,
+	_Out_ PSID* pSid
+) {
+	BOOL ret;
+	ret = Old_AllocateAndInitializeSid(pIdentifierAuthority, nSubAuthorityCount, dwSubAuthority0, dwSubAuthority1, dwSubAuthority2, dwSubAuthority3, dwSubAuthority4, dwSubAuthority5, dwSubAuthority6, dwSubAuthority7, pSid);
+	LOQ_bool("misc", "piiiiiiiiiP", "pIdentifierAuthority", pIdentifierAuthority, "nSubAuthorityCount", nSubAuthorityCount, "dwSubAuthority0", dwSubAuthority0, "dwSubAuthority1", dwSubAuthority1, "dwSubAuthority2", dwSubAuthority2, "dwSubAuthority3", dwSubAuthority3, "dwSubAuthority4", dwSubAuthority4, "dwSubAuthority5", dwSubAuthority5, "dwSubAuthority6", dwSubAuthority6, "dwSubAuthority7", dwSubAuthority7, "pSid", pSid);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Pipes
+HOOKDEF(BOOL, WINAPI, ConnectNamedPipe, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hNamedPipe,
+	_Inout_opt_ LPOVERLAPPED lpOverlapped
+) {
+	BOOL ret;
+	ret = Old_ConnectNamedPipe(hNamedPipe, lpOverlapped);
+	LOQ_bool("misc", "pP", "hNamedPipe", hNamedPipe, "lpOverlapped", lpOverlapped);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 Sid: 型 PSID は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, ConvertSidToStringSidW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PSID Sid,
+	_Out_ LPWSTR* StringSid
+) {
+	BOOL ret;
+	ret = Old_ConvertSidToStringSidW(Sid, StringSid);
+	LOQ_bool("misc", "pu", "Sid", Sid, "StringSid", StringSid);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Pipes
+// REVIEW: 引数 lpName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpSecurityAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(HANDLE, WINAPI, CreateNamedPipe, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpName,
+	_In_ DWORD dwOpenMode,
+	_In_ DWORD dwPipeMode,
+	_In_ DWORD nMaxInstances,
+	_In_ DWORD nOutBufferSize,
+	_In_ DWORD nInBufferSize,
+	_In_ DWORD nDefaultTimeOut,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpSecurityAttributes
+) {
+	HANDLE ret;
+	ret = Old_CreateNamedPipe(lpName, dwOpenMode, dwPipeMode, nMaxInstances, nOutBufferSize, nInBufferSize, nDefaultTimeOut, lpSecurityAttributes);
+	LOQ_handle("misc", "piiiiiip", "lpName", lpName, "dwOpenMode", dwOpenMode, "dwPipeMode", dwPipeMode, "nMaxInstances", nMaxInstances, "nOutBufferSize", nOutBufferSize, "nInBufferSize", nInBufferSize, "nDefaultTimeOut", nDefaultTimeOut, "lpSecurityAttributes", lpSecurityAttributes);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Pipes
+// REVIEW: 引数 lpSecurityAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(HANDLE, WINAPI, CreateNamedPipeW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpName,
+	_In_ DWORD dwOpenMode,
+	_In_ DWORD dwPipeMode,
+	_In_ DWORD nMaxInstances,
+	_In_ DWORD nOutBufferSize,
+	_In_ DWORD nInBufferSize,
+	_In_ DWORD nDefaultTimeOut,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpSecurityAttributes
+) {
+	HANDLE ret;
+	ret = Old_CreateNamedPipeW(lpName, dwOpenMode, dwPipeMode, nMaxInstances, nOutBufferSize, nInBufferSize, nDefaultTimeOut, lpSecurityAttributes);
+	LOQ_handle("misc", "uiiiiiip", "lpName", lpName, "dwOpenMode", dwOpenMode, "dwPipeMode", dwPipeMode, "nMaxInstances", nMaxInstances, "nOutBufferSize", nOutBufferSize, "nInBufferSize", nInBufferSize, "nDefaultTimeOut", nDefaultTimeOut, "lpSecurityAttributes", lpSecurityAttributes);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 WellKnownSidType: 型 WELL_KNOWN_SID_TYPE を i(int32)で仮記録。要確認
+// REVIEW: 引数 DomainSid: 型 PSID は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, CreateWellKnownSid, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ WELL_KNOWN_SID_TYPE WellKnownSidType,
+	_In_opt_ PSID DomainSid,
+	_Out_opt_ PSID pSid,
+	_Inout_ DWORD* cbSid
+) {
+	BOOL ret;
+	ret = Old_CreateWellKnownSid(WellKnownSidType, DomainSid, pSid, cbSid);
+	LOQ_bool("misc", "ipPI", "WellKnownSidType", WellKnownSidType, "DomainSid", DomainSid, "pSid", pSid, "cbSid", cbSid);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 lpTokenAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 ImpersonationLevel: 型 SECURITY_IMPERSONATION_LEVEL を i(int32)で仮記録。要確認
+// REVIEW: 引数 TokenType: 型 TOKEN_TYPE を i(int32)で仮記録。要確認
+HOOKDEF(BOOL, WINAPI, DuplicateTokenEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hExistingToken,
+	_In_ DWORD dwDesiredAccess,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpTokenAttributes,
+	_In_ SECURITY_IMPERSONATION_LEVEL ImpersonationLevel,
+	_In_ TOKEN_TYPE TokenType,
+	_Out_ PHANDLE phNewToken
+) {
+	BOOL ret;
+	ret = Old_DuplicateTokenEx(hExistingToken, dwDesiredAccess, lpTokenAttributes, ImpersonationLevel, TokenType, phNewToken);
+	LOQ_bool("misc", "pipiiP", "hExistingToken", hExistingToken, "dwDesiredAccess", dwDesiredAccess, "lpTokenAttributes", lpTokenAttributes, "ImpersonationLevel", ImpersonationLevel, "TokenType", TokenType, "phNewToken", phNewToken);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 lpTokenAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 ImpersonationLevel: 型 SECURITY_IMPERSONATION_LEVEL を i(int32)で仮記録。要確認
+// REVIEW: 引数 TokenType: 型 TOKEN_TYPE を i(int32)で仮記録。要確認
+HOOKDEF(BOOL, WINAPI, DuplicateTokenExW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hExistingToken,
+	_In_ DWORD dwDesiredAccess,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpTokenAttributes,
+	_In_ SECURITY_IMPERSONATION_LEVEL ImpersonationLevel,
+	_In_ TOKEN_TYPE TokenType,
+	_Out_ PHANDLE phNewToken
+) {
+	BOOL ret;
+	ret = Old_DuplicateTokenExW(hExistingToken, dwDesiredAccess, lpTokenAttributes, ImpersonationLevel, TokenType, phNewToken);
+	LOQ_bool("misc", "pipiiP", "hExistingToken", hExistingToken, "dwDesiredAccess", dwDesiredAccess, "lpTokenAttributes", lpTokenAttributes, "ImpersonationLevel", ImpersonationLevel, "TokenType", TokenType, "phNewToken", phNewToken);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 引数 pCalInfoEnumProcExEx: 型 CALINFO_ENUMPROCEXEX を i(int32)で仮記録。要確認
+// REVIEW: 引数 Calendar: 型 CALID を i(int32)で仮記録。要確認
+// REVIEW: 引数 CalType: 型 CALTYPE を i(int32)で仮記録。要確認
+// REVIEW: 引数 lParam: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, EnumCalendarInfoExEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ CALINFO_ENUMPROCEXEX pCalInfoEnumProcExEx,
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ CALID Calendar,
+	_In_opt_ LPCWSTR lpReserved,
+	_In_ CALTYPE CalType,
+	_In_ LPARAM lParam
+) {
+	BOOL ret;
+	ret = Old_EnumCalendarInfoExEx(pCalInfoEnumProcExEx, lpLocaleName, Calendar, lpReserved, CalType, lParam);
+	LOQ_bool("misc", "iuiuip", "pCalInfoEnumProcExEx", pCalInfoEnumProcExEx, "lpLocaleName", lpLocaleName, "Calendar", Calendar, "lpReserved", lpReserved, "CalType", CalType, "lParam", lParam);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 引数 lpTimeFmtEnumProcEx: 型 TIMEFMT_ENUMPROCEX を i(int32)で仮記録。要確認
+// REVIEW: 引数 lParam: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, EnumTimeFormatsEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ TIMEFMT_ENUMPROCEX lpTimeFmtEnumProcEx,
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ DWORD dwFlags,
+	_In_ LPARAM lParam
+) {
+	BOOL ret;
+	ret = Old_EnumTimeFormatsEx(lpTimeFmtEnumProcEx, lpLocaleName, dwFlags, lParam);
+	LOQ_bool("misc", "iuip", "lpTimeFmtEnumProcEx", lpTimeFmtEnumProcEx, "lpLocaleName", lpLocaleName, "dwFlags", dwFlags, "lParam", lParam);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpSrc: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(DWORD, WINAPI, ExpandEnvironmentStrings, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpSrc,
+	_Out_opt_ LPTSTR lpDst,
+	_In_ DWORD nSize
+) {
+	DWORD ret;
+	ret = Old_ExpandEnvironmentStrings(lpSrc, lpDst, nSize);
+	LOQ_nonzero("misc", "pPi", "lpSrc", lpSrc, "lpDst", lpDst, "nSize", nSize);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, ExpandEnvironmentStringsW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpSrc,
+	_Out_opt_ LPWSTR lpDst,
+	_In_ DWORD nSize
+) {
+	DWORD ret;
+	ret = Old_ExpandEnvironmentStringsW(lpSrc, lpDst, nSize);
+	LOQ_nonzero("misc", "uui", "lpSrc", lpSrc, "lpDst", lpDst, "nSize", nSize);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpVersionInformation: 型 LPNLSVERSIONINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpReserved: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+// REVIEW: 引数 sortHandle: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(int, WINAPI, FindNLSStringEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ DWORD dwFindNLSStringFlags,
+	_In_ LPCWSTR lpStringSource,
+	_In_ int cchSource,
+	_In_ LPCWSTR lpStringValue,
+	_In_ int cchValue,
+	_Out_opt_ LPINT pcchFound,
+	_In_opt_ LPNLSVERSIONINFO lpVersionInformation,
+	_In_opt_ LPVOID lpReserved,
+	_In_opt_ LPARAM sortHandle
+) {
+	int ret;
+	ret = Old_FindNLSStringEx(lpLocaleName, dwFindNLSStringFlags, lpStringSource, cchSource, lpStringValue, cchValue, pcchFound, lpVersionInformation, lpReserved, sortHandle);
+	LOQ_nonzero("misc", "uiuiuiIppp", "lpLocaleName", lpLocaleName, "dwFindNLSStringFlags", dwFindNLSStringFlags, "lpStringSource", lpStringSource, "cchSource", cchSource, "lpStringValue", lpStringValue, "cchValue", cchValue, "pcchFound", pcchFound, "lpVersionInformation", lpVersionInformation, "lpReserved", lpReserved, "sortHandle", sortHandle);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 pSid: 型 PSID は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(PVOID, WINAPI, FreeSid, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PSID pSid
+) {
+	PVOID ret;
+	ret = Old_FreeSid(pSid);
+	LOQ_nonnull("misc", "p", "pSid", pSid);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Calendar: 型 CALID を i(int32)で仮記録。要確認
+// REVIEW: 引数 CalType: 型 CALTYPE を i(int32)で仮記録。要確認
+HOOKDEF(int, WINAPI, GetCalendarInfoEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ CALID Calendar,
+	_In_opt_ LPCWSTR lpReserved,
+	_In_ CALTYPE CalType,
+	_Out_opt_ LPWSTR lpCalData,
+	_In_ int cchData,
+	_Out_opt_ LPDWORD lpValue
+) {
+	int ret;
+	ret = Old_GetCalendarInfoEx(lpLocaleName, Calendar, lpReserved, CalType, lpCalData, cchData, lpValue);
+	LOQ_nonzero("misc", "uiuiuiI", "lpLocaleName", lpLocaleName, "Calendar", Calendar, "lpReserved", lpReserved, "CalType", CalType, "lpCalData", lpCalData, "cchData", cchData, "lpValue", lpValue);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Time
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetDynamicTimeZoneInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PDYNAMIC_TIME_ZONE_INFORMATION pTimeZoneInformation
+) {
+	DWORD ret;
+	ret = Old_GetDynamicTimeZoneInformation(pTimeZoneInformation);
+	LOQ_nonzero("misc", "P", "pTimeZoneInformation", pTimeZoneInformation);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 TokenInformationClass: 型 TOKEN_INFORMATION_CLASS を i(int32)で仮記録。要確認
+// REVIEW: 引数 TokenInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, GetTokenInformationW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE TokenHandle,
+	_In_ TOKEN_INFORMATION_CLASS TokenInformationClass,
+	_Out_opt_ LPVOID TokenInformation,
+	_In_ DWORD TokenInformationLength,
+	_Out_ PDWORD ReturnLength
+) {
+	BOOL ret;
+	ret = Old_GetTokenInformationW(TokenHandle, TokenInformationClass, TokenInformation, TokenInformationLength, ReturnLength);
+	LOQ_bool("misc", "pipiI", "TokenHandle", TokenHandle, "TokenInformationClass", TokenInformationClass, "TokenInformation", TokenInformation, "TokenInformationLength", TokenInformationLength, "ReturnLength", ReturnLength);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(int, WINAPI, GetUserDefaultLocaleNameW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPWSTR lpLocaleName,
+	_In_ int cchLocaleName
+) {
+	int ret;
+	ret = Old_GetUserDefaultLocaleNameW(lpLocaleName, cchLocaleName);
+	LOQ_nonzero("misc", "ui", "lpLocaleName", lpLocaleName, "cchLocaleName", cchLocaleName);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+HOOKDEF(BOOL, WINAPI, GetUserName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPTSTR lpBuffer,
+	_Inout_ LPDWORD lpnSize
+) {
+	BOOL ret;
+	ret = Old_GetUserName(lpBuffer, lpnSize);
+	LOQ_bool("misc", "PI", "lpBuffer", lpBuffer, "lpnSize", lpnSize);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 引数 NameFormat: 型 EXTENDED_NAME_FORMAT を i(int32)で仮記録。要確認
+HOOKDEF(BOOLEAN, WINAPI, GetUserNameEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ EXTENDED_NAME_FORMAT NameFormat,
+	_Out_ LPTSTR lpNameBuffer,
+	_Inout_ PULONG lpnSize
+) {
+	BOOLEAN ret;
+	ret = Old_GetUserNameEx(NameFormat, lpNameBuffer, lpnSize);
+	LOQ_bool("misc", "iPI", "NameFormat", NameFormat, "lpNameBuffer", lpNameBuffer, "lpnSize", lpnSize);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 引数 NameFormat: 型 EXTENDED_NAME_FORMAT を i(int32)で仮記録。要確認
+HOOKDEF(BOOLEAN, WINAPI, GetUserNameExW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ EXTENDED_NAME_FORMAT NameFormat,
+	_Out_ LPWSTR lpNameBuffer,
+	_Inout_ PULONG lpnSize
+) {
+	BOOLEAN ret;
+	ret = Old_GetUserNameExW(NameFormat, lpNameBuffer, lpnSize);
+	LOQ_bool("misc", "iuI", "NameFormat", NameFormat, "lpNameBuffer", lpNameBuffer, "lpnSize", lpnSize);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+HOOKDEF(BOOL, WINAPI, InitializeAcl, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PACL pAcl,
+	_In_ DWORD nAclLength,
+	_In_ DWORD dwAclRevision
+) {
+	BOOL ret;
+	ret = Old_InitializeAcl(pAcl, nAclLength, dwAclRevision);
+	LOQ_bool("misc", "Pii", "pAcl", pAcl, "nAclLength", nAclLength, "dwAclRevision", dwAclRevision);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Strings
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(int, WINAPI, LoadStringW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ HINSTANCE hInstance,
+	_In_ UINT uID,
+	_Out_ LPWSTR lpBuffer,
+	_In_ int nBufferMax
+) {
+	int ret;
+	ret = Old_LoadStringW(hInstance, uID, lpBuffer, nBufferMax);
+	LOQ_nonzero("misc", "piui", "hInstance", hInstance, "uID", uID, "lpBuffer", lpBuffer, "nBufferMax", nBufferMax);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+HOOKDEF(HLOCAL, WINAPI, LocalAllocW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ UINT uFlags,
+	_In_ SIZE_T uBytes
+) {
+	HLOCAL ret;
+	ret = Old_LocalAllocW(uFlags, uBytes);
+	LOQ_nonnull("misc", "ii", "uFlags", uFlags, "uBytes", uBytes);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+HOOKDEF(HLOCAL, WINAPI, LocalReAlloc, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HLOCAL hMem,
+	_In_ SIZE_T uBytes,
+	_In_ UINT uFlags
+) {
+	HLOCAL ret;
+	ret = Old_LocalReAlloc(hMem, uBytes, uFlags);
+	LOQ_nonnull("misc", "pii", "hMem", hMem, "uBytes", uBytes, "uFlags", uFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 lpSystemName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, LookupPrivilegeValue, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCTSTR lpSystemName,
+	_In_ LPCTSTR lpName,
+	_Out_ PLUID lpLuid
+) {
+	BOOL ret;
+	ret = Old_LookupPrivilegeValue(lpSystemName, lpName, lpLuid);
+	LOQ_bool("misc", "ppP", "lpSystemName", lpSystemName, "lpName", lpName, "lpLuid", lpLuid);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 引数 SystemInformationClass: 型 SYSTEM_INFORMATION_CLASS を i(int32)で仮記録。要確認
+// REVIEW: 引数 SystemInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(NTSTATUS, WINAPI, NtQuerySystemInformationW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ SYSTEM_INFORMATION_CLASS SystemInformationClass,
+	_Inout_ PVOID SystemInformation,
+	_In_ ULONG SystemInformationLength,
+	_Out_opt_ PULONG ReturnLength
+) {
+	NTSTATUS ret;
+	ret = Old_NtQuerySystemInformationW(SystemInformationClass, SystemInformation, SystemInformationLength, ReturnLength);
+	LOQ_ntstatus("misc", "ipiI", "SystemInformationClass", SystemInformationClass, "SystemInformation", SystemInformation, "SystemInformationLength", SystemInformationLength, "ReturnLength", ReturnLength);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(int, WINAPI, ResolveLocaleName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpNameToResolve,
+	_Out_opt_ LPWSTR lpLocaleName,
+	_In_ int cchLocaleName
+) {
+	int ret;
+	ret = Old_ResolveLocaleName(lpNameToResolve, lpLocaleName, cchLocaleName);
+	LOQ_nonzero("misc", "uui", "lpNameToResolve", lpNameToResolve, "lpLocaleName", lpLocaleName, "cchLocaleName", cchLocaleName);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+// REVIEW: 引数 lpName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpValue: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetEnvironmentVariable, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCTSTR lpName,
+	_In_opt_ LPCTSTR lpValue
+) {
+	BOOL ret;
+	ret = Old_SetEnvironmentVariable(lpName, lpValue);
+	LOQ_bool("misc", "pp", "lpName", lpName, "lpValue", lpValue);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Conversion and Manipulation
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(UINT, WINAPI, SysStringByteLen, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ BSTR bstr
+) {
+	UINT ret;
+	ret = Old_SysStringByteLen(bstr);
+	LOQ_nonzero("misc", "u", "bstr", bstr);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Unicode and Character Set
+HOOKDEF(BOOL, WINAPI, TranslateCharsetInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ DWORD FAR* lpSrc,
+	_Out_ LPCHARSETINFO lpCs,
+	_In_ DWORD dwFlags
+) {
+	BOOL ret;
+	ret = Old_TranslateCharsetInfo(lpSrc, lpCs, dwFlags);
+	LOQ_bool("misc", "PPi", "lpSrc", lpSrc, "lpCs", lpCs, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Unicode and Character Set
+HOOKDEF(BOOL, WINAPI, TranslateCharsetInfoW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Inout_ DWORD FAR* lpSrc,
+	_Out_ LPCHARSETINFO lpCs,
+	_In_ DWORD dwFlags
+) {
+	BOOL ret;
+	ret = Old_TranslateCharsetInfoW(lpSrc, lpCs, dwFlags);
+	LOQ_bool("misc", "PPi", "lpSrc", lpSrc, "lpCs", lpCs, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Menus
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, VerLanguageName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD wLang,
+	_Out_ LPSTR szLang,
+	_In_ DWORD cchLang
+) {
+	DWORD ret;
+	ret = Old_VerLanguageName(wLang, szLang, cchLang);
+	LOQ_nonzero("misc", "isi", "wLang", wLang, "szLang", szLang, "cchLang", cchLang);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Menus
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, VerLanguageNameW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD wLang,
+	_Out_ LPSTR szLang,
+	_In_ DWORD cchLang
+) {
+	DWORD ret;
+	ret = Old_VerLanguageNameW(wLang, szLang, cchLang);
+	LOQ_nonzero("misc", "isi", "wLang", wLang, "szLang", szLang, "cchLang", cchLang);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
+HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hObject
+) {
+	BOOL ret;
+	ret = Old_CloseHandle(hObject);
+	LOQ_bool("misc", "p", "hObject", hObject);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Pipes
+// REVIEW: 引数 lpPipeAttributes: 型 LPSECURITY_ATTRIBUTES は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, CreatePipe, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PHANDLE hReadPipe,
+	_Out_ PHANDLE hWritePipe,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpPipeAttributes,
+	_In_ DWORD nSize
+) {
+	BOOL ret;
+	ret = Old_CreatePipe(hReadPipe, hWritePipe, lpPipeAttributes, nSize);
+	// [7.5] ② 固定サイズ構造体: desc どおり SECURITY_ATTRIBUTES。引数型が通っている=定義済み。
+	//       bInheritHandle(子プロセスへ継承するか)が読めるのが要点。
+	//       ※ 容量候補として出た Size(=1024) はパイプのバッファサイズで構造体長ではない。
+	LOQ_bool("misc", "PPbi", "hReadPipe", hReadPipe, "hWritePipe", hWritePipe, "lpPipeAttributes", sizeof(SECURITY_ATTRIBUTES), lpPipeAttributes, "nSize", nSize);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 引数 lpLocaleEnumProcEx: 型 LOCALE_ENUMPROCEX を i(int32)で仮記録。要確認
+// REVIEW: 引数 lParam: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpReserved: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, EnumSystemLocalesEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LOCALE_ENUMPROCEX lpLocaleEnumProcEx,
+	_In_ DWORD dwFlags,
+	_In_ LPARAM lParam,
+	_In_opt_ LPVOID lpReserved
+) {
+	BOOL ret;
+	ret = Old_EnumSystemLocalesEx(lpLocaleEnumProcEx, dwFlags, lParam, lpReserved);
+	LOQ_bool("misc", "iipp", "lpLocaleEnumProcEx", lpLocaleEnumProcEx, "dwFlags", dwFlags, "lParam", lParam, "lpReserved", lpReserved);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 引数 lpLocaleEnumProc: 型 LOCALE_ENUMPROC を i(int32)で仮記録。要確認
+HOOKDEF(BOOL, WINAPI, EnumSystemLocalesW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LOCALE_ENUMPROC lpLocaleEnumProc,
+	_In_ DWORD dwFlags
+) {
+	BOOL ret;
+	ret = Old_EnumSystemLocalesW(lpLocaleEnumProc, dwFlags);
+	LOQ_bool("misc", "ii", "lpLocaleEnumProc", lpLocaleEnumProc, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authentication
+// REVIEW: 戻り型 SECURITY_STATUS の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 pvContextBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ PVOID pvContextBuffer
+) {
+	SECURITY_STATUS ret;
+	ret = Old_FreeContextBuffer(pvContextBuffer);
+	LOQ_nonzero("misc", "p", "pvContextBuffer", pvContextBuffer);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(UINT, WINAPI, GetACP, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	void
+) {
+	UINT ret;
+	ret = Old_GetACP();
+	LOQ_nonzero("misc", "");
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+HOOKDEF(BOOL, WINAPI, GetCPInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ UINT CodePage,
+	_Out_ LPCPINFO lpCPInfo
+) {
+	BOOL ret;
+	ret = Old_GetCPInfo(CodePage, lpCPInfo);
+	// [7.5] ② 固定サイズ構造体: CPINFO は引数型 LPCPINFO が通っている=ビルドで定義済み。
+	//       sizeof を長さにバイトダンプ(MaxCharSize/DefaultChar/LeadByte が読める)。
+	LOQ_bool("misc", "ib", "CodePage", CodePage, "lpCPInfo", sizeof(CPINFO), lpCPInfo);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Directory Management
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetCurrentDirectoryW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD nBufferLength,
+	_Out_ LPWSTR lpBuffer
+) {
+	DWORD ret;
+	ret = Old_GetCurrentDirectoryW(nBufferLength, lpBuffer);
+	LOQ_nonzero("misc", "iu", "nBufferLength", nBufferLength, "lpBuffer", lpBuffer);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpDate: 型 const SYSTEMTIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(int, WINAPI, GetDateFormatEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ DWORD dwFlags,
+	_In_opt_ const SYSTEMTIME* lpDate,
+	_In_opt_ LPCWSTR lpFormat,
+	_Out_opt_ LPWSTR lpDateStr,
+	_In_ int cchDate,
+	_In_opt_ LPCWSTR lpCalendar
+) {
+	int ret;
+	ret = Old_GetDateFormatEx(lpLocaleName, dwFlags, lpDate, lpFormat, lpDateStr, cchDate, lpCalendar);
+	LOQ_nonzero("misc", "uipuuiu", "lpLocaleName", lpLocaleName, "dwFlags", dwFlags, "lpDate", lpDate, "lpFormat", lpFormat, "lpDateStr", lpDateStr, "cchDate", cchDate, "lpCalendar", lpCalendar);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
+// REVIEW: 引数 lpDate: 型 const SYSTEMTIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(int, WINAPI, GetDateFormatW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LCID Locale,
+	_In_ DWORD dwFlags,
+	_In_opt_ const SYSTEMTIME* lpDate,
+	_In_opt_ LPCWSTR lpFormat,
+	_Out_opt_ LPWSTR lpDateStr,
+	_In_ int cchDate
+) {
+	int ret;
+	ret = Old_GetDateFormatW(Locale, dwFlags, lpDate, lpFormat, lpDateStr, cchDate);
+	LOQ_nonzero("misc", "iipuui", "Locale", Locale, "dwFlags", dwFlags, "lpDate", lpDate, "lpFormat", lpFormat, "lpDateStr", lpDateStr, "cchDate", cchDate);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+HOOKDEF(LPWSTR, WINAPI, GetEnvironmentStringsW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	void
+) {
+	LPWSTR ret;
+	ret = Old_GetEnvironmentStringsW();
+	LOQ_nonnull("misc", "");
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 LCType: 型 LCTYPE を i(int32)で仮記録。要確認
+HOOKDEF(int, WINAPI, GetLocaleInfoEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ LCTYPE LCType,
+	_Out_opt_ LPWSTR lpLCData,
+	_In_ int cchData
+) {
+	int ret;
+	ret = Old_GetLocaleInfoEx(lpLocaleName, LCType, lpLCData, cchData);
+	LOQ_nonzero("misc", "uiui", "lpLocaleName", lpLocaleName, "LCType", LCType, "lpLCData", lpLCData, "cchData", cchData);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
+// REVIEW: 引数 LCType: 型 LCTYPE を i(int32)で仮記録。要確認
+HOOKDEF(int, WINAPI, GetLocaleInfoW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LCID Locale,
+	_In_ LCTYPE LCType,
+	_Out_opt_ LPWSTR lpLCData,
+	_In_ int cchData
+) {
+	int ret;
+	ret = Old_GetLocaleInfoW(Locale, LCType, lpLCData, cchData);
+	LOQ_nonzero("misc", "iiui", "Locale", Locale, "LCType", LCType, "lpLCData", lpLCData, "cchData", cchData);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 UINT の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(UINT, WINAPI, GetOEMCP, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	void
+) {
+	UINT ret;
+	ret = Old_GetOEMCP();
+	LOQ_nonzero("misc", "");
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+HOOKDEF(BOOL, WINAPI, GetStringTypeW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD dwInfoType,
+	_In_ LPCWSTR lpSrcStr,
+	_In_ int cchSrc,
+	_Out_ LPWORD lpCharType
+) {
+	BOOL ret;
+	ret = Old_GetStringTypeW(dwInfoType, lpSrcStr, cchSrc, lpCharType);
+	LOQ_bool("misc", "iuiI", "dwInfoType", dwInfoType, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpCharType", lpCharType);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpTime: 型 const SYSTEMTIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(int, WINAPI, GetTimeFormatEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ DWORD dwFlags,
+	_In_opt_ const SYSTEMTIME* lpTime,
+	_In_opt_ LPCWSTR lpFormat,
+	_Out_opt_ LPWSTR lpTimeStr,
+	_In_ int cchTime
+) {
+	int ret;
+	ret = Old_GetTimeFormatEx(lpLocaleName, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime);
+	LOQ_nonzero("misc", "uipuui", "lpLocaleName", lpLocaleName, "dwFlags", dwFlags, "lpTime", lpTime, "lpFormat", lpFormat, "lpTimeStr", lpTimeStr, "cchTime", cchTime);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
+// REVIEW: 引数 lpTime: 型 const SYSTEMTIME* は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(int, WINAPI, GetTimeFormatW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LCID Locale,
+	_In_ DWORD dwFlags,
+	_In_opt_ const SYSTEMTIME* lpTime,
+	_In_opt_ LPCWSTR lpFormat,
+	_Out_opt_ LPWSTR lpTimeStr,
+	_In_ int cchTime
+) {
+	int ret;
+	ret = Old_GetTimeFormatW(Locale, dwFlags, lpTime, lpFormat, lpTimeStr, cchTime);
+	LOQ_nonzero("misc", "iipuui", "Locale", Locale, "dwFlags", dwFlags, "lpTime", lpTime, "lpFormat", lpFormat, "lpTimeStr", lpTimeStr, "cchTime", cchTime);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Time
+// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(DWORD, WINAPI, GetTimeZoneInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPTIME_ZONE_INFORMATION lpTimeZoneInformation
+) {
+	DWORD ret;
+	ret = Old_GetTimeZoneInformation(lpTimeZoneInformation);
+	// [7.5] ② 固定サイズ構造体: TIME_ZONE_INFORMATION は定義済み(引数型が通っている)。
+	//       Bias/StandardName/DaylightName を含む 172 バイトをダンプ。
+	LOQ_nonzero("misc", "b", "lpTimeZoneInformation", sizeof(TIME_ZONE_INFORMATION), lpTimeZoneInformation);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
+// REVIEW: 引数 TokenInformationClass: 型 TOKEN_INFORMATION_CLASS を i(int32)で仮記録。要確認
+// REVIEW: 引数 TokenInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, GetTokenInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE TokenHandle,
+	_In_ TOKEN_INFORMATION_CLASS TokenInformationClass,
+	_Out_opt_ LPVOID TokenInformation,
+	_In_ DWORD TokenInformationLength,
+	_Out_ PDWORD ReturnLength
+) {
+	BOOL ret;
+	ret = Old_GetTokenInformation(TokenHandle, TokenInformationClass, TokenInformation, TokenInformationLength, ReturnLength);
+	// [可読性7.5] TokenInformation は ⑤出力バッファ(desc: "a buffer the function fills with the
+	// requested information")。本検体(low_integrity_process_ratio_checker)は
+	// TokenIntegrityLevel を読んで完全性レベルを判定するので、**この中身が回避ロジックの核心**。
+	// 長さは実書込長 *ReturnLength を容量 TokenInformationLength で上限クリップする。
+	// 戻り値は BOOL(観測値 0/1)で長さではないため check_readability の提案
+	// "(size_t)(ret < TokenInformationLength ? ret : TokenInformationLength)" は誤り。
+	// GetTokenInformation は「まず NULL/0 で必要サイズを問い合わせる」呼び方が定石で、その回は
+	// ret=FALSE・TokenInformation=NULL になる。ret と NULL を見て 0 バイトにするので安全。
+	LOQ_bool("misc", "pibiI", "TokenHandle", TokenHandle, "TokenInformationClass", TokenInformationClass, "TokenInformation", (size_t)(ret && TokenInformation && ReturnLength ? (*ReturnLength < TokenInformationLength ? *ReturnLength : TokenInformationLength) : 0), TokenInformation, "TokenInformationLength", TokenInformationLength, "ReturnLength", ReturnLength);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(int, WINAPI, GetUserDefaultLocaleName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPWSTR lpLocaleName,
+	_In_ int cchLocaleName
+) {
+	int ret;
+	ret = Old_GetUserDefaultLocaleName(lpLocaleName, cchLocaleName);
+	LOQ_nonzero("misc", "ui", "lpLocaleName", lpLocaleName, "cchLocaleName", cchLocaleName);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+HOOKDEF(LPVOID, WINAPI, HeapAlloc, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hHeap,
+	_In_ DWORD dwFlags,
+	_In_ SIZE_T dwBytes
+) {
+	LPVOID ret;
+	ret = Old_HeapAlloc(hHeap, dwFlags, dwBytes);
+	LOQ_nonnull("misc", "pii", "hHeap", hHeap, "dwFlags", dwFlags, "dwBytes", dwBytes);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+// REVIEW: 引数 lpMem: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(BOOL, WINAPI, HeapFree, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hHeap,
+	_In_ DWORD dwFlags,
+	_In_ LPVOID lpMem
+) {
+	BOOL ret;
+	ret = Old_HeapFree(hHeap, dwFlags, lpMem);
+	LOQ_bool("misc", "pip", "hHeap", hHeap, "dwFlags", dwFlags, "lpMem", lpMem);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+// REVIEW: 引数 lpMem: 入力バッファとして dwBytes バイト分を内容ログ('b')。dwBytes が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
+HOOKDEF(LPVOID, WINAPI, HeapReAlloc, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hHeap,
+	_In_ DWORD dwFlags,
+	_In_ LPVOID lpMem,
+	_In_ SIZE_T dwBytes
+) {
+	LPVOID ret;
+	ret = Old_HeapReAlloc(hHeap, dwFlags, lpMem, dwBytes);
+	LOQ_nonnull("misc", "pibi", "hHeap", hHeap, "dwFlags", dwFlags, "lpMem", (size_t)dwBytes, lpMem, "dwBytes", dwBytes);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+// REVIEW: 戻り型 SIZE_T の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpMem: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(SIZE_T, WINAPI, HeapSize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hHeap,
+	_In_ DWORD dwFlags,
+	_In_ LPCVOID lpMem
+) {
+	SIZE_T ret;
+	ret = Old_HeapSize(hHeap, dwFlags, lpMem);
+	LOQ_nonzero("misc", "pip", "hHeap", hHeap, "dwFlags", dwFlags, "lpMem", lpMem);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+HOOKDEF(BOOL, WINAPI, IsValidCodePage, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ UINT CodePage
+) {
+	BOOL ret;
+	ret = Old_IsValidCodePage(CodePage);
+	LOQ_bool("misc", "i", "CodePage", CodePage);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
+HOOKDEF(BOOL, WINAPI, IsValidLocale, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LCID Locale,
+	_In_ DWORD dwFlags
+) {
+	BOOL ret;
+	ret = Old_IsValidLocale(Locale, dwFlags);
+	LOQ_bool("misc", "ii", "Locale", Locale, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+HOOKDEF(BOOL, WINAPI, IsValidLocaleName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpLocaleName
+) {
+	BOOL ret;
+	ret = Old_IsValidLocaleName(lpLocaleName);
+	LOQ_bool("misc", "u", "lpLocaleName", lpLocaleName);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
+HOOKDEF(int, WINAPI, LCIDToLocaleName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LCID Locale,
+	_Out_opt_ LPWSTR lpName,
+	_In_ int cchName,
+	_In_ DWORD dwFlags
+) {
+	int ret;
+	ret = Old_LCIDToLocaleName(Locale, lpName, cchName, dwFlags);
+	LOQ_nonzero("misc", "iuii", "Locale", Locale, "lpName", lpName, "cchName", cchName, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 lpVersionInformation: 型 LPNLSVERSIONINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 lpReserved: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+// REVIEW: 引数 sortHandle: 型 LPARAM は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(int, WINAPI, LCMapStringEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ LPCWSTR lpLocaleName,
+	_In_ DWORD dwMapFlags,
+	_In_ LPCWSTR lpSrcStr,
+	_In_ int cchSrc,
+	_Out_opt_ LPWSTR lpDestStr,
+	_In_ int cchDest,
+	_In_opt_ LPNLSVERSIONINFO lpVersionInformation,
+	_In_opt_ LPVOID lpReserved,
+	_In_opt_ LPARAM sortHandle
+) {
+	int ret;
+	ret = Old_LCMapStringEx(lpLocaleName, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest, lpVersionInformation, lpReserved, sortHandle);
+	LOQ_nonzero("misc", "uiuiuippp", "lpLocaleName", lpLocaleName, "dwMapFlags", dwMapFlags, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpDestStr", lpDestStr, "cchDest", cchDest, "lpVersionInformation", lpVersionInformation, "lpReserved", lpReserved, "sortHandle", sortHandle);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+// REVIEW: 引数 Locale: 型 LCID を i(int32)で仮記録。要確認
+HOOKDEF(int, WINAPI, LCMapStringW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LCID Locale,
+	_In_ DWORD dwMapFlags,
+	_In_ LPCWSTR lpSrcStr,
+	_In_ int cchSrc,
+	_Out_opt_ LPWSTR lpDestStr,
+	_In_ int cchDest
+) {
+	int ret;
+	ret = Old_LCMapStringW(Locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest);
+	LOQ_nonzero("misc", "iiuiui", "Locale", Locale, "dwMapFlags", dwMapFlags, "lpSrcStr", lpSrcStr, "cchSrc", cchSrc, "lpDestStr", lpDestStr, "cchDest", cchDest);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
+// REVIEW: 戻り型 LCID の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
+HOOKDEF(LCID, WINAPI, LocaleNameToLCID, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpName,
+	_In_ DWORD dwFlags
+) {
+	LCID ret;
+	ret = Old_LocaleNameToLCID(lpName, dwFlags);
+	LOQ_nonzero("misc", "ui", "lpName", lpName, "dwFlags", dwFlags);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Time
+HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LARGE_INTEGER* lpPerformanceCount
+) {
+	BOOL ret;
+	ret = Old_QueryPerformanceCounter(lpPerformanceCount);
+	LOQ_bool("misc", "X", "lpPerformanceCount", lpPerformanceCount);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Time
+HOOKDEF(BOOL, WINAPI, QueryPerformanceFrequency, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LARGE_INTEGER* lpFrequency
+) {
+	BOOL ret;
+	ret = Old_QueryPerformanceFrequency(lpFrequency);
+	LOQ_bool("misc", "X", "lpFrequency", lpFrequency);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Time
+HOOKDEF(VOID, WINAPI, QueryUnbiasedInterruptTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PULONGLONG lpUnbiasedInterruptTime
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_QueryUnbiasedInterruptTime(lpUnbiasedInterruptTime);
+	LOQ_void("misc", "I", "lpUnbiasedInterruptTime", lpUnbiasedInterruptTime);
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Structured Exception Handling
+HOOKDEF(void, WINAPI, RaiseException, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD dwExceptionCode,
+	_In_ DWORD dwExceptionFlags,
+	_In_ DWORD nNumberOfArguments,
+	_In_ const ULONG_PTR* lpArguments
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_RaiseException(dwExceptionCode, dwExceptionFlags, nNumberOfArguments, lpArguments);
+	LOQ_void("misc", "iiiI", "dwExceptionCode", dwExceptionCode, "dwExceptionFlags", dwExceptionFlags, "nNumberOfArguments", nNumberOfArguments, "lpArguments", lpArguments);
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Error Handling
+HOOKDEF(PVOID, WINAPI, RtlLookupFunctionEntry, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ ULONGLONG ControlPc,
+	_Out_ PULONGLONG ImageBase,
+	_Out_ PULONGLONG TargetGp
+) {
+	PVOID ret;
+	ret = Old_RtlLookupFunctionEntry(ControlPc, ImageBase, TargetGp);
+	LOQ_nonnull("misc", "iII", "ControlPc", ControlPc, "ImageBase", ImageBase, "TargetGp", TargetGp);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Error Handling
+// REVIEW: 引数 TargetFrame: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+// REVIEW: 引数 TargetIp: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+// REVIEW: 引数 ExceptionRecord: 型 PEXCEPTION_RECORD は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+// REVIEW: 引数 ReturnValue: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
+HOOKDEF(void, WINAPI, RtlUnwind, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ PVOID TargetFrame,
+	_In_opt_ PVOID TargetIp,
+	_In_opt_ PEXCEPTION_RECORD ExceptionRecord,
+	_In_ PVOID ReturnValue
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_RtlUnwind(TargetFrame, TargetIp, ExceptionRecord, ReturnValue);
+	LOQ_void("misc", "pppp", "TargetFrame", TargetFrame, "TargetIp", TargetIp, "ExceptionRecord", ExceptionRecord, "ReturnValue", ReturnValue);
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:System Information Functions
+HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR lpName,
+	_In_opt_ LPCWSTR lpValue
+) {
+	BOOL ret;
+	ret = Old_SetEnvironmentVariableW(lpName, lpValue);
+	LOQ_bool("misc", "uu", "lpName", lpName, "lpValue", lpValue);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Error Handling
+HOOKDEF(void, WINAPI, SetLastError, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ DWORD dwErrCode
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_SetLastError(dwErrCode);
+	LOQ_void("misc", "i", "dwErrCode", dwErrCode);
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Authentication
+HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ ULONG LsaVersion,
+	_Out_ PULONG PackageVersion,
+	_Out_ PVOID* ppTables,
+	_Out_ PULONG pcTables
+) {
+	NTSTATUS ret;
+	ret = Old_SpUserModeInitialize(LsaVersion, PackageVersion, ppTables, pcTables);
+	LOQ_ntstatus("misc", "iIPI", "LsaVersion", LsaVersion, "PackageVersion", PackageVersion, "ppTables", ppTables, "pcTables", pcTables);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:Memory Management
+// REVIEW: 引数 lpAddress: 入力バッファとして dwSize バイト分を内容ログ('b')。dwSize が実データ長でない/出力用バッファなら 'p'(アドレスのみ)へ戻すこと
+HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPVOID lpAddress,
+	_In_ SIZE_T dwSize,
+	_In_ DWORD flNewProtect,
+	_Out_ PDWORD lpflOldProtect
+) {
+	BOOL ret;
+	ret = Old_VirtualProtect(lpAddress, dwSize, flNewProtect, lpflOldProtect);
+	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
+	return ret;
+}
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 END <<< */
+
