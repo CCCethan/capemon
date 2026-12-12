@@ -1541,166 +1541,6 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 }
 
 /* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-// REVIEW: 戻り型 DLL_DIRECTORY_COOKIE の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DLL_DIRECTORY_COOKIE, WINAPI, AddDllDirectory, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PCWSTR NewDirectory
-) {
-	DLL_DIRECTORY_COOKIE ret;
-	ret = Old_AddDllDirectory(NewDirectory);
-	LOQ_nonzero("process", "F", "NewDirectory", NewDirectory);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-HOOKDEF(BOOL, WINAPI, FreeLibraryW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HMODULE hModule
-) {
-	BOOL ret;
-	ret = Old_FreeLibraryW(hModule);
-	LOQ_bool("process", "p", "hModule", hModule);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, GetCurrentProcessIdW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	void
-) {
-	DWORD ret;
-	ret = Old_GetCurrentProcessIdW();
-	LOQ_nonzero("process", "");
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(HANDLE, WINAPI, GetCurrentProcessW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	void
-) {
-	HANDLE ret;
-	ret = Old_GetCurrentProcessW();
-	LOQ_handle("process", "");
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, GetExitCodeProcessW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_Out_ LPDWORD lpExitCode
-) {
-	BOOL ret;
-	ret = Old_GetExitCodeProcessW(hProcess, lpExitCode);
-	LOQ_bool("process", "pI", "hProcess", hProcess, "lpExitCode", lpExitCode);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD, WINAPI, GetModuleFileName, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HMODULE hModule,
-	_Out_ LPTSTR lpFilename,
-	_In_ DWORD nSize
-) {
-	DWORD ret;
-	ret = Old_GetModuleFileName(hModule, lpFilename, nSize);
-	LOQ_nonzero("process", "pPi", "hModule", hModule, "lpFilename", lpFilename, "nSize", nSize);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-// REVIEW: 引数 lpModuleName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(HMODULE, WINAPI, GetModuleHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPCTSTR lpModuleName
-) {
-	HMODULE ret;
-	ret = Old_GetModuleHandle(lpModuleName);
-	LOQ_nonnull("process", "p", "lpModuleName", lpModuleName);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, GetNumaHighestNodeNumber, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PULONG HighestNodeNumber
-) {
-	BOOL ret;
-	ret = Old_GetNumaHighestNodeNumber(HighestNodeNumber);
-	LOQ_bool("process", "I", "HighestNodeNumber", HighestNodeNumber);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Process Status (PSAPI)
-HOOKDEF(BOOL, WINAPI, GetProcessMemoryInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE Process,
-	_Out_ PPROCESS_MEMORY_COUNTERS ppsmemCounters,
-	_In_ DWORD cb
-) {
-	BOOL ret;
-	ret = Old_GetProcessMemoryInfo(Process, ppsmemCounters, cb);
-	LOQ_bool("process", "pPi", "Process", Process, "ppsmemCounters", ppsmemCounters, "cb", cb);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, GetProcessTimesW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_Out_ LPFILETIME lpCreationTime,
-	_Out_ LPFILETIME lpExitTime,
-	_Out_ LPFILETIME lpKernelTime,
-	_Out_ LPFILETIME lpUserTime
-) {
-	BOOL ret;
-	ret = Old_GetProcessTimesW(hProcess, lpCreationTime, lpExitTime, lpKernelTime, lpUserTime);
-	LOQ_bool("process", "pPPPP", "hProcess", hProcess, "lpCreationTime", lpCreationTime, "lpExitTime", lpExitTime, "lpKernelTime", lpKernelTime, "lpUserTime", lpUserTime);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, IsImmersiveProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess
-) {
-	BOOL ret;
-	ret = Old_IsImmersiveProcess(hProcess);
-	LOQ_bool("process", "p", "hProcess", hProcess);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-// REVIEW: 引数 lpFileName: 型 LPCTSTR は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(HMODULE, WINAPI, LoadLibraryEx, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ LPCTSTR lpFileName,
-	_Reserved_ HANDLE hFile,
-	_In_ DWORD dwFlags
-) {
-	HMODULE ret;
-	ret = Old_LoadLibraryEx(lpFileName, hFile, dwFlags);
-	LOQ_nonnull("process", "ppi", "lpFileName", lpFileName, "hFile", hFile, "dwFlags", dwFlags);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Authorization
-HOOKDEF(BOOL, WINAPI, OpenProcessTokenW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE ProcessHandle,
-	_In_ DWORD DesiredAccess,
-	_Out_ PHANDLE TokenHandle
-) {
-	BOOL ret;
-	ret = Old_OpenProcessTokenW(ProcessHandle, DesiredAccess, TokenHandle);
-	LOQ_bool("process", "piP", "ProcessHandle", ProcessHandle, "DesiredAccess", DesiredAccess, "TokenHandle", TokenHandle);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(HANDLE, WINAPI, OpenProcessW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ DWORD dwDesiredAccess,
-	_In_ BOOL bInheritHandle,
-	_In_ DWORD dwProcessId
-) {
-	HANDLE ret;
-	ret = Old_OpenProcessW(dwDesiredAccess, bInheritHandle, dwProcessId);
-	LOQ_handle("process", "iii", "dwDesiredAccess", dwDesiredAccess, "bInheritHandle", bInheritHandle, "dwProcessId", dwProcessId);
-	return ret;
-}
-
 // -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, ExitProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ UINT uExitCode
@@ -1752,16 +1592,6 @@ HOOKDEF(DWORD, WINAPI, GetCurrentProcessId, // 呼出規約は WINAPI 仮定(soc
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(HANDLE, WINAPI, GetCurrentThread, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	void
-) {
-	HANDLE ret;
-	ret = Old_GetCurrentThread();
-	LOQ_handle("process", "");
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetCurrentThreadId, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -1769,17 +1599,6 @@ HOOKDEF(DWORD, WINAPI, GetCurrentThreadId, // 呼出規約は WINAPI 仮定(sock
 	DWORD ret;
 	ret = Old_GetCurrentThreadId();
 	LOQ_nonzero("process", "");
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, GetExitCodeProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_Out_ LPDWORD lpExitCode
-) {
-	BOOL ret;
-	ret = Old_GetExitCodeProcess(hProcess, lpExitCode);
-	LOQ_bool("process", "pI", "hProcess", hProcess, "lpExitCode", lpExitCode);
 	return ret;
 }
 
@@ -1793,16 +1612,6 @@ HOOKDEF(DWORD, WINAPI, GetModuleFileNameW, // 呼出規約は WINAPI 仮定(sock
 	DWORD ret;
 	ret = Old_GetModuleFileNameW(hModule, lpFilename, nSize);
 	LOQ_nonzero("process", "pFi", "hModule", hModule, "lpFilename", lpFilename, "nSize", nSize);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Dynamic-Link Libraries (DLLs)
-HOOKDEF(HMODULE, WINAPI, GetModuleHandleA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ LPCSTR lpModuleName
-) {
-	HMODULE ret;
-	ret = Old_GetModuleHandleA(lpModuleName);
-	LOQ_nonnull("process", "f", "lpModuleName", lpModuleName);
 	return ret;
 }
 
@@ -1850,20 +1659,6 @@ HOOKDEF(HANDLE, WINAPI, GetProcessHeap, // 呼出規約は WINAPI 仮定(socket/
 }
 
 // -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(BOOL, WINAPI, GetProcessTimes, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_Out_ LPFILETIME lpCreationTime,
-	_Out_ LPFILETIME lpExitTime,
-	_Out_ LPFILETIME lpKernelTime,
-	_Out_ LPFILETIME lpUserTime
-) {
-	BOOL ret;
-	ret = Old_GetProcessTimes(hProcess, lpCreationTime, lpExitTime, lpKernelTime, lpUserTime);
-	LOQ_bool("process", "pPPPP", "hProcess", hProcess, "lpCreationTime", lpCreationTime, "lpExitTime", lpExitTime, "lpKernelTime", lpKernelTime, "lpUserTime", lpUserTime);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
 HOOKDEF(VOID, WINAPI, GetStartupInfoW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Out_ LPSTARTUPINFOW lpStartupInfo
 ) {
@@ -1882,30 +1677,6 @@ HOOKDEF(BOOL, WINAPI, IsProcessorFeaturePresent, // 呼出規約は WINAPI 仮�
 	BOOL ret;
 	ret = Old_IsProcessorFeaturePresent(ProcessorFeature);
 	LOQ_bool("process", "i", "ProcessorFeature", ProcessorFeature);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Processes
-HOOKDEF(HANDLE, WINAPI, OpenProcess, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ DWORD dwDesiredAccess,
-	_In_ BOOL bInheritHandle,
-	_In_ DWORD dwProcessId
-) {
-	HANDLE ret;
-	ret = Old_OpenProcess(dwDesiredAccess, bInheritHandle, dwProcessId);
-	LOQ_handle("process", "iii", "dwDesiredAccess", dwDesiredAccess, "bInheritHandle", bInheritHandle, "dwProcessId", dwProcessId);
-	return ret;
-}
-
-// -> hook_process.c に追加 | category="process" | winapi:Authorization
-HOOKDEF(BOOL, WINAPI, OpenProcessToken, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE ProcessHandle,
-	_In_ DWORD DesiredAccess,
-	_Out_ PHANDLE TokenHandle
-) {
-	BOOL ret;
-	ret = Old_OpenProcessToken(ProcessHandle, DesiredAccess, TokenHandle);
-	LOQ_bool("process", "piP", "ProcessHandle", ProcessHandle, "DesiredAccess", DesiredAccess, "TokenHandle", TokenHandle);
 	return ret;
 }
 

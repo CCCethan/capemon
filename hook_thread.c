@@ -1039,30 +1039,3 @@ HOOKDEF(NTSTATUS, WINAPI, SetThreadDescription,
 	LOQ_ntstatus("threading", "pu", "ThreadHandle", hThread, "ThreadDescription", lpThreadDescription);
 	return ret;
 }
-
-/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
-// -> hook_thread.c に追加 | category="threading" | winapi:Error Handling
-HOOKDEF(BOOL, WINAPI, SetThreadErrorMode, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ DWORD dwNewMode,
-	_Out_ LPDWORD lpOldMode
-) {
-	BOOL ret;
-	ret = Old_SetThreadErrorMode(dwNewMode, lpOldMode);
-	LOQ_bool("threading", "iI", "dwNewMode", dwNewMode, "lpOldMode", lpOldMode);
-	return ret;
-}
-
-// -> hook_thread.c に追加 | category="threading" | winapi:Authorization
-HOOKDEF(BOOL, WINAPI, SetThreadToken, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ PHANDLE Thread,
-	_In_opt_ HANDLE Token
-) {
-	BOOL ret;
-	ret = Old_SetThreadToken(Thread, Token);
-	LOQ_bool("threading", "Pp", "Thread", Thread, "Token", Token);
-	return ret;
-}
-
-/* >>> restored from hookdb <<< */
-/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 END <<< */
-
