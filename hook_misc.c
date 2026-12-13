@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_127_physical_memory_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_140_processor_id_checker_rewrites_2 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2033,22 +2033,6 @@ HOOKDEF(BOOL, WINAPI, CreatePipe, // 呼出規約は WINAPI 仮定(socket/native
 	//       bInheritHandle(子プロセスへ継承するか)が読めるのが要点。
 	//       ※ 容量候補として出た Size(=1024) はパイプのバッファサイズで構造体長ではない。
 	LOQ_bool("misc", "PPbi", "hReadPipe", hReadPipe, "hWritePipe", hWritePipe, "lpPipeAttributes", sizeof(SECURITY_ATTRIBUTES), lpPipeAttributes, "nSize", nSize);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
-HOOKDEF(BOOL, WINAPI, DuplicateHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hSourceProcessHandle,
-	_In_ HANDLE hSourceHandle,
-	_In_ HANDLE hTargetProcessHandle,
-	_Out_ LPHANDLE lpTargetHandle,
-	_In_ DWORD dwDesiredAccess,
-	_In_ BOOL bInheritHandle,
-	_In_ DWORD dwOptions
-) {
-	BOOL ret;
-	ret = Old_DuplicateHandle(hSourceProcessHandle, hSourceHandle, hTargetProcessHandle, lpTargetHandle, dwDesiredAccess, bInheritHandle, dwOptions);
-	LOQ_bool("misc", "pppPiii", "hSourceProcessHandle", hSourceProcessHandle, "hSourceHandle", hSourceHandle, "hTargetProcessHandle", hTargetProcessHandle, "lpTargetHandle", lpTargetHandle, "dwDesiredAccess", dwDesiredAccess, "bInheritHandle", bInheritHandle, "dwOptions", dwOptions);
 	return ret;
 }
 
@@ -2499,6 +2483,18 @@ HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW, // 呼出規約は WINAPI 仮定(
 	return ret;
 }
 
+// -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
+HOOKDEF(BOOL, WINAPI, SetHandleInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hObject,
+	_In_ DWORD dwMask,
+	_In_ DWORD dwFlags
+) {
+	BOOL ret;
+	ret = Old_SetHandleInformation(hObject, dwMask, dwFlags);
+	LOQ_bool("misc", "pii", "hObject", hObject, "dwMask", dwMask, "dwFlags", dwFlags);
+	return ret;
+}
+
 // -> hook_misc.c に追加 | category="misc" | winapi:Error Handling
 HOOKDEF(void, WINAPI, SetLastError, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ DWORD dwErrCode
@@ -2534,5 +2530,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_127_physical_memory_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_140_processor_id_checker_rewrites_2 END <<< */
 

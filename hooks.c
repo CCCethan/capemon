@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_127_physical_memory_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_140_processor_id_checker_rewrites_2 BEGIN <<< */
 HOOK(kernel32, AreFileApisANSI),
 HOOK(kernelbase, AreFileApisANSI),
 HOOK(kernel32, CloseHandle),
@@ -833,8 +833,6 @@ HOOK(kernel32, CreatePipe),
 HOOK(kernelbase, CreatePipe),
 HOOK(kernel32, DeleteCriticalSection),
 HOOK(kernelbase, DeleteCriticalSection),
-HOOK(kernel32, DuplicateHandle),
-HOOK(kernelbase, DuplicateHandle),
 HOOK(kernel32, EnterCriticalSection),
 HOOK(kernelbase, EnterCriticalSection),
 HOOK(kernel32, EnumSystemLocalesEx),
@@ -873,10 +871,6 @@ HOOK(kernel32, GetDateFormatW),
 HOOK(kernelbase, GetDateFormatW),
 HOOK(kernel32, GetEnvironmentStringsW),
 HOOK(kernelbase, GetEnvironmentStringsW),
-HOOK(kernel32, GetExitCodeProcess),
-HOOK(kernelbase, GetExitCodeProcess),
-HOOK(kernel32, GetFileAttributesExW),
-HOOK(kernelbase, GetFileAttributesExW),
 HOOK(kernel32, GetFileSizeEx),
 HOOK(kernelbase, GetFileSizeEx),
 HOOK(kernel32, GetFileType),
@@ -961,6 +955,8 @@ HOOK(kernel32, SetEnvironmentVariableW),
 HOOK(kernelbase, SetEnvironmentVariableW),
 HOOK(kernel32, SetFilePointerEx),
 HOOK(kernelbase, SetFilePointerEx),
+HOOK(kernel32, SetHandleInformation),
+HOOK(kernelbase, SetHandleInformation),
 HOOK(kernel32, SetLastError),
 HOOK(kernelbase, SetLastError),
 HOOK(kernel32, SetStdHandle),
@@ -986,7 +982,7 @@ HOOK(kernel32, WaitForSingleObject),
 HOOK(kernelbase, WaitForSingleObject),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_127_physical_memory_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_140_processor_id_checker_rewrites_2 END <<< */
 };
 
 hook_t native_hooks[] = {
