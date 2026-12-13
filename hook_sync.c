@@ -178,7 +178,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtQueryInformationAtom,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_235_wmi_system_model_checker_rewrites_5 BEGIN <<< */
 // -> hook_sync.c に追加 | category="sync" | winapi:Synchronization
 HOOKDEF(void, WINAPI, DeleteCriticalSection, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -240,5 +240,5 @@ HOOKDEF(DWORD, WINAPI, WaitForSingleObject, // 呼出規約は WINAPI 仮定(soc
 	LOQ_nonzero("sync", "pi", "hHandle", hHandle, "dwMilliseconds", dwMilliseconds);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_235_wmi_system_model_checker_rewrites_5 END <<< */
 
