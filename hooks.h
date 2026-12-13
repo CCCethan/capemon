@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_127_physical_memory_checker_rewrites_9 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -3973,6 +3973,15 @@ HOOKDEF(BOOL, WINAPI, CreatePipe,
 );
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
+);
+HOOKDEF(BOOL, WINAPI, DuplicateHandle,
+	_In_ HANDLE hSourceProcessHandle,
+	_In_ HANDLE hSourceHandle,
+	_In_ HANDLE hTargetProcessHandle,
+	_Out_ LPHANDLE lpTargetHandle,
+	_In_ DWORD dwDesiredAccess,
+	_In_ BOOL bInheritHandle,
+	_In_ DWORD dwOptions
 );
 HOOKDEF(void, WINAPI, EnterCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -4047,6 +4056,15 @@ HOOKDEF(int, WINAPI, GetDateFormatW,
 );
 HOOKDEF(LPWSTR, WINAPI, GetEnvironmentStringsW,
 	void
+);
+HOOKDEF(BOOL, WINAPI, GetExitCodeProcess,
+	_In_ HANDLE hProcess,
+	_Out_ LPDWORD lpExitCode
+);
+HOOKDEF(BOOL, WINAPI, GetFileAttributesExW,
+	_In_ LPCWSTR lpFileName,
+	_In_ GET_FILEEX_INFO_LEVELS fInfoLevelId,
+	_Out_ LPVOID lpFileInformation
 );
 HOOKDEF(BOOL, WINAPI, GetFileSizeEx,
 	_In_ HANDLE hFile,
@@ -4251,11 +4269,6 @@ HOOKDEF(BOOL, WINAPI, SetFilePointerEx,
 	_Out_opt_ PLARGE_INTEGER lpNewFilePointer,
 	_In_ DWORD dwMoveMethod
 );
-HOOKDEF(BOOL, WINAPI, SetHandleInformation,
-	_In_ HANDLE hObject,
-	_In_ DWORD dwMask,
-	_In_ DWORD dwFlags
-);
 HOOKDEF(void, WINAPI, SetLastError,
 	_In_ DWORD dwErrCode
 );
@@ -4307,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_127_physical_memory_checker_rewrites_9 END <<< */
 
