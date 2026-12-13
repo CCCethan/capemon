@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_10 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_9 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -4251,11 +4251,6 @@ HOOKDEF(BOOL, WINAPI, SetFilePointerEx,
 	_Out_opt_ PLARGE_INTEGER lpNewFilePointer,
 	_In_ DWORD dwMoveMethod
 );
-HOOKDEF(BOOL, WINAPI, SetHandleInformation,
-	_In_ HANDLE hObject,
-	_In_ DWORD dwMask,
-	_In_ DWORD dwFlags
-);
 HOOKDEF(void, WINAPI, SetLastError,
 	_In_ DWORD dwErrCode
 );
@@ -4307,5 +4302,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_204_virtualbox_mac_checker_rewrites_10 END <<< */
+/* >>> AUTOHOOK_pa_alk_227_wallpaper_setting_checker_rewrites_9 END <<< */
 
