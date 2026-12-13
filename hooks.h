@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_103_memory_instance_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_8 BEGIN <<< */
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -3995,6 +3995,9 @@ HOOKDEF(BOOL, WINAPI, FindClose,
 );
 HOOKDEF(BOOL, WINAPI, FlushFileBuffers,
 	_In_ HANDLE hFile
+);
+HOOKDEF(SECURITY_STATUS, WINAPI, FreeContextBuffer,
+	_In_ PVOID pvContextBuffer
 );
 HOOKDEF(BOOL, WINAPI, FreeEnvironmentStringsW,
 	_In_ LPWSTR lpszEnvironmentBlock
@@ -4263,6 +4266,12 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle,
 HOOKDEF(VOID, WINAPI, Sleep,
 	_In_ DWORD dwMilliseconds
 );
+HOOKDEF(NTSTATUS, WINAPI, SpUserModeInitialize,
+	_In_ ULONG LsaVersion,
+	_Out_ PULONG PackageVersion,
+	_Out_ PVOID* ppTables,
+	_Out_ PULONG pcTables
+);
 HOOKDEF(BOOL, WINAPI, TerminateProcess,
 	_In_ HANDLE hProcess,
 	_In_ UINT uExitCode
@@ -4298,5 +4307,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_103_memory_instance_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_8 END <<< */
 
