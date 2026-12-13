@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_235_wmi_system_model_checker_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
 HOOKDEF(BOOL, WINAPI, CloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE hObject
@@ -2483,18 +2483,6 @@ HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW, // 呼出規約は WINAPI 仮定(
 	return ret;
 }
 
-// -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
-HOOKDEF(BOOL, WINAPI, SetHandleInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hObject,
-	_In_ DWORD dwMask,
-	_In_ DWORD dwFlags
-) {
-	BOOL ret;
-	ret = Old_SetHandleInformation(hObject, dwMask, dwFlags);
-	LOQ_bool("misc", "pii", "hObject", hObject, "dwMask", dwMask, "dwFlags", dwFlags);
-	return ret;
-}
-
 // -> hook_misc.c に追加 | category="misc" | winapi:Error Handling
 HOOKDEF(void, WINAPI, SetLastError, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ DWORD dwErrCode
@@ -2530,5 +2518,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_235_wmi_system_model_checker_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 END <<< */
 
