@@ -3930,7 +3930,13 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 BEGIN <<< */
+HOOKDEF(HANDLE, WINAPI, CreateEventW,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpEventAttributes,
+	_In_ BOOL bManualReset,
+	_In_ BOOL bInitialState,
+	_In_opt_ LPCWSTR lpName
+);
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 	void
 );
@@ -3964,12 +3970,6 @@ HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ DWORD dwCreationDisposition,
 	_In_ DWORD dwFlagsAndAttributes,
 	_In_opt_ HANDLE hTemplateFile
-);
-HOOKDEF(BOOL, WINAPI, CreatePipe,
-	_Out_ PHANDLE hReadPipe,
-	_Out_ PHANDLE hWritePipe,
-	_In_opt_ LPSECURITY_ATTRIBUTES lpPipeAttributes,
-	_In_ DWORD nSize
 );
 HOOKDEF(void, WINAPI, DeleteCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
@@ -4245,6 +4245,9 @@ HOOKDEF(BOOL, WINAPI, SetEnvironmentVariableW,
 	_In_ LPCWSTR lpName,
 	_In_opt_ LPCWSTR lpValue
 );
+HOOKDEF(BOOL, WINAPI, SetEvent,
+	_In_ HANDLE hEvent
+);
 HOOKDEF(BOOL, WINAPI, SetFilePointerEx,
 	_In_ HANDLE hFile,
 	_In_ LARGE_INTEGER liDistanceToMove,
@@ -4302,5 +4305,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_004_baseboard_info_checker_rewrites_8 END <<< */
+/* >>> AUTOHOOK_pa_alk_156_sleep_accuracy_checker_rewrites_10 END <<< */
 
