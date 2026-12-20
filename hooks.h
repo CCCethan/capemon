@@ -3930,10 +3930,10 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
-	_Out_ AppPolicyProcessTerminationMethod *policy
+	_Out_ int *policy
 );
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -3941,6 +3941,14 @@ HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 HOOKDEF(DWORD, WINAPI, GetTempPath2W,
 	_In_ DWORD BufferLength,
 	_Out_ LPWSTR Buffer
+);
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList,
+	_In_ HDEVINFO DeviceInfoSet
+);
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo,
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
 );
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle,
 	_In_ HINTERNET hInternet
@@ -3990,15 +3998,6 @@ HOOKDEF(void, WINAPI, DeleteCriticalSection,
 );
 HOOKDEF(void, WINAPI, EnterCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
-);
-HOOKDEF(BOOL, WINAPI, EnumPrintersW,
-	_In_ DWORD Flags,
-	_In_ LPWSTR Name,
-	_In_ DWORD Level,
-	_Out_ LPBYTE pPrinterEnum,
-	_In_ DWORD cbBuf,
-	_Out_ LPDWORD pcbNeeded,
-	_Out_ LPDWORD pcReturned
 );
 HOOKDEF(BOOL, WINAPI, EnumSystemLocalesEx,
 	_In_ LOCALE_ENUMPROCEX lpLocaleEnumProcEx,
@@ -4321,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker END <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 END <<< */
 

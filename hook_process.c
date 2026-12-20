@@ -1540,17 +1540,18 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:n/a
-// REVIEW: 戻り型 LONG の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 *policy: 型 AppPolicyProcessTerminationMethod を i(int32)で仮記録。要確認
+// FIX(reverify build1): Learn 由来。enum AppPolicyProcessTerminationMethod は capemon で未定義 -> int* に置換。
+//   引数名の解析誤り(*policy)を直し、呼び出しはポインタのまま渡す。戻り値は ERROR_SUCCESS(0)=成功 -> LOQ_zero。
+//   出力値は成功時のみ読む(NULL/失敗時は -1)。
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HANDLE processToken,
-	_Out_ AppPolicyProcessTerminationMethod *policy
+	_Out_ int *policy
 ) {
 	LONG ret;
-	ret = Old_AppPolicyGetProcessTerminationMethod(processToken, *policy);
-	LOQ_nonzero("process", "pi", "processToken", processToken, "*policy", *policy);
+	ret = Old_AppPolicyGetProcessTerminationMethod(processToken, policy);
+	LOQ_zero("process", "pi", "processToken", processToken, "policy", (ret == 0 && policy) ? *policy : -1);
 	return ret;
 }
 
@@ -1755,5 +1756,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker END <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 END <<< */
 
