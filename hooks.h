@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ AppPolicyProcessTerminationMethod *policy
@@ -4321,5 +4321,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
+/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker END <<< */
 
