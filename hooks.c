@@ -818,14 +818,16 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_052_disk_identifier_checker_rewrites_8_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug BEGIN <<< */
 HOOK(kernel.appcore, AppPolicyGetProcessTerminationMethod),
+HOOK(wevtapi, EvtClose),
+HOOK(wevtapi, EvtNext),
+HOOK(wevtapi, EvtQuery),
+HOOK(wevtapi, EvtRender),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
 HOOK(kernel32, GetTempPath2W),
 HOOK(kernelbase, GetTempPath2W),
-HOOK(setupapi, SetupDiDestroyDeviceInfoList),
-HOOK(setupapi, SetupDiEnumDeviceInfo),
 HOOK(winhttp, WinHttpCloseHandle),
 HOOK(winhttp, WinHttpCrackUrl),
 HOOK(kernel32, AreFileApisANSI),
@@ -850,6 +852,10 @@ HOOK(kernel32, ExitProcess),
 HOOK(kernelbase, ExitProcess),
 HOOK(kernel32, FindClose),
 HOOK(kernelbase, FindClose),
+HOOK(kernel32, FindFirstFileA),
+HOOK(kernelbase, FindFirstFileA),
+HOOK(kernel32, FindNextFileA),
+HOOK(kernelbase, FindNextFileA),
 HOOK(kernel32, FlushFileBuffers),
 HOOK(kernelbase, FlushFileBuffers),
 HOOK(secur32, FreeContextBuffer),
@@ -878,6 +884,8 @@ HOOK(kernel32, GetDateFormatW),
 HOOK(kernelbase, GetDateFormatW),
 HOOK(kernel32, GetEnvironmentStringsW),
 HOOK(kernelbase, GetEnvironmentStringsW),
+HOOK(kernel32, GetFileAttributesA),
+HOOK(kernelbase, GetFileAttributesA),
 HOOK(kernel32, GetFileSizeEx),
 HOOK(kernelbase, GetFileSizeEx),
 HOOK(kernel32, GetFileType),
@@ -985,7 +993,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_052_disk_identifier_checker_rewrites_8_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug END <<< */
 };
 
 hook_t native_hooks[] = {
