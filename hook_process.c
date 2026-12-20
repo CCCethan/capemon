@@ -1540,7 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_8 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:n/a
 // FIX(reverify): Learn 由来。enum AppPolicyProcessTerminationMethod は capemon で未定義 -> int* に置換。
 //   引数名の解析誤り(*policy)を直し、呼び出しはポインタのまま渡す。戻り値は ERROR_SUCCESS(0)=成功 -> LOQ_zero。
@@ -1756,5 +1756,19 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_8 END <<< */
+
+// -> hook_process.c に追加 | category="process" | winapi:Processes
+HOOKDEF(BOOL, WINAPI, WTSEnumerateProcessesA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HANDLE hServer,
+	_In_ DWORD Reserved,
+	_In_ DWORD Version,
+	_Out_ PVOID* ppProcessInfo, // PWTS_PROCESS_INFOA*
+	_Out_ DWORD* pCount
+) {
+	BOOL ret;
+	ret = Old_WTSEnumerateProcessesA(hServer, Reserved, Version, ppProcessInfo, pCount);
+	LOQ_bool("process", "piiPI", "hServer", hServer, "Reserved", Reserved, "Version", Version, "ppProcessInfo", ppProcessInfo, "pCount", pCount);
+	return ret;
+}
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
 
