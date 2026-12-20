@@ -3930,17 +3930,217 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_097_mac_address_checker_04_rewrites_4 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_104_memory_pattern_checker_rewrites_8_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ AppPolicyProcessTerminationMethod *policy
 );
+HOOKDEF(HANDLE, WINAPI, CreateFileMappingA,
+	_In_ HANDLE hFile,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpAttributes,
+	_In_ DWORD flProtect,
+	_In_ DWORD dwMaximumSizeHigh,
+	_In_ DWORD dwMaximumSizeLow,
+	_In_opt_ LPCSTR lpName
+);
+HOOKDEF(BOOL, WINAPI, EnumProcessModules,
+	_In_ HANDLE hProcess,
+	_Out_ HMODULE* lphModule,
+	_In_ DWORD cb,
+	_Out_ LPDWORD lpcbNeeded
+);
+HOOKDEF(HRSRC, WINAPI, FindResourceA,
+	_In_opt_ HMODULE hModule,
+	_In_ LPCSTR lpName,
+	_In_ LPCSTR lpType
+);
+HOOKDEF(BOOL, WINAPI, GetCachedSigningLevel,
+	_In_ HANDLE File,
+	[Out] PULONG Flags,
+	[Out] PULONG SigningLevel,
+	 [Out,
+	optional] PUCHAR Thumbprint,
+	 [In,
+	 Out,
+	optional] PULONG ThumbprintSize,
+	 [Out,
+	optional] PULONG ThumbprintAlgorithm
+);
+HOOKDEF(DWORD64, WINAPI, GetEnabledXStateFeatures,
+	void
+);
+HOOKDEF(BOOL, WINAPI, GetFileVersionInfoA,
+	_In_ LPCSTR lptstrFilename,
+	(n/a) DWORD dwHandle,
+	_In_ DWORD dwLen,
+	_Out_ LPVOID lpData*/
+);
+HOOKDEF(BOOL, WINAPI, GetFileVersionInfoExW,
+	_In_ DWORD dwFlags,
+	_In_ LPCWSTR lpwstrFilename,
+	DWORD dwHandle,
+	_In_ DWORD dwLen,
+	_Out_ LPVOID lpData
+);
+HOOKDEF(DWORD, WINAPI, GetFileVersionInfoSizeA,
+	_In_ LPCSTR lptstrFilename,
+	_Out_opt_ LPDWORD lpdwHandle
+);
+HOOKDEF(DWORD, WINAPI, GetFileVersionInfoSizeExW,
+	_In_ DWORD dwFlags,
+	_In_ LPCWSTR lpwstrFilename,
+	_Out_opt_ LPDWORD lpdwHandle
+);
+HOOKDEF(DWORD, WINAPI, GetLongPathNameA,
+	_In_ LPCSTR lpszShortPath,
+	_Out_ LPSTR lpszLongPath,
+	_In_ DWORD cchBuffer
+);
+HOOKDEF(DWORD, WINAPI, GetLongPathNameW,
+	_In_ LPCWSTR lpszShortPath,
+	_Out_ LPWSTR lpszLongPath,
+	_In_ DWORD cchBuffer
+);
+HOOKDEF(DWORD, WINAPI, GetModuleFileNameExW,
+	_In_ HANDLE hProcess,
+	_In_opt_ HMODULE hModule,
+	_Out_ LPWSTR lpFilename,
+	_In_ DWORD nSize
+);
+HOOKDEF(BOOL, WINAPI, GetProcessMemoryInfo,
+	_In_ HANDLE Process,
+	_Out_ PPROCESS_MEMORY_COUNTERS ppsmemCounters,
+	_In_ DWORD cb
+);
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
+);
+HOOKDEF(UINT, WINAPI, GetTempFileNameA,
+	_In_ LPCSTR lpPathName,
+	_In_ LPCSTR lpPrefixString,
+	_In_ UINT uUnique,
+	_Out_ LPSTR lpTempFileName
 );
 HOOKDEF(DWORD, WINAPI, GetTempPath2W,
 	_In_ DWORD BufferLength,
 	_Out_ LPWSTR Buffer
+);
+HOOKDEF(BOOL, WINAPI, GetThreadContext,
+	_In_ HANDLE hThread,
+	_Inout_ LPCONTEXT lpContext
+);
+HOOKDEF(BOOL, WINAPI, GetThreadSelectorEntry,
+	_In_ HANDLE hThread,
+	_In_ DWORD dwSelector,
+	_Out_ LPLDT_ENTRY lpSelectorEntry
+);
+HOOKDEF(BOOL, WINAPI, GetThreadTimes,
+	_In_ HANDLE hThread,
+	_Out_ LPFILETIME lpCreationTime,
+	_Out_ LPFILETIME lpExitTime,
+	_Out_ LPFILETIME lpKernelTime,
+	_Out_ LPFILETIME lpUserTime
+);
+HOOKDEF(BOOL, WINAPI, InitializeContext,
+	_Out_opt_ PVOID Buffer,
+	_In_ DWORD ContextFlags,
+	_Out_opt_ PCONTEXT *Context,
+	_Inout_ PDWORD ContextLength
+);
+HOOKDEF(BOOL, WINAPI, IsWow64Process2,
+	_In_ HANDLE hProcess,
+	_Out_ USHORT *pProcessMachine,
+	_Out_opt_ USHORT *pNativeMachine
+);
+HOOKDEF(BOOL, WINAPI, MiniDumpWriteDump,
+	_In_ HANDLE hProcess,
+	_In_ DWORD ProcessId,
+	_In_ HANDLE hFile,
+	_In_ MINIDUMP_TYPE DumpType,
+	_In_ PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam,
+	_In_ PMINIDUMP_USER_STREAM_INFORMATION UserStreamParam,
+	_In_ PMINIDUMP_CALLBACK_INFORMATION CallbackParam
+);
+HOOKDEF(BOOL, WINAPI, Module32First,
+	_In_ HANDLE hSnapshot,
+	_Inout_ LPMODULEENTRY32 lpme
+);
+HOOKDEF(BOOL, WINAPI, Module32Next,
+	_In_ HANDLE hSnapshot,
+	_Out_ LPMODULEENTRY32 lpme
+);
+HOOKDEF(__kernel_entry NTSTATUS, WINAPI, NtQueryObject,
+	_In_opt_ HANDLE Handle,
+	_In_ OBJECT_INFORMATION_CLASS ObjectInformationClass,
+	_Out_opt_ PVOID ObjectInformation,
+	_In_ ULONG ObjectInformationLength,
+	_Out_opt_ PULONG ReturnLength
+);
+HOOKDEF(HANDLE, WINAPI, OpenThread,
+	_In_ DWORD dwDesiredAccess,
+	_In_ BOOL bInheritHandle,
+	_In_ DWORD dwThreadId
+);
+HOOKDEF(DWORD, WINAPI, QueryDosDeviceW,
+	_In_opt_ LPCWSTR lpDeviceName,
+	_Out_ LPWSTR lpTargetPath,
+	_In_ DWORD ucchMax
+);
+HOOKDEF(BOOL, WINAPI, SetCachedSigningLevel,
+	_In_ PHANDLE SourceFiles,
+	_In_ ULONG SourceFileCount,
+	_In_ ULONG Flags,
+	_In_opt_ HANDLE TargetFile
+);
+HOOKDEF(BOOL, WINAPI, StackWalk64,
+	_In_ DWORD MachineType,
+	_In_ HANDLE hProcess,
+	_In_ HANDLE hThread,
+	_Inout_ LPSTACKFRAME64 StackFrame,
+	_Inout_ PVOID ContextRecord,
+	_In_opt_ PREAD_PROCESS_MEMORY_ROUTINE64 ReadMemoryRoutine,
+	_In_opt_ PFUNCTION_TABLE_ACCESS_ROUTINE64 FunctionTableAccessRoutine,
+	_In_opt_ PGET_MODULE_BASE_ROUTINE64 GetModuleBaseRoutine,
+	_In_opt_ PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress
+);
+HOOKDEF(BOOL, WINAPI, SymCleanup,
+	_In_ HANDLE hProcess
+);
+HOOKDEF(PVOID, WINAPI, SymFunctionTableAccess64AccessRoutines,
+	_In_ HANDLE hProcess,
+	_In_ DWORD64 AddrBase,
+	_In_opt_ PREAD_PROCESS_MEMORY_ROUTINE64 ReadMemoryRoutine,
+	_In_opt_ PGET_MODULE_BASE_ROUTINE64 GetModuleBaseRoutine
+);
+HOOKDEF(BOOL, WINAPI, SymInitialize,
+	_In_ HANDLE hProcess,
+	_In_opt_ PCSTR UserSearchPath,
+	_In_ BOOL fInvadeProcess
+);
+HOOKDEF(BOOL, WINAPI, SymRegisterFunctionEntryCallback64,
+	_In_ HANDLE hProcess,
+	_In_ PSYMBOL_FUNCENTRY_CALLBACK64 CallbackFunction,
+	_In_ ULONG64 UserContext
+);
+HOOKDEF(BOOL, WINAPI, Thread32First,
+	_In_ HANDLE hSnapshot,
+	_Inout_ LPTHREADENTRY32 lpteCopyright
+);
+HOOKDEF(BOOL, WINAPI, Thread32Next,
+	_In_ HANDLE hSnapshot,
+	_Out_ LPTHREADENTRY32 lpteCopyright
+);
+HOOKDEF(BOOL, WINAPI, VerQueryValueA,
+	_In_ LPCVOID pBlock,
+	_In_ LPCSTR lpSubBlock,
+	_Out_ LPVOID *lplpBuffer,
+	_Out_ PUINT puLen
+);
+HOOKDEF(BOOL, WINAPI, VerQueryValueW,
+	_In_ LPCVOID pBlock,
+	_In_ LPCWSTR lpSubBlock,
+	_Out_ LPVOID *lplpBuffer,
+	_Out_ PUINT puLen
 );
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle,
 	_In_ HINTERNET hInternet
@@ -3975,6 +4175,15 @@ HOOKDEF(int, WINAPI, CompareStringW,
 	_In_ int cchCount1,
 	_In_ LPCWSTR lpString2,
 	_In_ int cchCount2
+);
+HOOKDEF(HANDLE, WINAPI, CreateFileA,
+	_In_ LPCSTR lpFileName,
+	_In_ DWORD dwDesiredAccess,
+	_In_ DWORD dwShareMode,
+	_In_opt_ LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+	_In_ DWORD dwCreationDisposition,
+	_In_ DWORD dwFlagsAndAttributes,
+	_In_opt_ HANDLE hTemplateFile
 );
 HOOKDEF(HANDLE, WINAPI, CreateFileW,
 	_In_ LPCWSTR lpFileName,
@@ -4104,6 +4313,20 @@ HOOKDEF(FARPROC, WINAPI, GetProcAddress,
 HOOKDEF(HANDLE, WINAPI, GetProcessHeap,
 	void
 );
+HOOKDEF(BOOL, WINAPI, GetProcessTimes,
+	_In_ HANDLE hProcess,
+	_Out_ LPFILETIME lpCreationTime,
+	_Out_ LPFILETIME lpExitTime,
+	_Out_ LPFILETIME lpKernelTime,
+	_Out_ LPFILETIME lpUserTime
+);
+HOOKDEF(PDWORD, WINAPI, GetSidSubAuthority,
+	_In_ PSID pSid,
+	_In_ DWORD nSubAuthority
+);
+HOOKDEF(PUCHAR, WINAPI, GetSidSubAuthorityCount,
+	_In_ PSID pSid
+);
 HOOKDEF(VOID, WINAPI, GetStartupInfoW,
 	_Out_ LPSTARTUPINFOW lpStartupInfo
 );
@@ -4115,6 +4338,10 @@ HOOKDEF(BOOL, WINAPI, GetStringTypeW,
 	_In_ LPCWSTR lpSrcStr,
 	_In_ int cchSrc,
 	_Out_ LPWORD lpCharType
+);
+HOOKDEF(DWORD, WINAPI, GetTempPathA,
+	_In_ DWORD nBufferLength,
+	_Out_ LPSTR lpBuffer
 );
 HOOKDEF(int, WINAPI, GetTimeFormatEx,
 	_In_opt_ LPCWSTR lpLocaleName,
@@ -4134,6 +4361,13 @@ HOOKDEF(int, WINAPI, GetTimeFormatW,
 );
 HOOKDEF(DWORD, WINAPI, GetTimeZoneInformation,
 	_Out_ LPTIME_ZONE_INFORMATION lpTimeZoneInformation
+);
+HOOKDEF(BOOL, WINAPI, GetTokenInformation,
+	_In_ HANDLE TokenHandle,
+	_In_ TOKEN_INFORMATION_CLASS TokenInformationClass,
+	_Out_opt_ LPVOID TokenInformation,
+	_In_ DWORD TokenInformationLength,
+	_Out_ PDWORD ReturnLength
 );
 HOOKDEF(int, WINAPI, GetUserDefaultLocaleName,
 	_Out_ LPWSTR lpLocaleName,
@@ -4213,6 +4447,18 @@ HOOKDEF(void, WINAPI, LeaveCriticalSection,
 HOOKDEF(LCID, WINAPI, LocaleNameToLCID,
 	_In_ LPCWSTR lpName,
 	_In_ DWORD dwFlags
+);
+HOOKDEF(LPVOID, WINAPI, MapViewOfFile,
+	_In_ HANDLE hFileMappingObject,
+	_In_ DWORD dwDesiredAccess,
+	_In_ DWORD dwFileOffsetHigh,
+	_In_ DWORD dwFileOffsetLow,
+	_In_ SIZE_T dwNumberOfBytesToMap
+);
+HOOKDEF(BOOL, WINAPI, OpenProcessToken,
+	_In_ HANDLE ProcessHandle,
+	_In_ DWORD DesiredAccess,
+	_Out_ PHANDLE TokenHandle
 );
 HOOKDEF(BOOL, WINAPI, QueryPerformanceCounter,
 	_Out_ LARGE_INTEGER* lpPerformanceCount
@@ -4298,6 +4544,9 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue,
 	_In_ DWORD dwTlsIndex,
 	_In_opt_ LPVOID lpTlsValue
 );
+HOOKDEF(BOOL, WINAPI, UnmapViewOfFile,
+	_In_ LPCVOID lpBaseAddress
+);
 HOOKDEF(BOOL, WINAPI, VirtualProtect,
 	_In_ LPVOID lpAddress,
 	_In_ SIZE_T dwSize,
@@ -4312,5 +4561,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_097_mac_address_checker_04_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_104_memory_pattern_checker_rewrites_8_debug END <<< */
 
