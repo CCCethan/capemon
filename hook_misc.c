@@ -2008,46 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_104_memory_pattern_checker_rewrites_8_debug BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 Flags: 型 [Out] PULONG を i(int32)で仮記録。要確認
-// REVIEW: 引数 SigningLevel: 型 [Out] PULONG を i(int32)で仮記録。要確認
-// REVIEW: 引数 [Out: 型  を i(int32)で仮記録。要確認
-// REVIEW: 引数 Thumbprint: 型 optional] PUCHAR を i(int32)で仮記録。要確認
-// REVIEW: 引数 [In: 型  を i(int32)で仮記録。要確認
-// REVIEW: 引数 Out: 型  を i(int32)で仮記録。要確認
-// REVIEW: 引数 ThumbprintSize: 型 optional] PULONG を i(int32)で仮記録。要確認
-// REVIEW: 引数 [Out: 型  を i(int32)で仮記録。要確認
-// REVIEW: 引数 ThumbprintAlgorithm: 型 optional] PULONG を i(int32)で仮記録。要確認
-HOOKDEF(BOOL, WINAPI, GetCachedSigningLevel, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE File,
-	[Out] PULONG Flags,
-	[Out] PULONG SigningLevel,
-	 [Out,
-	optional] PUCHAR Thumbprint,
-	 [In,
-	 Out,
-	optional] PULONG ThumbprintSize,
-	 [Out,
-	optional] PULONG ThumbprintAlgorithm
-) {
-	BOOL ret;
-	ret = Old_GetCachedSigningLevel(File, Flags, SigningLevel, [Out, Thumbprint, [In, Out, ThumbprintSize, [Out, ThumbprintAlgorithm);
-	LOQ_bool("misc", "piiiiiiiii", "File", File, "Flags", Flags, "SigningLevel", SigningLevel, "[Out", [Out, "Thumbprint", Thumbprint, "[In", [In, "Out", Out, "ThumbprintSize", ThumbprintSize, "[Out2", [Out, "ThumbprintAlgorithm", ThumbprintAlgorithm);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 DWORD64 の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(DWORD64, WINAPI, GetEnabledXStateFeatures, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	void
-) {
-	DWORD64 ret;
-	ret = Old_GetEnabledXStateFeatures();
-	LOQ_nonzero("misc", "");
-	return ret;
-}
-
+/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_5 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2057,175 +2018,6 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/na
 	DWORD ret;
 	ret = Old_GetTempPath2W(BufferLength, Buffer);
 	LOQ_nonzero("misc", "iu", "BufferLength", BufferLength, "Buffer", Buffer);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 Buffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, InitializeContext, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_opt_ PVOID Buffer,
-	_In_ DWORD ContextFlags,
-	_Out_opt_ PCONTEXT *Context,
-	_Inout_ PDWORD ContextLength
-) {
-	BOOL ret;
-	ret = Old_InitializeContext(Buffer, ContextFlags, *Context, ContextLength);
-	LOQ_bool("misc", "piPI", "Buffer", Buffer, "ContextFlags", ContextFlags, "*Context", *Context, "ContextLength", ContextLength);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 DumpType: 型 MINIDUMP_TYPE を i(int32)で仮記録。要確認
-// REVIEW: 引数 ExceptionParam: 型 PMINIDUMP_EXCEPTION_INFORMATION は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 UserStreamParam: 型 PMINIDUMP_USER_STREAM_INFORMATION は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 CallbackParam: 型 PMINIDUMP_CALLBACK_INFORMATION は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BOOL, WINAPI, MiniDumpWriteDump, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_In_ DWORD ProcessId,
-	_In_ HANDLE hFile,
-	_In_ MINIDUMP_TYPE DumpType,
-	_In_ PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam,
-	_In_ PMINIDUMP_USER_STREAM_INFORMATION UserStreamParam,
-	_In_ PMINIDUMP_CALLBACK_INFORMATION CallbackParam
-) {
-	BOOL ret;
-	ret = Old_MiniDumpWriteDump(hProcess, ProcessId, hFile, DumpType, ExceptionParam, UserStreamParam, CallbackParam);
-	LOQ_bool("misc", "pipippp", "hProcess", hProcess, "ProcessId", ProcessId, "hFile", hFile, "DumpType", DumpType, "ExceptionParam", ExceptionParam, "UserStreamParam", UserStreamParam, "CallbackParam", CallbackParam);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 __kernel_entry NTSTATUS の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 ObjectInformationClass: 型 OBJECT_INFORMATION_CLASS を i(int32)で仮記録。要確認
-// REVIEW: 引数 ObjectInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(__kernel_entry NTSTATUS, WINAPI, NtQueryObject, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ HANDLE Handle,
-	_In_ OBJECT_INFORMATION_CLASS ObjectInformationClass,
-	_Out_opt_ PVOID ObjectInformation,
-	_In_ ULONG ObjectInformationLength,
-	_Out_opt_ PULONG ReturnLength
-) {
-	__kernel_entry NTSTATUS ret;
-	ret = Old_NtQueryObject(Handle, ObjectInformationClass, ObjectInformation, ObjectInformationLength, ReturnLength);
-	LOQ_nonzero("misc", "pipiI", "Handle", Handle, "ObjectInformationClass", ObjectInformationClass, "ObjectInformation", ObjectInformation, "ObjectInformationLength", ObjectInformationLength, "ReturnLength", ReturnLength);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-HOOKDEF(BOOL, WINAPI, SetCachedSigningLevel, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PHANDLE SourceFiles,
-	_In_ ULONG SourceFileCount,
-	_In_ ULONG Flags,
-	_In_opt_ HANDLE TargetFile
-) {
-	BOOL ret;
-	ret = Old_SetCachedSigningLevel(SourceFiles, SourceFileCount, Flags, TargetFile);
-	LOQ_bool("misc", "Piip", "SourceFiles", SourceFiles, "SourceFileCount", SourceFileCount, "Flags", Flags, "TargetFile", TargetFile);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 ContextRecord: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-// REVIEW: 引数 ReadMemoryRoutine: 型 PREAD_PROCESS_MEMORY_ROUTINE64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 FunctionTableAccessRoutine: 型 PFUNCTION_TABLE_ACCESS_ROUTINE64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 GetModuleBaseRoutine: 型 PGET_MODULE_BASE_ROUTINE64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 TranslateAddress: 型 PTRANSLATE_ADDRESS_ROUTINE64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BOOL, WINAPI, StackWalk64, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ DWORD MachineType,
-	_In_ HANDLE hProcess,
-	_In_ HANDLE hThread,
-	_Inout_ LPSTACKFRAME64 StackFrame,
-	_Inout_ PVOID ContextRecord,
-	_In_opt_ PREAD_PROCESS_MEMORY_ROUTINE64 ReadMemoryRoutine,
-	_In_opt_ PFUNCTION_TABLE_ACCESS_ROUTINE64 FunctionTableAccessRoutine,
-	_In_opt_ PGET_MODULE_BASE_ROUTINE64 GetModuleBaseRoutine,
-	_In_opt_ PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress
-) {
-	BOOL ret;
-	ret = Old_StackWalk64(MachineType, hProcess, hThread, StackFrame, ContextRecord, ReadMemoryRoutine, FunctionTableAccessRoutine, GetModuleBaseRoutine, TranslateAddress);
-	LOQ_bool("misc", "ippPppppp", "MachineType", MachineType, "hProcess", hProcess, "hThread", hThread, "StackFrame", StackFrame, "ContextRecord", ContextRecord, "ReadMemoryRoutine", ReadMemoryRoutine, "FunctionTableAccessRoutine", FunctionTableAccessRoutine, "GetModuleBaseRoutine", GetModuleBaseRoutine, "TranslateAddress", TranslateAddress);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-HOOKDEF(BOOL, WINAPI, SymCleanup, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess
-) {
-	BOOL ret;
-	ret = Old_SymCleanup(hProcess);
-	LOQ_bool("misc", "p", "hProcess", hProcess);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 AddrBase: 型 DWORD64 を i(int32)で仮記録。要確認
-// REVIEW: 引数 ReadMemoryRoutine: 型 PREAD_PROCESS_MEMORY_ROUTINE64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 GetModuleBaseRoutine: 型 PGET_MODULE_BASE_ROUTINE64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(PVOID, WINAPI, SymFunctionTableAccess64AccessRoutines, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_In_ DWORD64 AddrBase,
-	_In_opt_ PREAD_PROCESS_MEMORY_ROUTINE64 ReadMemoryRoutine,
-	_In_opt_ PGET_MODULE_BASE_ROUTINE64 GetModuleBaseRoutine
-) {
-	PVOID ret;
-	ret = Old_SymFunctionTableAccess64AccessRoutines(hProcess, AddrBase, ReadMemoryRoutine, GetModuleBaseRoutine);
-	LOQ_nonnull("misc", "pipp", "hProcess", hProcess, "AddrBase", AddrBase, "ReadMemoryRoutine", ReadMemoryRoutine, "GetModuleBaseRoutine", GetModuleBaseRoutine);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-HOOKDEF(BOOL, WINAPI, SymInitialize, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_In_opt_ PCSTR UserSearchPath,
-	_In_ BOOL fInvadeProcess
-) {
-	BOOL ret;
-	ret = Old_SymInitialize(hProcess, UserSearchPath, fInvadeProcess);
-	LOQ_bool("misc", "pfi", "hProcess", hProcess, "UserSearchPath", UserSearchPath, "fInvadeProcess", fInvadeProcess);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 CallbackFunction: 型 PSYMBOL_FUNCENTRY_CALLBACK64 は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-// REVIEW: 引数 UserContext: 型 ULONG64 を i(int32)で仮記録。要確認
-HOOKDEF(BOOL, WINAPI, SymRegisterFunctionEntryCallback64, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE hProcess,
-	_In_ PSYMBOL_FUNCENTRY_CALLBACK64 CallbackFunction,
-	_In_ ULONG64 UserContext
-) {
-	BOOL ret;
-	ret = Old_SymRegisterFunctionEntryCallback64(hProcess, CallbackFunction, UserContext);
-	LOQ_bool("misc", "ppi", "hProcess", hProcess, "CallbackFunction", CallbackFunction, "UserContext", UserContext);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 pBlock: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-// REVIEW: 引数 *lplpBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, VerQueryValueA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ LPCVOID pBlock,
-	_In_ LPCSTR lpSubBlock,
-	_Out_ LPVOID *lplpBuffer,
-	_Out_ PUINT puLen
-) {
-	BOOL ret;
-	ret = Old_VerQueryValueA(pBlock, lpSubBlock, *lplpBuffer, puLen);
-	LOQ_bool("misc", "pspI", "pBlock", pBlock, "lpSubBlock", lpSubBlock, "*lplpBuffer", *lplpBuffer, "puLen", puLen);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 pBlock: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-// REVIEW: 引数 *lplpBuffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, VerQueryValueW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ LPCVOID pBlock,
-	_In_ LPCWSTR lpSubBlock,
-	_Out_ LPVOID *lplpBuffer,
-	_Out_ PUINT puLen
-) {
-	BOOL ret;
-	ret = Old_VerQueryValueW(pBlock, lpSubBlock, *lplpBuffer, puLen);
-	LOQ_bool("misc", "pupI", "pBlock", pBlock, "lpSubBlock", lpSubBlock, "*lplpBuffer", *lplpBuffer, "puLen", puLen);
 	return ret;
 }
 
@@ -2391,29 +2183,6 @@ HOOKDEF(UINT, WINAPI, GetOEMCP, // 呼出規約は WINAPI 仮定(socket/native/C
 	return ret;
 }
 
-// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
-// REVIEW: 引数 pSid: 型 PSID は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(PDWORD, WINAPI, GetSidSubAuthority, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PSID pSid,
-	_In_ DWORD nSubAuthority
-) {
-	PDWORD ret;
-	ret = Old_GetSidSubAuthority(pSid, nSubAuthority);
-	LOQ_nonnull("misc", "pi", "pSid", pSid, "nSubAuthority", nSubAuthority);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
-// REVIEW: 引数 pSid: 型 PSID は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(PUCHAR, WINAPI, GetSidSubAuthorityCount, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PSID pSid
-) {
-	PUCHAR ret;
-	ret = Old_GetSidSubAuthorityCount(pSid);
-	LOQ_nonnull("misc", "p", "pSid", pSid);
-	return ret;
-}
-
 // -> hook_misc.c に追加 | category="misc" | winapi:National Language Support (NLS)
 HOOKDEF(BOOL, WINAPI, GetStringTypeW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ DWORD dwInfoType,
@@ -2472,30 +2241,6 @@ HOOKDEF(DWORD, WINAPI, GetTimeZoneInformation, // 呼出規約は WINAPI 仮定(
 	// [7.5] ② 固定サイズ構造体: TIME_ZONE_INFORMATION は定義済み(引数型が通っている)。
 	//       Bias/StandardName/DaylightName を含む 172 バイトをダンプ。
 	LOQ_nonzero("misc", "b", "lpTimeZoneInformation", sizeof(TIME_ZONE_INFORMATION), lpTimeZoneInformation);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:Authorization
-// REVIEW: 引数 TokenInformationClass: 型 TOKEN_INFORMATION_CLASS を i(int32)で仮記録。要確認
-// REVIEW: 引数 TokenInformation: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, GetTokenInformation, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ HANDLE TokenHandle,
-	_In_ TOKEN_INFORMATION_CLASS TokenInformationClass,
-	_Out_opt_ LPVOID TokenInformation,
-	_In_ DWORD TokenInformationLength,
-	_Out_ PDWORD ReturnLength
-) {
-	BOOL ret;
-	ret = Old_GetTokenInformation(TokenHandle, TokenInformationClass, TokenInformation, TokenInformationLength, ReturnLength);
-	// [可読性7.5] TokenInformation は ⑤出力バッファ(desc: "a buffer the function fills with the
-	// requested information")。本検体(low_integrity_process_ratio_checker)は
-	// TokenIntegrityLevel を読んで完全性レベルを判定するので、**この中身が回避ロジックの核心**。
-	// 長さは実書込長 *ReturnLength を容量 TokenInformationLength で上限クリップする。
-	// 戻り値は BOOL(観測値 0/1)で長さではないため check_readability の提案
-	// "(size_t)(ret < TokenInformationLength ? ret : TokenInformationLength)" は誤り。
-	// GetTokenInformation は「まず NULL/0 で必要サイズを問い合わせる」呼び方が定石で、その回は
-	// ret=FALSE・TokenInformation=NULL になる。ret と NULL を見て 0 バイトにするので安全。
-	LOQ_bool("misc", "pibiI", "TokenHandle", TokenHandle, "TokenInformationClass", TokenInformationClass, "TokenInformation", (size_t)(ret && TokenInformation && ReturnLength ? (*ReturnLength < TokenInformationLength ? *ReturnLength : TokenInformationLength) : 0), TokenInformation, "TokenInformationLength", TokenInformationLength, "ReturnLength", ReturnLength);
 	return ret;
 }
 
@@ -2768,5 +2513,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_104_memory_pattern_checker_rewrites_8_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_5 END <<< */
 
