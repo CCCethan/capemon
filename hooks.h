@@ -3930,21 +3930,10 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ AppPolicyProcessTerminationMethod *policy
-);
-HOOKDEF(CONFIGRET, WINAPI, CM_Get_Device_ID_ListA,
-	_In_opt_ PCSTR pszFilter,
-	_Out_ PZZSTR Buffer,
-	_In_ ULONG BufferLen,
-	_In_ ULONG ulFlags
-);
-HOOKDEF(CONFIGRET, WINAPI, CM_Get_Device_ID_List_SizeA,
-	_Out_ PULONG pulLen,
-	_In_opt_ PCSTR pszFilter,
-	_In_ ULONG ulFlags
 );
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -3952,6 +3941,14 @@ HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 HOOKDEF(DWORD, WINAPI, GetTempPath2W,
 	_In_ DWORD BufferLength,
 	_Out_ LPWSTR Buffer
+);
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList,
+	_In_ HDEVINFO DeviceInfoSet
+);
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo,
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
 );
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle,
 	_In_ HINTERNET hInternet
@@ -4323,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug END <<< */
 

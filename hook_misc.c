@@ -2008,34 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 CONFIGRET の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(CONFIGRET, WINAPI, CM_Get_Device_ID_ListA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_opt_ PCSTR pszFilter,
-	_Out_ PZZSTR Buffer,
-	_In_ ULONG BufferLen,
-	_In_ ULONG ulFlags
-) {
-	CONFIGRET ret;
-	ret = Old_CM_Get_Device_ID_ListA(pszFilter, Buffer, BufferLen, ulFlags);
-	LOQ_nonzero("misc", "sPii", "pszFilter", pszFilter, "Buffer", Buffer, "BufferLen", BufferLen, "ulFlags", ulFlags);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 CONFIGRET の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-HOOKDEF(CONFIGRET, WINAPI, CM_Get_Device_ID_List_SizeA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PULONG pulLen,
-	_In_opt_ PCSTR pszFilter,
-	_In_ ULONG ulFlags
-) {
-	CONFIGRET ret;
-	ret = Old_CM_Get_Device_ID_List_SizeA(pulLen, pszFilter, ulFlags);
-	LOQ_nonzero("misc", "Isi", "pulLen", pulLen, "pszFilter", pszFilter, "ulFlags", ulFlags);
-	return ret;
-}
-
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2045,6 +2018,30 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/na
 	DWORD ret;
 	ret = Old_GetTempPath2W(BufferLength, Buffer);
 	LOQ_nonzero("misc", "iu", "BufferLength", BufferLength, "Buffer", Buffer);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet
+) {
+	BOOL ret;
+	ret = Old_SetupDiDestroyDeviceInfoList(DeviceInfoSet);
+	LOQ_bool("misc", "p", "DeviceInfoSet", DeviceInfoSet);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
+) {
+	BOOL ret;
+	ret = Old_SetupDiEnumDeviceInfo(DeviceInfoSet, MemberIndex, DeviceInfoData);
+	LOQ_bool("misc", "piP", "DeviceInfoSet", DeviceInfoSet, "MemberIndex", MemberIndex, "DeviceInfoData", DeviceInfoData);
 	return ret;
 }
 
@@ -2540,5 +2537,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug END <<< */
 
