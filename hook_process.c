@@ -1540,7 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:n/a
 // FIX(reverify): Learn 由来。enum AppPolicyProcessTerminationMethod は capemon で未定義 -> int* に置換。
 //   引数名の解析誤り(*policy)を直し、呼び出しはポインタのまま渡す。戻り値は ERROR_SUCCESS(0)=成功 -> LOQ_zero。
@@ -1756,5 +1756,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
+/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker END <<< */
 

@@ -1081,7 +1081,7 @@ HOOKDEF(HRESULT, WINAPI, MkParseDisplayNameEx,
 	return ret;
 }
 
-/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
+/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker BEGIN <<< */
 // -> hook_network.c に追加 | category="network" | winapi:n/a
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HINTERNET hInternet
@@ -1106,5 +1106,5 @@ HOOKDEF(BOOL, WINAPI, WinHttpCrackUrl, // 呼出規約は WINAPI 仮定(socket/n
 }
 
 /* >>> restored from hookdb <<< */
-/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
+/* >>> AUTOHOOK_mitre_043_installed_printer_count_checker END <<< */
 
