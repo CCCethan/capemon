@@ -3930,10 +3930,23 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_1_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_1_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
+);
+HOOKDEF(BOOL, WINAPI, EvtClose,
+	_In_ HANDLE Object
+);
+HOOKDEF(BOOL, WINAPI, EvtNextPublisherId,
+	_In_ HANDLE PublisherEnum,
+	_In_ DWORD PublisherIdBufferSize,
+	_In_ LPWSTR PublisherIdBuffer,
+	_Out_ PDWORD PublisherIdBufferUsed
+);
+HOOKDEF(HANDLE, WINAPI, EvtOpenPublisherEnum,
+	_In_ HANDLE Session,
+	_In_ DWORD Flags
 );
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -3941,14 +3954,6 @@ HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 HOOKDEF(DWORD, WINAPI, GetTempPath2W,
 	_In_ DWORD BufferLength,
 	_Out_ LPWSTR Buffer
-);
-HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList,
-	_In_ HDEVINFO DeviceInfoSet
-);
-HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo,
-	_In_ HDEVINFO DeviceInfoSet,
-	_In_ DWORD MemberIndex,
-	_Out_ PSP_DEVINFO_DATA DeviceInfoData
 );
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle,
 	_In_ HINTERNET hInternet
@@ -3964,6 +3969,24 @@ HOOKDEF(BOOL, WINAPI, AreFileApisANSI,
 );
 HOOKDEF(BOOL, WINAPI, CloseHandle,
 	_In_ HANDLE hObject
+);
+HOOKDEF(HRESULT, WINAPI, CoInitializeEx,
+	_In_opt_ LPVOID pvReserved,
+	_In_ DWORD dwCoInit
+);
+HOOKDEF(HRESULT, WINAPI, CoInitializeSecurity,
+	_In_opt_ PSECURITY_DESCRIPTOR pSecDesc,
+	_In_ LONG cAuthSvc,
+	_In_opt_ SOLE_AUTHENTICATION_SERVICE* asAuthSvc,
+	_In_opt_ void* pReserved1,
+	_In_ DWORD dwAuthnLevel,
+	_In_ DWORD dwImpLevel,
+	_In_opt_ void* pAuthList,
+	_In_ DWORD dwCapabilities,
+	_In_opt_ void* pReserved3
+);
+HOOKDEF(void, WINAPI, CoUninitialize,
+	void
 );
 HOOKDEF(int, WINAPI, CompareStringEx,
 	_In_opt_ LPCWSTR lpLocaleName,
@@ -4320,5 +4343,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_1_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_1_debug END <<< */
 
