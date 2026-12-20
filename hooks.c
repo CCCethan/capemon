@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_080_hyperv_driver_checker_rewrites_2_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_082_hyperv_signature_checker_rewrites_7 BEGIN <<< */
 HOOK(kernel.appcore.dll, AppPolicyGetProcessTerminationMethod),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
@@ -983,7 +983,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_080_hyperv_driver_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_082_hyperv_signature_checker_rewrites_7 END <<< */
 };
 
 hook_t native_hooks[] = {
