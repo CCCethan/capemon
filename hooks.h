@@ -3930,10 +3930,31 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ AppPolicyProcessTerminationMethod *policy
+);
+HOOKDEF(CONFIGRET, WINAPI, CM_Get_Child,
+	_Out_ PDEVINST pdnDevInst,
+	_In_ DEVINST dnDevInst,
+	_In_ ULONG ulFlags
+);
+HOOKDEF(CONFIGRET, WINAPI, CM_Get_Device_IDA,
+	_In_ DEVINST dnDevInst,
+	_Out_ PSTR Buffer,
+	_In_ ULONG BufferLen,
+	_In_ ULONG ulFlags
+);
+HOOKDEF(CONFIGRET, WINAPI, CM_Get_Sibling,
+	_Out_ PDEVINST pdnDevInst,
+	_In_ DEVINST dnDevInst,
+	_In_ ULONG ulFlags
+);
+HOOKDEF(CONFIGRET, WINAPI, CM_Locate_DevNodeA,
+	_Out_ PDEVINST pdnDevInst,
+	_In_opt_ DEVINSTID_A pDeviceID,
+	_In_ ULONG ulFlags
 );
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -4312,5 +4333,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 END <<< */
 
