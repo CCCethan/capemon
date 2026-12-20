@@ -818,8 +818,12 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 BEGIN <<< */
 HOOK(kernel.appcore.dll, AppPolicyGetProcessTerminationMethod),
+HOOK(cfgmgr32, CM_Get_Child),
+HOOK(cfgmgr32, CM_Get_Device_IDA),
+HOOK(cfgmgr32, CM_Get_Sibling),
+HOOK(cfgmgr32, CM_Locate_DevNodeA),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
 HOOK(kernel32, GetTempPath2W),
@@ -983,7 +987,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_105_memory_size_checker_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 END <<< */
 };
 
 hook_t native_hooks[] = {
