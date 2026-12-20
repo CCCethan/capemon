@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_198_virtual_process_checker_rewrites_4_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_1_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
@@ -3942,8 +3942,13 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W,
 	_In_ DWORD BufferLength,
 	_Out_ LPWSTR Buffer
 );
-HOOKDEF(VOID, WINAPI, WTSFreeMemory,
-	_In_ PVOID pMemory
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList,
+	_In_ HDEVINFO DeviceInfoSet
+);
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo,
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
 );
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle,
 	_In_ HINTERNET hInternet
@@ -4315,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_198_virtual_process_checker_rewrites_4_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_200_virtualbox_device_checker_rewrites_1_debug END <<< */
 
