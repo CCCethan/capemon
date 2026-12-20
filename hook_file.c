@@ -1929,7 +1929,7 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug BEGIN <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
 // -> hook_file.c に追加 | category="filesystem" | winapi:n/a
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -2069,5 +2069,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
 

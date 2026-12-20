@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug BEGIN <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
@@ -3991,9 +3991,9 @@ HOOKDEF(void, WINAPI, DeleteCriticalSection,
 HOOKDEF(void, WINAPI, EnterCriticalSection,
 	_Inout_ LPCRITICAL_SECTION lpCriticalSection
 );
-HOOKDEF(BOOL, WINAPI, EnumPrintersA,
+HOOKDEF(BOOL, WINAPI, EnumPrintersW,
 	_In_ DWORD Flags,
-	_In_ LPSTR Name,
+	_In_ LPWSTR Name,
 	_In_ DWORD Level,
 	_Out_ LPBYTE pPrinterEnum,
 	_In_ DWORD cbBuf,
@@ -4321,5 +4321,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
 
