@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_084_hypervisor_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_085_hypervisor_presence_checker_rewrites_6 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2018,6 +2018,30 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/na
 	DWORD ret;
 	ret = Old_GetTempPath2W(BufferLength, Buffer);
 	LOQ_nonzero("misc", "iu", "BufferLength", BufferLength, "Buffer", Buffer);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet
+) {
+	BOOL ret;
+	ret = Old_SetupDiDestroyDeviceInfoList(DeviceInfoSet);
+	LOQ_bool("misc", "p", "DeviceInfoSet", DeviceInfoSet);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
+) {
+	BOOL ret;
+	ret = Old_SetupDiEnumDeviceInfo(DeviceInfoSet, MemberIndex, DeviceInfoData);
+	LOQ_bool("misc", "piP", "DeviceInfoSet", DeviceInfoSet, "MemberIndex", MemberIndex, "DeviceInfoData", DeviceInfoData);
 	return ret;
 }
 
@@ -2513,5 +2537,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_084_hypervisor_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_085_hypervisor_presence_checker_rewrites_6 END <<< */
 

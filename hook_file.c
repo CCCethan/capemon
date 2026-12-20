@@ -1929,7 +1929,7 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_084_hypervisor_checker_rewrites_6_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_085_hypervisor_presence_checker_rewrites_6 BEGIN <<< */
 // -> hook_file.c に追加 | category="filesystem" | winapi:n/a
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -2069,5 +2069,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_084_hypervisor_checker_rewrites_6_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_085_hypervisor_presence_checker_rewrites_6 END <<< */
 
