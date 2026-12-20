@@ -2008,45 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_1_debug BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 Object: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-HOOKDEF(BOOL, WINAPI, EvtClose, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE Object
-) {
-	BOOL ret;
-	ret = Old_EvtClose(Object);
-	LOQ_bool("misc", "i", "Object", Object);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 PublisherEnum: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-HOOKDEF(BOOL, WINAPI, EvtNextPublisherId, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE PublisherEnum,
-	_In_ DWORD PublisherIdBufferSize,
-	_In_ LPWSTR PublisherIdBuffer,
-	_Out_ PDWORD PublisherIdBufferUsed
-) {
-	BOOL ret;
-	ret = Old_EvtNextPublisherId(PublisherEnum, PublisherIdBufferSize, PublisherIdBuffer, PublisherIdBufferUsed);
-	LOQ_bool("misc", "iiuI", "PublisherEnum", PublisherEnum, "PublisherIdBufferSize", PublisherIdBufferSize, "PublisherIdBuffer", PublisherIdBuffer, "PublisherIdBufferUsed", PublisherIdBufferUsed);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 EVT_HANDLE の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 Session: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-HOOKDEF(EVT_HANDLE, WINAPI, EvtOpenPublisherEnum, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE Session,
-	_In_ DWORD Flags
-) {
-	EVT_HANDLE ret;
-	ret = Old_EvtOpenPublisherEnum(Session, Flags);
-	LOQ_nonzero("misc", "ii", "Session", Session, "Flags", Flags);
-	return ret;
-}
-
+/* >>> AUTOHOOK_pa_alk_202_virtualbox_file_checker_rewrites_10_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2056,6 +2018,30 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/na
 	DWORD ret;
 	ret = Old_GetTempPath2W(BufferLength, Buffer);
 	LOQ_nonzero("misc", "iu", "BufferLength", BufferLength, "Buffer", Buffer);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet
+) {
+	BOOL ret;
+	ret = Old_SetupDiDestroyDeviceInfoList(DeviceInfoSet);
+	LOQ_bool("misc", "p", "DeviceInfoSet", DeviceInfoSet);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
+) {
+	BOOL ret;
+	ret = Old_SetupDiEnumDeviceInfo(DeviceInfoSet, MemberIndex, DeviceInfoData);
+	LOQ_bool("misc", "piP", "DeviceInfoSet", DeviceInfoSet, "MemberIndex", MemberIndex, "DeviceInfoData", DeviceInfoData);
 	return ret;
 }
 
@@ -2551,5 +2537,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_201_virtualbox_eventlog_checker_rewrites_1_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_202_virtualbox_file_checker_rewrites_10_debug END <<< */
 
