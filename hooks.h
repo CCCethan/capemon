@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_079_hyper_v_detection_rewrites_9_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_080_hyperv_driver_checker_rewrites_2_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
@@ -4312,5 +4312,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_079_hyper_v_detection_rewrites_9_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_080_hyperv_driver_checker_rewrites_2_debug END <<< */
 
