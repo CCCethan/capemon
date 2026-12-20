@@ -2008,65 +2008,33 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 dnDevInst: 型 DWORD を i(int32)で仮記録。要確認
 // FIX(reverify): Learn 由来。cfgmgr32 型 -> DWORD/PDWORD/LPSTR、CR_SUCCESS(0)=成功で LOQ_zero、書式 PDEVINST->I・DEVINSTID->s/u
-HOOKDEF(DWORD, WINAPI, CM_Get_Child, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PDWORD pdnDevInst,
-	_In_ DWORD dnDevInst,
-	_In_ ULONG ulFlags
-) {
-	DWORD ret;
-	ret = Old_CM_Get_Child(pdnDevInst, dnDevInst, ulFlags);
-	LOQ_zero("misc", "Iii", "pdnDevInst", pdnDevInst, "dnDevInst", dnDevInst, "ulFlags", ulFlags);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 dnDevInst: 型 DWORD を i(int32)で仮記録。要確認
-// FIX(reverify): Learn 由来。cfgmgr32 型 -> DWORD/PDWORD/LPSTR、CR_SUCCESS(0)=成功で LOQ_zero、書式 PDEVINST->I・DEVINSTID->s/u
-HOOKDEF(DWORD, WINAPI, CM_Get_Device_IDA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ DWORD dnDevInst,
-	_Out_ PSTR Buffer,
+HOOKDEF(DWORD, WINAPI, CM_Get_Device_ID_ListA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_opt_ PCSTR pszFilter,
+	_Out_ PZZSTR Buffer,
 	_In_ ULONG BufferLen,
 	_In_ ULONG ulFlags
 ) {
 	DWORD ret;
-	ret = Old_CM_Get_Device_IDA(dnDevInst, Buffer, BufferLen, ulFlags);
-	LOQ_zero("misc", "isii", "dnDevInst", dnDevInst, "Buffer", Buffer, "BufferLen", BufferLen, "ulFlags", ulFlags);
+	ret = Old_CM_Get_Device_ID_ListA(pszFilter, Buffer, BufferLen, ulFlags);
+	LOQ_zero("misc", "ssii", "pszFilter", pszFilter, "Buffer", Buffer, "BufferLen", BufferLen, "ulFlags", ulFlags);
 	return ret;
 }
 
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 dnDevInst: 型 DWORD を i(int32)で仮記録。要確認
 // FIX(reverify): Learn 由来。cfgmgr32 型 -> DWORD/PDWORD/LPSTR、CR_SUCCESS(0)=成功で LOQ_zero、書式 PDEVINST->I・DEVINSTID->s/u
-HOOKDEF(DWORD, WINAPI, CM_Get_Sibling, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PDWORD pdnDevInst,
-	_In_ DWORD dnDevInst,
+HOOKDEF(DWORD, WINAPI, CM_Get_Device_ID_List_SizeA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ PULONG pulLen,
+	_In_opt_ PCSTR pszFilter,
 	_In_ ULONG ulFlags
 ) {
 	DWORD ret;
-	ret = Old_CM_Get_Sibling(pdnDevInst, dnDevInst, ulFlags);
-	LOQ_zero("misc", "Iii", "pdnDevInst", pdnDevInst, "dnDevInst", dnDevInst, "ulFlags", ulFlags);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 pDeviceID: 型 LPSTR を i(int32)で仮記録。要確認
-// FIX(reverify): Learn 由来。cfgmgr32 型 -> DWORD/PDWORD/LPSTR、CR_SUCCESS(0)=成功で LOQ_zero、書式 PDEVINST->I・DEVINSTID->s/u
-HOOKDEF(DWORD, WINAPI, CM_Locate_DevNodeA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_Out_ PDWORD pdnDevInst,
-	_In_opt_ LPSTR pDeviceID,
-	_In_ ULONG ulFlags
-) {
-	DWORD ret;
-	ret = Old_CM_Locate_DevNodeA(pdnDevInst, pDeviceID, ulFlags);
-	LOQ_zero("misc", "Isi", "pdnDevInst", pdnDevInst, "pDeviceID", pDeviceID, "ulFlags", ulFlags);
+	ret = Old_CM_Get_Device_ID_List_SizeA(pulLen, pszFilter, ulFlags);
+	LOQ_zero("misc", "Isi", "pulLen", pulLen, "pszFilter", pszFilter, "ulFlags", ulFlags);
 	return ret;
 }
 
@@ -2574,5 +2542,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug END <<< */
 

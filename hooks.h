@@ -3930,30 +3930,20 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
 );
-HOOKDEF(DWORD, WINAPI, CM_Get_Child,
-	_Out_ PDWORD pdnDevInst,
-	_In_ DWORD dnDevInst,
-	_In_ ULONG ulFlags
-);
-HOOKDEF(DWORD, WINAPI, CM_Get_Device_IDA,
-	_In_ DWORD dnDevInst,
-	_Out_ PSTR Buffer,
+HOOKDEF(DWORD, WINAPI, CM_Get_Device_ID_ListA,
+	_In_opt_ PCSTR pszFilter,
+	_Out_ PZZSTR Buffer,
 	_In_ ULONG BufferLen,
 	_In_ ULONG ulFlags
 );
-HOOKDEF(DWORD, WINAPI, CM_Get_Sibling,
-	_Out_ PDWORD pdnDevInst,
-	_In_ DWORD dnDevInst,
-	_In_ ULONG ulFlags
-);
-HOOKDEF(DWORD, WINAPI, CM_Locate_DevNodeA,
-	_Out_ PDWORD pdnDevInst,
-	_In_opt_ LPSTR pDeviceID,
+HOOKDEF(DWORD, WINAPI, CM_Get_Device_ID_List_SizeA,
+	_Out_ PULONG pulLen,
+	_In_opt_ PCSTR pszFilter,
 	_In_ ULONG ulFlags
 );
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
@@ -4333,5 +4323,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_4 END <<< */
+/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_5_debug END <<< */
 
