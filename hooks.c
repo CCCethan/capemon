@@ -818,16 +818,13 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
 HOOK(kernel.appcore.dll, AppPolicyGetProcessTerminationMethod),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
 HOOK(kernel32, GetTempPath2W),
 HOOK(kernelbase, GetTempPath2W),
-HOOK(setupapi, SetupDiDestroyDeviceInfoList),
-HOOK(setupapi, SetupDiDestroyDriverInfoList),
-HOOK(setupapi, SetupDiEnumDeviceInfo),
-HOOK(setupapi, SetupDiEnumDriverInfoA),
+HOOK(wtsapi32, WTSFreeMemory),
 HOOK(winhttp, WinHttpCloseHandle),
 HOOK(winhttp, WinHttpCrackUrl),
 HOOK(kernel32, AreFileApisANSI),
@@ -985,9 +982,10 @@ HOOK(kernel32, TlsSetValue),
 HOOK(kernelbase, TlsSetValue),
 HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
+HOOK(wtsapi32, WTSEnumerateProcessesA),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
 };
 
 hook_t native_hooks[] = {
