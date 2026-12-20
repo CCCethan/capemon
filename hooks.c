@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_1 BEGIN <<< */
 HOOK(kernel.appcore, AppPolicyGetProcessTerminationMethod),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
@@ -985,7 +985,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_122_pci_device_id_checker_rewrites_7_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_1 END <<< */
 };
 
 hook_t native_hooks[] = {
