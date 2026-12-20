@@ -3930,36 +3930,10 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_079_hyper_v_detection_rewrites_9_debug BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ AppPolicyProcessTerminationMethod *policy
-);
-HOOKDEF(BOOL, WINAPI, EvtClose,
-	_In_ EVT_HANDLE Object
-);
-HOOKDEF(BOOL, WINAPI, EvtNext,
-	_In_ EVT_HANDLE ResultSet,
-	_In_ DWORD EventsSize,
-	_In_ PEVT_HANDLE Events,
-	_In_ DWORD Timeout,
-	_In_ DWORD Flags,
-	_Out_ PDWORD Returned
-);
-HOOKDEF(EVT_HANDLE, WINAPI, EvtQuery,
-	_In_ EVT_HANDLE Session,
-	_In_ LPCWSTR Path,
-	_In_ LPCWSTR Query,
-	_In_ DWORD Flags
-);
-HOOKDEF(BOOL, WINAPI, EvtRender,
-	_In_ EVT_HANDLE Context,
-	_In_ EVT_HANDLE Fragment,
-	_In_ DWORD Flags,
-	_In_ DWORD BufferSize,
-	_In_ PVOID Buffer,
-	_Out_ PDWORD BufferUsed,
-	_Out_ PDWORD PropertyCount
 );
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime,
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -4033,14 +4007,6 @@ HOOKDEF(VOID, WINAPI, ExitProcess,
 HOOKDEF(BOOL, WINAPI, FindClose,
 	_Inout_ HANDLE hFindFile
 );
-HOOKDEF(HANDLE, WINAPI, FindFirstFileA,
-	_In_ LPCSTR lpFileName,
-	_Out_ LPWIN32_FIND_DATAA lpFindFileData
-);
-HOOKDEF(BOOL, WINAPI, FindNextFileA,
-	_In_ HANDLE hFindFile,
-	_Out_ LPWIN32_FIND_DATAA lpFindFileData
-);
 HOOKDEF(BOOL, WINAPI, FlushFileBuffers,
 	_In_ HANDLE hFile
 );
@@ -4095,9 +4061,6 @@ HOOKDEF(int, WINAPI, GetDateFormatW,
 );
 HOOKDEF(LPWSTR, WINAPI, GetEnvironmentStringsW,
 	void
-);
-HOOKDEF(DWORD, WINAPI, GetFileAttributesA,
-	_In_ LPCSTR lpFileName
 );
 HOOKDEF(BOOL, WINAPI, GetFileSizeEx,
 	_In_ HANDLE hFile,
@@ -4349,5 +4312,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_079_hyper_v_detection_rewrites_9_debug END <<< */
 

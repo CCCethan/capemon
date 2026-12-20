@@ -2008,69 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug BEGIN <<< */
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 Object: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-HOOKDEF(BOOL, WINAPI, EvtClose, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE Object
-) {
-	BOOL ret;
-	ret = Old_EvtClose(Object);
-	LOQ_bool("misc", "i", "Object", Object);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 ResultSet: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-// REVIEW: 引数 Events: 型 PEVT_HANDLE は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
-HOOKDEF(BOOL, WINAPI, EvtNext, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE ResultSet,
-	_In_ DWORD EventsSize,
-	_In_ PEVT_HANDLE Events,
-	_In_ DWORD Timeout,
-	_In_ DWORD Flags,
-	_Out_ PDWORD Returned
-) {
-	BOOL ret;
-	ret = Old_EvtNext(ResultSet, EventsSize, Events, Timeout, Flags, Returned);
-	LOQ_bool("misc", "iipiiI", "ResultSet", ResultSet, "EventsSize", EventsSize, "Events", Events, "Timeout", Timeout, "Flags", Flags, "Returned", Returned);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 戻り型 EVT_HANDLE の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
-// REVIEW: 引数 Session: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-HOOKDEF(EVT_HANDLE, WINAPI, EvtQuery, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE Session,
-	_In_ LPCWSTR Path,
-	_In_ LPCWSTR Query,
-	_In_ DWORD Flags
-) {
-	EVT_HANDLE ret;
-	ret = Old_EvtQuery(Session, Path, Query, Flags);
-	LOQ_nonzero("misc", "iFui", "Session", Session, "Path", Path, "Query", Query, "Flags", Flags);
-	return ret;
-}
-
-// -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 Context: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-// REVIEW: 引数 Fragment: 型 EVT_HANDLE を i(int32)で仮記録。要確認
-// REVIEW: 引数 Buffer: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, EvtRender, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ EVT_HANDLE Context,
-	_In_ EVT_HANDLE Fragment,
-	_In_ DWORD Flags,
-	_In_ DWORD BufferSize,
-	_In_ PVOID Buffer,
-	_Out_ PDWORD BufferUsed,
-	_Out_ PDWORD PropertyCount
-) {
-	BOOL ret;
-	ret = Old_EvtRender(Context, Fragment, Flags, BufferSize, Buffer, BufferUsed, PropertyCount);
-	LOQ_bool("misc", "iiiipII", "Context", Context, "Fragment", Fragment, "Flags", Flags, "BufferSize", BufferSize, "Buffer", Buffer, "BufferUsed", BufferUsed, "PropertyCount", PropertyCount);
-	return ret;
-}
-
+/* >>> AUTOHOOK_pa_alk_079_hyper_v_detection_rewrites_9_debug BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2575,5 +2513,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_079_hyper_v_detection_rewrites_9_debug END <<< */
 
