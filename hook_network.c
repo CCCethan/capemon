@@ -1080,3 +1080,31 @@ HOOKDEF(HRESULT, WINAPI, MkParseDisplayNameEx,
 	LOQ_hresult("network", "u", "Name", szName);
 	return ret;
 }
+
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 BEGIN <<< */
+// -> hook_network.c に追加 | category="network" | winapi:n/a
+HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HINTERNET hInternet
+) {
+	BOOL ret;
+	ret = Old_WinHttpCloseHandle(hInternet);
+	LOQ_bool("network", "p", "hInternet", hInternet);
+	return ret;
+}
+
+// -> hook_network.c に追加 | category="network" | winapi:n/a
+HOOKDEF(BOOL, WINAPI, WinHttpCrackUrl, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ LPCWSTR pwszUrl,
+	_In_ DWORD dwUrlLength,
+	_In_ DWORD dwFlags,
+	_Inout_ LPURL_COMPONENTS lpUrlComponents
+) {
+	BOOL ret;
+	ret = Old_WinHttpCrackUrl(pwszUrl, dwUrlLength, dwFlags, lpUrlComponents);
+	LOQ_bool("network", "uiiP", "pwszUrl", pwszUrl, "dwUrlLength", dwUrlLength, "dwFlags", dwFlags, "lpUrlComponents", lpUrlComponents);
+	return ret;
+}
+
+/* >>> restored from hookdb <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 END <<< */
+

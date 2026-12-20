@@ -1929,7 +1929,16 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_9 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 BEGIN <<< */
+// -> hook_file.c に追加 | category="filesystem" | winapi:n/a
+HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_Out_ LPFILETIME lpSystemTimeAsFileTime
+) {
+	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
+	Old_GetSystemTimePreciseAsFileTime(lpSystemTimeAsFileTime);
+	LOQ_void("filesystem", "P", "lpSystemTimeAsFileTime", lpSystemTimeAsFileTime);
+}
+
 // -> hook_file.c に追加 | category="filesystem" | winapi:Files and I/O (Local file system)
 HOOKDEF(BOOL, WINAPI, AreFileApisANSI, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	void
@@ -2060,5 +2069,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_9 END <<< */
+/* >>> AUTOHOOK_pa_alk_051_disk_enum_registry_checker_rewrites_1 END <<< */
 
