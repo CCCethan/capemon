@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_085_hypervisor_presence_checker_rewrites_6 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_086_hypervisor_presence_checker_01_rewrites_9 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ AppPolicyProcessTerminationMethod *policy
@@ -4320,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_085_hypervisor_presence_checker_rewrites_6 END <<< */
+/* >>> AUTOHOOK_pa_alk_086_hypervisor_presence_checker_01_rewrites_9 END <<< */
 
