@@ -1081,7 +1081,7 @@ HOOKDEF(HRESULT, WINAPI, MkParseDisplayNameEx,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_1 BEGIN <<< */
 // -> hook_network.c に追加 | category="network" | winapi:n/a
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ HINTERNET hInternet
@@ -1106,5 +1106,5 @@ HOOKDEF(BOOL, WINAPI, WinHttpCrackUrl, // 呼出規約は WINAPI 仮定(socket/n
 }
 
 /* >>> restored from hookdb <<< */
-/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_1 END <<< */
 

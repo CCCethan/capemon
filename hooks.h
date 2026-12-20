@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_7 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_1 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
@@ -3945,22 +3945,10 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W,
 HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList,
 	_In_ HDEVINFO DeviceInfoSet
 );
-HOOKDEF(BOOL, WINAPI, SetupDiDestroyDriverInfoList,
-	_In_ HDEVINFO DeviceInfoSet,
-	_In_opt_ PSP_DEVINFO_DATA DeviceInfoData,
-	_In_ DWORD DriverType
-);
 HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo,
 	_In_ HDEVINFO DeviceInfoSet,
 	_In_ DWORD MemberIndex,
 	_Out_ PSP_DEVINFO_DATA DeviceInfoData
-);
-HOOKDEF(BOOL, WINAPI, SetupDiEnumDriverInfoA,
-	_In_ HDEVINFO DeviceInfoSet,
-	_In_opt_ PSP_DEVINFO_DATA DeviceInfoData,
-	_In_ DWORD DriverType,
-	_In_ DWORD MemberIndex,
-	_Out_ PVOID DriverInfoData
 );
 HOOKDEF(BOOL, WINAPI, WinHttpCloseHandle,
 	_In_ HINTERNET hInternet
@@ -4332,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_124_peripheral_driver_checker_rewrites_7 END <<< */
+/* >>> AUTOHOOK_pa_alk_128_port_connector_wmi_checker_rewrites_1 END <<< */
 
