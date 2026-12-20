@@ -1540,7 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_052_disk_identifier_checker_rewrites_8_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:n/a
 // FIX(reverify): Learn 由来。enum AppPolicyProcessTerminationMethod は capemon で未定義 -> int* に置換。
 //   引数名の解析誤り(*policy)を直し、呼び出しはポインタのまま渡す。戻り値は ERROR_SUCCESS(0)=成功 -> LOQ_zero。
@@ -1756,5 +1756,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_052_disk_identifier_checker_rewrites_8_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_061_error_report_checker_rewrites_2_debug END <<< */
 
