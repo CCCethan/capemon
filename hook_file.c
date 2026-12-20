@@ -1929,7 +1929,7 @@ HOOKDEF(DWORD, WINAPI, RmStartSession,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_080_hyperv_driver_checker_rewrites_2_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_082_hyperv_signature_checker_rewrites_7 BEGIN <<< */
 // -> hook_file.c に追加 | category="filesystem" | winapi:n/a
 HOOKDEF(VOID, WINAPI, GetSystemTimePreciseAsFileTime, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_Out_ LPFILETIME lpSystemTimeAsFileTime
@@ -2069,5 +2069,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile, // 呼出規約は WINAPI 仮定(socket/native/
 	LOQ_bool("filesystem", "pbiIP", "hFile", hFile, "lpBuffer", (size_t)nNumberOfBytesToWrite, lpBuffer, "nNumberOfBytesToWrite", nNumberOfBytesToWrite, "lpNumberOfBytesWritten", lpNumberOfBytesWritten, "lpOverlapped", lpOverlapped);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_080_hyperv_driver_checker_rewrites_2_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_082_hyperv_signature_checker_rewrites_7 END <<< */
 
