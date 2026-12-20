@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2022,13 +2022,27 @@ HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/na
 }
 
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
-// REVIEW: 引数 pMemory: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(VOID, WINAPI, WTSFreeMemory, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
-	_In_ PVOID pMemory
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiDestroyDeviceInfoList, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet
 ) {
-	ULONG_PTR ret = 0; (void)ret;  // void 関数: LOQ 用ダミー
-	Old_WTSFreeMemory(pMemory);
-	LOQ_void("misc", "p", "pMemory", pMemory);
+	BOOL ret;
+	ret = Old_SetupDiDestroyDeviceInfoList(DeviceInfoSet);
+	LOQ_bool("misc", "p", "DeviceInfoSet", DeviceInfoSet);
+	return ret;
+}
+
+// -> hook_misc.c に追加 | category="misc" | winapi:n/a
+// REVIEW: 引数 DeviceInfoSet: 型 HDEVINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
+HOOKDEF(BOOL, WINAPI, SetupDiEnumDeviceInfo, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+	_In_ HDEVINFO DeviceInfoSet,
+	_In_ DWORD MemberIndex,
+	_Out_ PSP_DEVINFO_DATA DeviceInfoData
+) {
+	BOOL ret;
+	ret = Old_SetupDiEnumDeviceInfo(DeviceInfoSet, MemberIndex, DeviceInfoData);
+	LOQ_bool("misc", "piP", "DeviceInfoSet", DeviceInfoSet, "MemberIndex", MemberIndex, "DeviceInfoData", DeviceInfoData);
+	return ret;
 }
 
 // -> hook_misc.c に追加 | category="misc" | winapi:Handle and Objects
@@ -2523,5 +2537,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_133_process_based_env_checker_rewrites_6 END <<< */
+/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 END <<< */
 
