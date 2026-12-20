@@ -2008,7 +2008,7 @@ HOOKDEF(NTSTATUS, WINAPI, NtPowerInformation,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 BEGIN <<< */
 // -> hook_misc.c に追加 | category="misc" | winapi:n/a
 // REVIEW: 戻り型 DWORD の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 HOOKDEF(DWORD, WINAPI, GetTempPath2W, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
@@ -2537,5 +2537,5 @@ HOOKDEF(BOOL, WINAPI, VirtualProtect, // 呼出規約は WINAPI 仮定(socket/na
 	LOQ_bool("misc", "biiI", "lpAddress", (size_t)dwSize, lpAddress, "dwSize", dwSize, "flNewProtect", flNewProtect, "lpflOldProtect", lpflOldProtect);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 END <<< */
 

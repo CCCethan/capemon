@@ -1540,7 +1540,7 @@ HOOKDEF(BOOL, WINAPI, UpdateProcThreadAttribute,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 BEGIN <<< */
 // -> hook_process.c に追加 | category="process" | winapi:n/a
 // REVIEW: 戻り型 LONG の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 *policy: 型 AppPolicyProcessTerminationMethod を i(int32)で仮記録。要確認
@@ -1755,5 +1755,5 @@ HOOKDEF(BOOL, WINAPI, TlsSetValue, // 呼出規約は WINAPI 仮定(socket/nativ
 	LOQ_bool("process", "ip", "dwTlsIndex", dwTlsIndex, "lpTlsValue", lpTlsValue);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 END <<< */
 
