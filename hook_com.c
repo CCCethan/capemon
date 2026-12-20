@@ -72,7 +72,7 @@ HOOKDEF(HRESULT, WINAPI, WbemLocator_ConnectServer,
 	return ret;
 }
 
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug BEGIN <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
 // -> hook_com.c に追加 | category="com" | winapi:National Language Support (NLS)
 // REVIEW: 戻り型 int の成功判定が曖昧 -> LOQ_nonzero を仮採用。0=成功のAPIなら LOQ_zero 等へ変更
 // REVIEW: 引数 lpVersionInformation: 型 LPNLSVERSIONINFO は自動解釈不可(構造体等)。アドレスのみ記録。内容が重要なら該当メンバを手動でログ
@@ -114,9 +114,9 @@ HOOKDEF(int, WINAPI, CompareStringW, // 呼出規約は WINAPI 仮定(socket/nat
 
 // -> hook_com.c に追加 | category="com" | winapi:Print Spooler
 // REVIEW: 引数 pPrinterEnum: 生バッファ(void*)。アドレスのみ記録。長さ引数と対にして 'b'(size_t,buf)/'S'(int,buf) 指定にすれば内容を人間可読で記録できる
-HOOKDEF(BOOL, WINAPI, EnumPrintersA, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
+HOOKDEF(BOOL, WINAPI, EnumPrintersW, // 呼出規約は WINAPI 仮定(socket/native/CRT系は要確認)
 	_In_ DWORD Flags,
-	_In_ LPSTR Name,
+	_In_ LPWSTR Name,
 	_In_ DWORD Level,
 	_Out_ LPBYTE pPrinterEnum,
 	_In_ DWORD cbBuf,
@@ -124,13 +124,13 @@ HOOKDEF(BOOL, WINAPI, EnumPrintersA, // 呼出規約は WINAPI 仮定(socket/nat
 	_Out_ LPDWORD pcReturned
 ) {
 	BOOL ret;
-	ret = Old_EnumPrintersA(Flags, Name, Level, pPrinterEnum, cbBuf, pcbNeeded, pcReturned);
-	// [7.5] ⑤/出力バッファ: EnumPrintersW と同一の扱い(ANSI版)。pPrinterEnum は
-	//       PRINTER_INFO_<Level> の配列で Level が可変=要素型が一意に決まらないため
-	//       バイトダンプで内容を残す。長さ源は実書込長 *pcbNeeded、容量 cbBuf で上限を締める。
+	ret = Old_EnumPrintersW(Flags, Name, Level, pPrinterEnum, cbBuf, pcbNeeded, pcReturned);
+	// [7.5] ⑤/出力バッファ: pPrinterEnum は PRINTER_INFO_<Level> の配列。Level が可変で
+	//       要素型が一意に決まらないため、要素メンバではなくバイトダンプで内容を残す。
+	//       長さ源は実書込長 *pcbNeeded、容量 cbBuf で上限を締める。
 	//       ★ _LOQ は成否に関わらず値式を評価するので、必要バッファ長の問い合わせ呼び出し
 	//         (pPrinterEnum=NULL / cbBuf=0 / ret=FALSE)では 0 バイトになるようガードする。
-	LOQ_bool("com", "isibiII", "Flags", Flags, "Name", Name, "Level", Level, "pPrinterEnum", (size_t)((ret && pPrinterEnum && pcbNeeded) ? (*pcbNeeded < cbBuf ? *pcbNeeded : cbBuf) : 0), pPrinterEnum, "cbBuf", cbBuf, "pcbNeeded", pcbNeeded, "pcReturned", pcReturned);
+	LOQ_bool("com", "iuibiII", "Flags", Flags, "Name", Name, "Level", Level, "pPrinterEnum", (size_t)((ret && pPrinterEnum && pcbNeeded) ? (*pcbNeeded < cbBuf ? *pcbNeeded : cbBuf) : 0), pPrinterEnum, "cbBuf", cbBuf, "pcbNeeded", pcbNeeded, "pcReturned", pcReturned);
 	return ret;
 }
 
@@ -192,5 +192,5 @@ HOOKDEF(BOOL, WINAPI, SetStdHandle, // 呼出規約は WINAPI 仮定(socket/nati
 	LOQ_bool("com", "ip", "nStdHandle", nStdHandle, "hHandle", hHandle);
 	return ret;
 }
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
 

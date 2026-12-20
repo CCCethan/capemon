@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug BEGIN <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker BEGIN <<< */
 HOOK(kernel.appcore, AppPolicyGetProcessTerminationMethod),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
@@ -840,8 +840,8 @@ HOOK(kernel32, DeleteCriticalSection),
 HOOK(kernelbase, DeleteCriticalSection),
 HOOK(kernel32, EnterCriticalSection),
 HOOK(kernelbase, EnterCriticalSection),
-HOOK(winspool, EnumPrintersA),
-HOOK(winspool.drv, EnumPrintersA),
+HOOK(winspool, EnumPrintersW),
+HOOK(winspool.drv, EnumPrintersW),
 HOOK(kernel32, EnumSystemLocalesEx),
 HOOK(kernelbase, EnumSystemLocalesEx),
 HOOK(kernel32, EnumSystemLocalesW),
@@ -985,7 +985,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_132_printer_presence_checker_rewrites_10_debug END <<< */
+/* >>> AUTOHOOK_galloro_035_physical_printer_checker END <<< */
 };
 
 hook_t native_hooks[] = {
