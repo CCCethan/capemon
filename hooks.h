@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
@@ -4320,5 +4320,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 END <<< */
 

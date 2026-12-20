@@ -818,7 +818,7 @@ hook_t full_hooks[] = {
 	HOOK_SPECIAL(vbscript, VbsRound),
 	HOOK_SPECIAL(vbscript, VbsPrint),
 
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 BEGIN <<< */
 HOOK(kernel.appcore.dll, AppPolicyGetProcessTerminationMethod),
 HOOK(kernel32, GetSystemTimePreciseAsFileTime),
 HOOK(kernelbase, GetSystemTimePreciseAsFileTime),
@@ -985,7 +985,7 @@ HOOK(kernel32, VirtualProtect),
 HOOK(kernelbase, VirtualProtect),
 HOOK(kernel32, WriteFile),
 HOOK(kernelbase, WriteFile),
-/* >>> AUTOHOOK_pa_alk_148_registry_sandbox_detection_rewrites_5 END <<< */
+/* >>> AUTOHOOK_pa_alk_176_temperature_sensor_wmi_checker_rewrites_2 END <<< */
 };
 
 hook_t native_hooks[] = {
