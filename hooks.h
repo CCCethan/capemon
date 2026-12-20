@@ -3930,7 +3930,7 @@ HOOKDEF(DWORD, WINAPI, MapFileAndCheckSumA,
 
 #include "hook_vbscript.h"
 
-/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_1_debug BEGIN <<< */
+/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_9 BEGIN <<< */
 HOOKDEF(LONG, WINAPI, AppPolicyGetProcessTerminationMethod,
 	_In_ HANDLE processToken,
 	_Out_ int *policy
@@ -4321,5 +4321,5 @@ HOOKDEF(BOOL, WINAPI, WriteFile,
 	_Inout_opt_ LPOVERLAPPED lpOverlapped
 );
 
-/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_1_debug END <<< */
+/* >>> AUTOHOOK_pa_alk_130_printer_config_checker_rewrites_9 END <<< */
 
